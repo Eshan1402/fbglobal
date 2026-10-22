@@ -1,0 +1,7 @@
+.next
+.next.nosync
+node_modules.nosync
+package-lock.json
+playwright-report
+test-results
+.data
