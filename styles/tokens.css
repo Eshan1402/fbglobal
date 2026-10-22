@@ -1,0 +1,53 @@
+/* FinBridge design tokens. Single source of truth; Tailwind theme maps onto these (app/globals.css).
+   Contrast ratios verified (see docs/design-direction.md §3). */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f2ec;
+  --surface: #fbfaf7;
+  --ink: #0f1a2a;
+  --muted: #4b5566;
+  --line: #d9d4c8;
+  --accent: #8a5a12;
+  --accent-wash: #ede4d0;
+  --danger: #9b2c2c;
+  --band: #0f1a2a;
+  --on-band: #ece8df;
+  --on-band-muted: #a2acbb;
+  --band-line: #26344b;
+  --band-accent: #d2a857;
+
+  --shadow-pop: 0 12px 32px -12px rgb(15 26 42 / 0.18);
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gutter: 16px;
+  --margin: clamp(20px, 5vw, 72px);
+  --max: 1360px;
+  --header-h: 72px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1320;
+    --surface: #121c2c;
+    --ink: #ece8df;
+    --muted: #a2acbb;
+    --line: #26344b;
+    --accent: #d2a857;
+    --accent-wash: #1e2636;
+    --danger: #f08a8a;
+    --band: #060b14;
+    --on-band: #ece8df;
+    --on-band-muted: #a2acbb;
+    --band-line: #1f2a3d;
+    --band-accent: #d2a857;
+    --shadow-pop: 0 12px 32px -12px rgb(0 0 0 / 0.55);
+  }
+}
