@@ -14,13 +14,32 @@ import { site } from "@/config/site";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import "./globals.css";
 
-const display = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", axes: ["opsz"], display: "swap" });
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap", preload: false });
+const display = Newsreader({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-newsreader",
+  display: "optional",
+}); // no late swap of large display text (LCP)
+const sans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: Credit Rating & Capital Markets Advisory`, template: `%s | ${site.name}` },
+  title: {
+    default: `${site.name}: Credit Rating & Capital Markets Advisory`,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -36,7 +55,13 @@ export const viewport: Viewport = {
   ],
 };
 
-const headerNav: HeaderNav = { about: aboutMenu, services: servicesMenu, dpdp: dpdpMenu, links: primaryLinks, cta };
+const headerNav: HeaderNav = {
+  about: aboutMenu,
+  services: servicesMenu,
+  dpdp: dpdpMenu,
+  links: primaryLinks,
+  cta,
+};
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Reading headers makes every page dynamic, which per-request CSP nonces require.
@@ -73,7 +98,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             email: site.contact.email,
             telephone: site.contact.phone.replace(/\s/g, ""),
             areaServed: "IN",
-            address: { "@type": "PostalAddress", streetAddress: a.line1, addressLocality: a.city, addressRegion: a.region, postalCode: a.postalCode, addressCountry: a.country },
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: a.line1,
+              addressLocality: a.city,
+              addressRegion: a.region,
+              postalCode: a.postalCode,
+              addressCountry: a.country,
+            },
           }}
         />
       </body>

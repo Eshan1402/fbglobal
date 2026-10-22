@@ -2,16 +2,27 @@ import { z } from "zod";
 import { dpdpServices } from "@/config/dpdp";
 import { services } from "@/config/services";
 
+// Zod 4 probes `new Function` for its JIT, which our CSP (no unsafe-eval) correctly blocks.
+z.config({ jitless: true });
+
 export const serviceOptions = [
   ...services.map((s) => ({ value: s.slug, label: s.title, group: "Advisory services" })),
   { value: "dpdp", label: "DPDP compliance (general)", group: "DPDP services" },
-  ...dpdpServices.map((s) => ({ value: `dpdp-${s.slug}`, label: s.navTitle, group: "DPDP services" })),
+  ...dpdpServices.map((s) => ({
+    value: `dpdp-${s.slug}`,
+    label: s.navTitle,
+    group: "DPDP services",
+  })),
   { value: "general", label: "General enquiry", group: "Other" },
 ];
 
 const serviceValues = serviceOptions.map((o) => o.value) as [string, ...string[]];
 
-const name = z.string().trim().min(2, "Please enter your full name.").max(100, "Please keep this under 100 characters.");
+const name = z
+  .string()
+  .trim()
+  .min(2, "Please enter your full name.")
+  .max(100, "Please keep this under 100 characters.");
 const email = z.email("Please enter a valid email address.").max(254);
 const phone = z
   .string()
@@ -27,7 +38,11 @@ export const enquirySchema = z.object({
   phone,
   company: z.string().trim().max(120).optional(),
   service: z.enum(serviceValues, { error: "Please choose a topic." }),
-  message: z.string().trim().min(10, "Please tell us a little more (at least 10 characters).").max(2000),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please tell us a little more (at least 10 characters).")
+    .max(2000),
   consent,
 });
 export type EnquiryInput = z.infer<typeof enquirySchema>;
@@ -63,7 +78,11 @@ export const dataRightsSchema = z.object({
   name,
   email,
   phone,
-  description: z.string().trim().min(10, "Please describe your request (at least 10 characters).").max(2000),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Please describe your request (at least 10 characters).")
+    .max(2000),
   consent,
 });
 export type DataRightsInput = z.infer<typeof dataRightsSchema>;
@@ -75,7 +94,8 @@ export const consentRecordSchema = z.object({
   action: z.enum(["accept_all", "reject_all", "custom", "withdraw"]),
 });
 
-export type ActionResult = { ok: true; ref?: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+export type ActionResult =
+  { ok: true; ref?: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 /** FormData → plain object for zod. Checkbox "on" → true. */
 export function formToObject(form: FormData, fields: string[]): Record<string, unknown> {

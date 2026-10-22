@@ -16,11 +16,17 @@ export function Footer() {
             <br />
             {a.city}, {a.region} {a.postalCode}
             <br />
-            <a href={site.contact.phoneHref} className="mt-3 inline-block text-on-band hover:text-band-accent">
+            <a
+              href={site.contact.phoneHref}
+              className="mt-2 inline-block py-1.5 text-on-band hover:text-band-accent"
+            >
               {site.contact.phone}
             </a>
             <br />
-            <a href={`mailto:${site.contact.email}`} className="text-on-band break-all hover:text-band-accent">
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="inline-block py-1.5 break-all text-on-band hover:text-band-accent"
+            >
               {site.contact.email}
             </a>
           </address>
@@ -32,7 +38,10 @@ export function Footer() {
               <ul className="mt-4 grid gap-2.5 text-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-on-band transition-colors hover:text-band-accent">
+                    <Link
+                      href={l.href}
+                      className="text-on-band transition-colors hover:text-band-accent"
+                    >
                       {l.label}
                     </Link>
                   </li>

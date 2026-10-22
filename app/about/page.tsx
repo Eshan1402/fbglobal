@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About the firm" lead={about.intro} crumbs={[{ href: "/about", label: "About" }]} />
+      <PageHero
+        title="About the firm"
+        lead={about.intro}
+        crumbs={[{ href: "/about", label: "About" }]}
+      />
 
       <section className="container-grid gap-y-8 py-20 md:py-28">
         <div className="col-span-full grid gap-6 text-lead lg:col-span-7 lg:col-start-3">
@@ -33,7 +37,7 @@ export default function AboutPage() {
             {stats.map((s) => (
               <div key={s.label} className="col-span-2 md:col-span-2 lg:col-span-3">
                 <dt className="text-sm text-muted">{s.label}</dt>
-                <dd className="mt-2 text-figure font-light tabular">
+                <dd className="mt-2 text-figure tabular">
                   <Counter value={s.value} />
                   {s.suffix}
                 </dd>
@@ -46,7 +50,10 @@ export default function AboutPage() {
       <section id="goals" className="bg-band text-on-band">
         <div className="container-grid gap-y-12 py-20 md:py-28">
           <h2 className="col-span-full text-h2 lg:col-span-4">What we work towards</h2>
-          <Reveal className="col-span-full grid gap-px bg-band-line md:grid-cols-3 lg:col-span-8" step={0.09}>
+          <Reveal
+            className="col-span-full grid gap-px bg-band-line md:grid-cols-3 lg:col-span-8"
+            step={0.09}
+          >
             {[
               { k: "Goal", v: about.goal },
               { k: "Vision", v: about.vision },
@@ -71,7 +78,9 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="col-span-full text-muted lg:col-span-7 lg:col-start-6">
-          Our team includes {about.disciplines.slice(0, -1).join(", ").toLowerCase()} and {about.disciplines.at(-1)!.toLowerCase()} specialists, based in {site.contact.address.city}.
+          Our team includes {about.disciplines.slice(0, -1).join(", ").toLowerCase()} and{" "}
+          {about.disciplines.at(-1)!.toLowerCase()} specialists, based in{" "}
+          {site.contact.address.city}.
         </p>
       </section>
 

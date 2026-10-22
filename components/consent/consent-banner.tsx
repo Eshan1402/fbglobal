@@ -20,22 +20,29 @@ export function ConsentBanner() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease, delay: 0.6 } }}
           exit={{ opacity: 0, y: 12, transition: { duration: 0.25, ease } }}
-          className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-[44rem] border border-line bg-surface p-5 shadow-pop md:inset-x-auto md:left-6 md:bottom-6 md:p-6"
+          className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-[44rem] border border-line bg-surface p-5 shadow-pop md:inset-x-auto md:bottom-6 md:left-6 md:p-6"
         >
-          <h2 className="font-sans text-base font-semibold text-ink">Your privacy choices</h2>
+          <h2 className="font-sans text-base font-medium text-ink">Your privacy choices</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            We use strictly necessary cookies to run this site. With your permission we would also use analytics to understand which pages are useful.
-            Nothing optional runs until you choose. Read our{" "}
+            We use strictly necessary cookies to run this site. With your permission we would also
+            use analytics to understand which pages are useful. Nothing optional runs until you
+            choose. Read our{" "}
             <Link href="/cookie-policy" className="text-ink underline underline-offset-4">
               Cookie Policy
             </Link>
             .
           </p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
-            <Button variant="secondary" onClick={() => save({ analytics: false, marketing: false }, "reject_all")}>
+            <Button
+              variant="secondary"
+              onClick={() => save({ analytics: false, marketing: false }, "reject_all")}
+            >
               Reject all
             </Button>
-            <Button variant="secondary" onClick={() => save({ analytics: true, marketing: true }, "accept_all")}>
+            <Button
+              variant="secondary"
+              onClick={() => save({ analytics: true, marketing: true }, "accept_all")}
+            >
               Accept all
             </Button>
             <button

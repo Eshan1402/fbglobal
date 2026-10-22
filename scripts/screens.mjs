@@ -6,7 +6,7 @@ const [base, out, ...paths] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 for (const width of [1440, 375]) {
-  const ctx = await browser.newContext({ viewport: { width, height: width > 400 ? 900 : 812 }, reducedMotion: "reduce" });
+  const ctx = await browser.newContext({ viewport: { width, height: width > 400 ? 900 : 812 }, reducedMotion: "reduce", colorScheme: process.env.SCHEME === "dark" ? "dark" : "light" });
   const consent = { id: "00000000-0000-4000-8000-000000000000", v: "1.0", analytics: false, marketing: false, t: "" };
   await ctx.addCookies([{ name: "fb_consent", value: encodeURIComponent(JSON.stringify(consent)), url: base }]);
   const page = await ctx.newPage();
@@ -20,7 +20,7 @@ for (const width of [1440, 375]) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(700);
-    const name = (path === "/" ? "home" : path.slice(1).replaceAll("/", "_")) + `-${width}.png`;
+    const name = (path === "/" ? "home" : path.slice(1).replaceAll("/", "_")) + `-${width}${process.env.SCHEME === "dark" ? "-dark" : ""}.png`;
     await page.screenshot({ path: `${out}/${name}`, fullPage: true });
     console.log(name);
   }

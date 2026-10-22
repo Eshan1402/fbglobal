@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-type TurnstileApi = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; remove: (id: string) => void; reset: (id: string) => void };
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  remove: (id: string) => void;
+  reset: (id: string) => void;
+};
 declare global {
   interface Window {
     turnstile?: TurnstileApi;
@@ -34,22 +38,35 @@ export function Turnstile({ resetKey }: { resetKey: number }) {
 
   useEffect(() => {
     let cancelled = false;
-    load()
-      .then(() => {
-        if (cancelled || !ref.current || !window.turnstile) return;
-        id.current = window.turnstile.render(ref.current, {
-          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-          appearance: "interaction-only",
-          theme: "auto",
-        });
-      })
-      .catch(() => {});
+    // Load Cloudflare only when the form approaches the viewport (performance, and no third-party call for visitors who never reach a form).
+    const start = () =>
+      load()
+        .then(() => {
+          if (cancelled || !ref.current || !window.turnstile) return;
+          id.current = window.turnstile.render(ref.current, {
+            sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+            appearance: "interaction-only",
+            theme: "auto",
+          });
+        })
+        .catch(() => {});
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          void start();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (ref.current) io.observe(ref.current);
     return () => {
+      io.disconnect();
       cancelled = true;
       if (id.current) window.turnstile?.remove(id.current);
       id.current = null;
     };
   }, [resetKey]);
 
-  return <div ref={ref} className="min-h-0 empty:hidden" />;
+  return <div ref={ref} className="min-h-px" />;
 }
