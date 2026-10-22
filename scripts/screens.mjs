@@ -11,7 +11,7 @@ for (const width of [1440, 375]) {
   await ctx.addCookies([{ name: "fb_consent", value: encodeURIComponent(JSON.stringify(consent)), url: base }]);
   const page = await ctx.newPage();
   for (const path of paths) {
-    await page.goto(base + path, { waitUntil: "networkidle" });
+    await page.goto(base + path, { waitUntil: "load" });
     // Walk the page so whileInView reveals fire, then return to top.
     const h = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < h; y += 400) {

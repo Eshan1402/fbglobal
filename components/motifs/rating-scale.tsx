@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { useRef } from "react";
 
@@ -20,9 +20,9 @@ const TO = 5; // A
 /** Scroll-linked marker climbing an (illustrative) long-term rating scale. */
 export function RatingScale() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
   const pct = (i: number) => (i / (GRADES.length - 1)) * 100;
+  // Reduced motion: final state is forced in CSS (motion-reduce:!…), identical on server and client.
   const left = useTransform(scrollYProgress, [0, 1], [`${pct(FROM)}%`, `${pct(TO)}%`]);
   const fill = useTransform(scrollYProgress, [0, 1], [pct(FROM) / 100, pct(TO) / 100]);
 
@@ -31,8 +31,8 @@ export function RatingScale() {
       <div className="relative mx-3 md:mx-8">
         <div className="h-px w-full bg-line" />
         <m.div
-          className="absolute top-0 left-0 h-[2px] w-full origin-left bg-accent"
-          style={{ scaleX: reduce ? pct(TO) / 100 : fill }}
+          className="absolute top-0 left-0 h-[2px] w-full origin-left bg-accent motion-reduce:![transform:scaleX(0.7143)]"
+          style={{ scaleX: fill }}
           aria-hidden
         />
         <ol className="absolute inset-x-0 top-0">
@@ -46,8 +46,8 @@ export function RatingScale() {
         </ol>
         <m.span
           aria-hidden
-          className="absolute top-0 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-accent shadow-[0_0_0_1px_var(--accent)]"
-          style={{ left: reduce ? `${pct(TO)}%` : left }}
+          className="absolute top-0 size-4 -translate-x-1/2 motion-reduce:!left-[71.43%] -translate-y-1/2 rounded-full border-2 border-bg bg-accent shadow-[0_0_0_1px_var(--accent)]"
+          style={{ left }}
         />
       </div>
       <figcaption className="mt-24 max-w-[68ch] text-sm text-muted lg:mt-28">
