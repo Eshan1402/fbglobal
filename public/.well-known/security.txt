@@ -1,0 +1,5 @@
+Contact: mailto:[PLACEHOLDER: security contact email]
+Expires: 2027-10-22T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://fbglobal.in/.well-known/security.txt
+Policy: https://fbglobal.in/privacy-policy#security-safeguards
