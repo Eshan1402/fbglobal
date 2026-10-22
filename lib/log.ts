@@ -14,7 +14,8 @@ type Level = "info" | "warn" | "error";
 
 /** Structured log line. Pass only non-personal context; strings are masked as a backstop. */
 export function log(level: Level, event: string, ctx: Record<string, unknown> = {}) {
-  const line = mask(JSON.stringify({ t: new Date().toISOString(), level, event, ...ctx }));
-  console[level](line);
+  // Mask the event payload only, so the timestamp is never mistaken for a phone number.
+  const body = mask(JSON.stringify({ event, ...ctx }));
+  const sink = { info: console.info, warn: console.warn, error: console.error }[level];
+  sink(`{"t":"${new Date().toISOString()}","level":"${level}",${body.slice(1)}`);
 }
-

@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type BaseSyntheticEvent, type ReactNode } from "react";
 import type { FieldValues, UseFormReturn } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/forms/schemas";
@@ -24,8 +24,17 @@ type Props<T extends FieldValues> = {
 };
 
 /** Shared form chrome: purpose statement, honeypot, Turnstile, server errors, success state. */
-export function FormShell<T extends FieldValues>({ form, action, purpose, submitLabel, successTitle, successBody, children, encType, testId }: Props<T>) {
-  const ref = useRef<HTMLFormElement>(null);
+export function FormShell<T extends FieldValues>({
+  form,
+  action,
+  purpose,
+  submitLabel,
+  successTitle,
+  successBody,
+  children,
+  encType,
+  testId,
+}: Props<T>) {
   const [serverError, setServerError] = useState("");
   const [done, setDone] = useState<{ ref?: string } | null>(null);
   const [resetKey, setResetKey] = useState(0);
@@ -35,10 +44,11 @@ export function FormShell<T extends FieldValues>({ form, action, purpose, submit
     formState: { isSubmitting },
   } = form;
 
-  const onValid = async () => {
-    if (!ref.current) return;
+  const onValid = async (_: T, event?: BaseSyntheticEvent) => {
+    const formEl = event?.target as HTMLFormElement | undefined;
+    if (!formEl) return;
     setServerError("");
-    const result = await action(new FormData(ref.current));
+    const result = await action(new FormData(formEl));
     if (result.ok) {
       setDone({ ref: result.ref });
       form.reset();
@@ -65,14 +75,17 @@ export function FormShell<T extends FieldValues>({ form, action, purpose, submit
             <CircleCheck aria-hidden strokeWidth={1.5} className="size-7 text-accent" />
             <h3 className="mt-4 font-display text-h3">{successTitle}</h3>
             <div className="mt-2 text-muted">{successBody(done.ref)}</div>
-            <button type="button" onClick={() => setDone(null)} className="mt-6 text-sm font-medium text-ink underline underline-offset-4 hover:text-accent">
+            <button
+              type="button"
+              onClick={() => setDone(null)}
+              className="mt-6 text-sm font-medium text-ink underline underline-offset-4 hover:text-accent"
+            >
               Send another
             </button>
           </m.div>
         ) : (
           <m.form
             key="form"
-            ref={ref}
             data-testid={testId}
             noValidate
             encType={encType}
@@ -84,7 +97,13 @@ export function FormShell<T extends FieldValues>({ form, action, purpose, submit
             {/* Honeypot: hidden from people and assistive tech. */}
             <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
               <label htmlFor={`${testId}-website`}>Leave this field empty</label>
-              <input id={`${testId}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+              <input
+                id={`${testId}-website`}
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
             </div>
             {children}
             <Turnstile resetKey={resetKey} />
@@ -99,7 +118,10 @@ export function FormShell<T extends FieldValues>({ form, action, purpose, submit
               </Button>
               <p className="text-xs text-muted">
                 See our{" "}
-                <Link href="/privacy-policy" className="underline underline-offset-4 hover:text-ink">
+                <Link
+                  href="/privacy-policy"
+                  className="underline underline-offset-4 hover:text-ink"
+                >
                   Privacy Policy
                 </Link>
                 .

@@ -1,7 +1,7 @@
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-export default [
+const config = [
   ...nextVitals,
   ...nextTs,
   {
@@ -12,5 +12,8 @@ export default [
       eqeqeq: "error",
     },
   },
+  { files: ["scripts/**"], rules: { "no-console": "off" } },
   { ignores: [".next/**", ".next.nosync/**", "node_modules.nosync/**", "next-env.d.ts", "playwright-report/**", "test-results/**"] },
 ];
+
+export default config;
