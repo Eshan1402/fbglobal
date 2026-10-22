@@ -1,0 +1,138 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { ButtonLink } from "@/components/ui/button";
+import { Reveal, RevealItem } from "@/components/ui/reveal";
+import { OnThisPage } from "./on-this-page";
+import { PageHero } from "./page-hero";
+
+type Props = {
+  crumbs: { href: string; label: string }[];
+  eyebrow: string;
+  title: string;
+  lead: string;
+  overview: string[];
+  offerings: { title: string; detail?: string }[];
+  audience: string[];
+  process: readonly { title: string; body: string }[];
+  related: { href: string; title: string; short: string }[];
+  formService: string;
+  feature?: ReactNode; // optional signature visual between overview and offerings
+  extraLinks?: { href: string; label: string }[];
+};
+
+const sections = [
+  { id: "overview", label: "Overview" },
+  { id: "what-we-offer", label: "What we offer" },
+  { id: "who-its-for", label: "Who it's for" },
+  { id: "process", label: "How we work" },
+  { id: "related", label: "Related services" },
+  { id: "enquire", label: "Enquire" },
+];
+
+/** Shared template for the 11 advisory services and 7 DPDP services. */
+export function ServiceTemplate(p: Props) {
+  return (
+    <article>
+      <PageHero eyebrow={p.eyebrow} title={p.title} lead={p.lead} crumbs={p.crumbs}>
+        <ButtonLink href="#enquire" variant="on-band">
+          Book a Consultation
+        </ButtonLink>
+      </PageHero>
+
+      <div className="container-grid">
+        <aside className="hidden pt-24 lg:col-span-2 lg:block">
+          <OnThisPage items={sections} />
+        </aside>
+
+        <div className="col-span-full lg:col-span-9 lg:col-start-4">
+          <section id="overview" className="grid gap-6 py-16 md:py-24">
+            <h2 className="sr-only">Overview</h2>
+            {p.overview.map((para, i) => (
+              <p key={i} className={i === 0 ? "max-w-[34ch] font-display text-h3 leading-snug md:text-[2rem]" : "max-w-[68ch] text-lead text-muted"}>
+                {para}
+              </p>
+            ))}
+          </section>
+
+          {p.feature}
+
+          <section id="what-we-offer" className="border-t border-line py-16 md:py-24">
+            <h2 className="text-h2">What we offer</h2>
+            <Reveal as="ol" className="mt-10 grid gap-x-10 md:grid-cols-2">
+              {p.offerings.map((o, i) => (
+                <RevealItem as="li" key={o.title} className="flex gap-5 border-t border-line py-6">
+                  <span className="tabular font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-medium text-ink">{o.title}</h3>
+                    {o.detail && <p className="mt-1.5 text-muted">{o.detail}</p>}
+                  </div>
+                </RevealItem>
+              ))}
+            </Reveal>
+            {p.extraLinks && (
+              <p className="mt-8 text-muted">
+                See also:{" "}
+                {p.extraLinks.map((l, i) => (
+                  <span key={l.href}>
+                    {i > 0 && ", "}
+                    <Link href={l.href} className="text-ink underline underline-offset-4 hover:text-accent">
+                      {l.label}
+                    </Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
+          </section>
+
+          <section id="who-its-for" className="grid gap-8 bg-accent-wash p-8 md:grid-cols-9 md:p-12">
+            <h2 className="text-h2 md:col-span-3">Who it&rsquo;s for</h2>
+            <ul className="grid gap-4 md:col-span-6">
+              {p.audience.map((a) => (
+                <li key={a} className="flex gap-4 text-lead">
+                  <span aria-hidden className="mt-[0.7em] h-px w-5 shrink-0 bg-accent" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="process" className="py-16 md:py-24">
+            <h2 className="text-h2">How we work</h2>
+            <div className="mt-12 grid">
+              <ProcessTimeline steps={p.process} />
+            </div>
+          </section>
+
+          <section id="related" className="border-t border-line py-16 md:py-20" data-no-print>
+            <h2 className="text-h3">Related services</h2>
+            <ul className="mt-6 grid gap-px bg-line md:grid-cols-3">
+              {p.related.map((r) => (
+                <li key={r.href} className="bg-bg">
+                  <Link href={r.href} className="group flex h-full flex-col gap-2 p-5 transition-[background-color,transform] duration-300 ease-brand hover:-translate-y-1 hover:bg-surface md:p-6">
+                    <span className="font-medium text-ink group-hover:text-accent">{r.title}</span>
+                    <span className="text-sm text-muted">{r.short}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <section id="enquire" className="border-t border-line bg-surface" data-no-print>
+        <div className="container-grid gap-y-10 py-20 md:py-28">
+          <div className="col-span-full lg:col-span-4">
+            <h2 className="text-h2">Discuss {p.title.toLowerCase().startsWith("dpdp") ? "DPDP compliance" : "this service"} with us</h2>
+            <p className="mt-4 max-w-[40ch] text-muted">Tell us where you are and what you need. We reply within two working days.</p>
+          </div>
+          <div className="col-span-full lg:col-span-7 lg:col-start-6">
+            <EnquiryForm defaultService={p.formService} />
+          </div>
+        </div>
+      </section>
+    </article>
+  );
+}
