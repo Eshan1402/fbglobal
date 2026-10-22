@@ -72,9 +72,9 @@ export default function HomePage() {
           <h2 id="services-h" className="text-h2">
             What we do
           </h2>
-          <TextLink href="/services" className="hidden shrink-0 md:inline-flex">
-            All services
-          </TextLink>
+          <div className="hidden shrink-0 md:block">
+            <TextLink href="/services">All services</TextLink>
+          </div>
         </div>
 
         <div className="col-span-full bg-band p-8 text-on-band md:p-12 lg:col-span-7">

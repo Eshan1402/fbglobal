@@ -152,9 +152,9 @@ export function Header({ nav }: { nav: HeaderNav }) {
         </NM.Root>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href={nav.cta.href} className="hidden sm:inline-flex">
-            {nav.cta.label}
-          </ButtonLink>
+          <div className="hidden sm:block">
+            <ButtonLink href={nav.cta.href}>{nav.cta.label}</ButtonLink>
+          </div>
           <MobileNav nav={nav} />
         </div>
       </div>

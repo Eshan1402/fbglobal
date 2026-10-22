@@ -179,3 +179,15 @@
   from { opacity: 1; }
   to { opacity: 0; }
 }
+
+/* Long-form legal copy */
+.prose-legal > * + * { margin-top: 1rem; }
+.prose-legal strong { color: var(--ink); font-weight: 500; }
+.prose-legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.prose-legal a:hover { color: var(--accent); }
+.prose-legal ul { list-style: none; display: grid; gap: 0.5rem; }
+.prose-legal ul > li { position: relative; padding-left: 1.5rem; }
+.prose-legal ul > li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; height: 1px; background: var(--accent); }
+.prose-legal table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.prose-legal th { text-align: left; font-weight: 500; color: var(--ink); }
+.prose-legal th, .prose-legal td { border-bottom: 1px solid var(--line); padding: 0.75rem 1rem 0.75rem 0; vertical-align: top; }
