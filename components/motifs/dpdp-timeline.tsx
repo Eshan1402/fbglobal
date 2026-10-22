@@ -6,12 +6,18 @@ const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en
 export function DpdpTimeline({ tone = "paper", compact = false }: { tone?: "paper" | "band"; compact?: boolean }) {
   const items = compact ? dpdpDates.items.slice(1) : dpdpDates.items;
   const t = (iso: string) => new Date(`${iso}T00:00:00Z`).getTime();
-  const start = t(items[0]!.date);
-  const end = t(items[items.length - 1]!.date);
   const now = Date.now();
-  const pos = (ms: number) => Math.min(100, Math.max(0, ((ms - start) / (end - start)) * 100));
-  const todayPct = pos(now);
+  const n = items.length;
+  // Dates sit at equal intervals (labels never collide); "today" is interpolated within its segment.
   const nextIndex = items.findIndex((i) => t(i.date) > now);
+  const todayPct = (() => {
+    if (nextIndex === -1) return 100;
+    if (nextIndex === 0) return 0;
+    const a = t(items[nextIndex - 1]!.date);
+    const b = t(items[nextIndex]!.date);
+    return ((nextIndex - 1 + (now - a) / (b - a)) / (n - 1)) * 100;
+  })();
+  const pos = (i: number) => (i / (n - 1)) * 100;
   const muted = tone === "band" ? "text-on-band-muted" : "text-muted";
   const accent = tone === "band" ? "text-band-accent" : "text-accent";
   const line = tone === "band" ? "bg-band-line" : "bg-line";
@@ -31,10 +37,10 @@ export function DpdpTimeline({ tone = "paper", compact = false }: { tone?: "pape
           <span className={`mx-auto block size-3 rounded-full ${dot} ring-4 ring-current/10`} />
         </div>
         {items.map((it, i) => {
-          const left = pos(t(it.date));
+          const left = pos(i);
           const align = i === 0 ? "translate-x-0 text-left" : i === items.length - 1 ? "-translate-x-full text-right" : "-translate-x-1/2 text-center";
           return (
-            <div key={it.date} className={`absolute top-[3.75rem] w-56 ${align}`} style={{ left: `${left}%` }}>
+            <div key={it.date} className={`absolute top-[3.75rem] ${compact ? "w-44" : "w-56"} ${align}`} style={{ left: `${left}%` }}>
               <span className={`block size-2.5 rounded-full border ${tone === "band" ? "border-on-band bg-band" : "border-ink bg-bg"} ${i === 0 ? "" : i === items.length - 1 ? "ml-auto" : "mx-auto"}`} />
               <p className={`tabular mt-4 font-mono text-sm ${t(it.date) <= now ? muted : accent}`}>{fmt(it.date)}</p>
               <p className="mt-1 font-medium">{it.title}</p>

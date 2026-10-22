@@ -21,7 +21,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-end bg-band px-[var(--margin)] pt-16 pb-14 text-on-band lg:col-span-7 lg:pt-24 lg:pb-20">
           <div className="max-w-[44rem] lg:ml-auto lg:w-full lg:pr-12">
             <p className="label text-band-accent">Credit rating &amp; capital markets advisory</p>
-            <h1 className="mt-6 text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] leading-[1.04] tracking-[-0.02em]">
+            <h1 className="mt-6 text-[clamp(2.375rem,1.7rem+2.6vw,3.75rem)] leading-[1.06] tracking-[-0.02em]">
               Prepared for the rating.
               <br />
               Ready for the capital.
