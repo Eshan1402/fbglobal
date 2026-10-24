@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProcessTimeline } from "@/components/motifs/process-timeline";
 import { CtaBand } from "@/components/sections/cta-band";
+import { SharedTitle } from "@/components/ui/hero-text";
 import { PageHero } from "@/components/sections/page-hero";
 import { pillars, process, servicesByPillar } from "@/config/services";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Credit rating advisory, fund raising, IPO advisory, assurance, risk, tax, corporate advisory, outsourcing and IT services for enterprises across India.",
+  description:
+    "Credit rating advisory, fund raising, IPO advisory, assurance, risk, tax, corporate advisory, outsourcing and IT services for enterprises across India.",
   alternates: { canonical: "/services" },
 };
 
@@ -22,23 +24,33 @@ export default function ServicesPage() {
 
       <div className="container-grid">
         {pillars.map((p) => (
-          <section key={p.id} aria-labelledby={`pillar-${p.id}`} className="col-span-full grid gap-y-8 border-b border-line py-16 md:py-20 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
+          <section
+            key={p.id}
+            aria-labelledby={`pillar-${p.id}`}
+            className="col-span-full grid gap-y-8 py-12 md:py-16 lg:grid-cols-12 lg:gap-x-[var(--gutter)]"
+          >
             <div className="lg:col-span-4">
-              <p className={`tabular font-mono text-sm ${p.core ? "text-accent" : "text-muted"}`}>
-                {p.number}
-                {p.core && " · Core practice"}
-              </p>
-              <h2 id={`pillar-${p.id}`} className="mt-3 text-h2">
+              {p.core && <p className="label text-accent">Core practice</p>}
+              <h2 id={`pillar-${p.id}`} className="mt-2 text-h2">
                 {p.title}
               </h2>
               <p className="mt-4 max-w-[38ch] text-muted">{p.summary}</p>
             </div>
-            <ul className={`grid gap-px bg-line lg:col-span-7 lg:col-start-6 ${servicesByPillar(p.id).length > 2 ? "md:grid-cols-2" : ""}`}>
+            <ul
+              className={`grid gap-3 lg:col-span-7 lg:col-start-6 ${servicesByPillar(p.id).length > 2 ? "md:grid-cols-2" : ""}`}
+            >
               {servicesByPillar(p.id).map((s) => (
-                <li key={s.slug} className="bg-bg">
-                  <Link href={`/services/${s.slug}`} className="group flex h-full flex-col gap-2 py-6 pr-6 transition-[background-color,transform] duration-300 ease-brand hover:-translate-y-1 hover:bg-surface md:p-6">
-                    <span className="text-[1.0625rem] font-medium text-ink group-hover:text-accent">{s.title}</span>
-                    <span className="text-muted">{s.short}</span>
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className={`group flex h-full flex-col gap-2 rounded-[20px] p-6 transition-transform duration-500 ease-brand hover:scale-[1.02] ${p.core ? "bg-band text-on-band" : "bg-surface"}`}
+                  >
+                    <span
+                      className={`text-[1.1875rem] font-semibold tracking-[-0.014em] ${p.core ? "group-hover:text-band-accent" : "text-ink group-hover:text-accent"}`}
+                    >
+                      <SharedTitle name={`svc-${s.slug}`}>{s.title}</SharedTitle>
+                    </span>
+                    <span className={p.core ? "text-on-band-muted" : "text-muted"}>{s.short}</span>
                   </Link>
                 </li>
               ))}

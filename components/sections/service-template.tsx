@@ -20,6 +20,8 @@ type Props = {
   formService: string;
   feature?: ReactNode; // optional signature visual between overview and offerings
   extraLinks?: { href: string; label: string }[];
+  /** Shared-element name so the clicked service title morphs into this page heading. */
+  titleName?: string;
 };
 
 const sections = [
@@ -35,10 +37,14 @@ const sections = [
 export function ServiceTemplate(p: Props) {
   return (
     <article>
-      <PageHero eyebrow={p.eyebrow} title={p.title} lead={p.lead} crumbs={p.crumbs}>
-        <ButtonLink href="#enquire" variant="on-band">
-          Book a Consultation
-        </ButtonLink>
+      <PageHero
+        eyebrow={p.eyebrow}
+        title={p.title}
+        lead={p.lead}
+        crumbs={p.crumbs}
+        titleName={p.titleName}
+      >
+        <ButtonLink href="#enquire">Book a Consultation</ButtonLink>
       </PageHero>
 
       <div className="container-grid">
@@ -50,7 +56,14 @@ export function ServiceTemplate(p: Props) {
           <section id="overview" className="grid gap-6 py-16 md:py-24">
             <h2 className="sr-only">Overview</h2>
             {p.overview.map((para, i) => (
-              <p key={i} className={i === 0 ? "max-w-[34ch] font-display text-h3 leading-snug md:text-[2rem]" : "max-w-[68ch] text-lead text-muted"}>
+              <p
+                key={i}
+                className={
+                  i === 0
+                    ? "max-w-[30ch] text-h3 leading-snug font-semibold md:text-[2.25rem]"
+                    : "max-w-[68ch] text-lead text-muted"
+                }
+              >
                 {para}
               </p>
             ))}
@@ -60,12 +73,18 @@ export function ServiceTemplate(p: Props) {
 
           <section id="what-we-offer" className="border-t border-line py-16 md:py-24">
             <h2 className="text-h2">What we offer</h2>
-            <Reveal as="ol" className="mt-10 grid gap-x-10 md:grid-cols-2">
+            <Reveal as="ol" className="mt-10 grid gap-3 md:grid-cols-2">
               {p.offerings.map((o, i) => (
-                <RevealItem as="li" key={o.title} className="flex gap-5 border-t border-line py-6">
-                  <span className="tabular font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <RevealItem
+                  as="li"
+                  key={o.title}
+                  className="flex gap-5 rounded-[20px] bg-surface p-6 transition-transform duration-500 ease-brand hover:scale-[1.01]"
+                >
+                  <span className="font-mono text-sm text-muted tabular">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div>
-                    <h3 className="font-medium text-ink">{o.title}</h3>
+                    <h3 className="text-[1.1875rem] tracking-[-0.014em] text-ink">{o.title}</h3>
                     {o.detail && <p className="mt-1.5 text-muted">{o.detail}</p>}
                   </div>
                 </RevealItem>
@@ -77,7 +96,7 @@ export function ServiceTemplate(p: Props) {
                 {p.extraLinks.map((l, i) => (
                   <span key={l.href}>
                     {i > 0 && ", "}
-                    <Link href={l.href} className="text-ink underline underline-offset-4 hover:text-accent">
+                    <Link href={l.href} className="text-accent hover:underline">
                       {l.label}
                     </Link>
                   </span>
@@ -87,12 +106,15 @@ export function ServiceTemplate(p: Props) {
             )}
           </section>
 
-          <section id="who-its-for" className="grid gap-8 bg-accent-wash p-8 md:grid-cols-9 md:p-12">
+          <section
+            id="who-its-for"
+            className="tile grid gap-8 bg-band p-8 text-on-band md:grid-cols-9 md:p-12"
+          >
             <h2 className="text-h2 md:col-span-3">Who it&rsquo;s for</h2>
             <ul className="grid gap-4 md:col-span-6">
               {p.audience.map((a) => (
                 <li key={a} className="flex gap-4 text-lead">
-                  <span aria-hidden className="mt-[0.7em] h-px w-5 shrink-0 bg-accent" />
+                  <span aria-hidden className="mt-[0.7em] h-px w-5 shrink-0 bg-band-signal" />
                   {a}
                 </li>
               ))}
@@ -108,11 +130,16 @@ export function ServiceTemplate(p: Props) {
 
           <section id="related" className="border-t border-line py-16 md:py-20" data-no-print>
             <h2 className="text-h3">Related services</h2>
-            <ul className="mt-6 grid gap-px bg-line md:grid-cols-3">
+            <ul className="mt-6 grid gap-3 md:grid-cols-3">
               {p.related.map((r) => (
-                <li key={r.href} className="bg-bg">
-                  <Link href={r.href} className="group flex h-full flex-col gap-2 p-5 transition-[background-color,transform] duration-300 ease-brand hover:-translate-y-1 hover:bg-surface md:p-6">
-                    <span className="font-medium text-ink group-hover:text-accent">{r.title}</span>
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    className="group flex h-full flex-col gap-2 rounded-[20px] bg-surface p-6 transition-transform duration-500 ease-brand hover:scale-[1.02]"
+                  >
+                    <span className="text-[1.1875rem] font-semibold tracking-[-0.014em] text-ink group-hover:text-accent">
+                      {r.title}
+                    </span>
                     <span className="text-sm text-muted">{r.short}</span>
                   </Link>
                 </li>
@@ -122,11 +149,17 @@ export function ServiceTemplate(p: Props) {
         </div>
       </div>
 
-      <section id="enquire" className="border-t border-line bg-surface" data-no-print>
+      <section id="enquire" className="bg-surface" data-no-print>
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
-            <h2 className="text-h2">Discuss {p.title.toLowerCase().startsWith("dpdp") ? "DPDP compliance" : "this service"} with us</h2>
-            <p className="mt-4 max-w-[40ch] text-muted">Tell us where you are and what you need. We reply within two working days.</p>
+            <h2 className="text-h2">
+              Discuss{" "}
+              {p.title.toLowerCase().startsWith("dpdp") ? "DPDP compliance" : "this service"} with
+              us
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-muted">
+              Tell us where you are and what you need. We reply within two working days.
+            </p>
           </div>
           <div className="col-span-full lg:col-span-7 lg:col-start-6">
             <EnquiryForm defaultService={p.formService} />

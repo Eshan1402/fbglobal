@@ -13,7 +13,7 @@ const config = [
     },
   },
   { files: ["scripts/**"], rules: { "no-console": "off" } },
-  { ignores: [".next/**", ".next.nosync/**", "node_modules.nosync/**", "next-env.d.ts", "playwright-report/**", "test-results/**"] },
+  { ignores: [".claude/**", ".next/**", ".next.nosync/**", "node_modules.nosync/**", "next-env.d.ts", "playwright-report/**", "test-results/**"] },
 ];
 
 export default config;

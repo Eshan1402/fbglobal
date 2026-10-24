@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
 import { cookies, headers } from "next/headers";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { Analytics } from "@/components/consent/analytics";
 import { ConsentBanner } from "@/components/consent/consent-banner";
 import { ConsentPanel } from "@/components/consent/consent-panel";
@@ -14,25 +14,8 @@ import { site } from "@/config/site";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import "./globals.css";
 
-const display = Newsreader({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-newsreader",
-  display: "optional",
-}); // no late swap of large display text (LCP)
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-sans",
-  display: "swap",
-});
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-  preload: false,
-});
+// Self-hosted fallback for non-Apple devices; Apple devices render SF Pro via the system stack (globals.css).
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -50,8 +33,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1320" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
   ],
 };
 
@@ -70,7 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const a = site.contact.address;
 
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-IN" className={inter.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -81,7 +64,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Providers consent={consent}>
           <Header nav={headerNav} />
           <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-            {children}
+            <ViewTransition default="page-swap">{children}</ViewTransition>
           </main>
           <Footer />
           <ConsentBanner />

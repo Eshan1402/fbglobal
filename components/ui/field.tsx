@@ -3,9 +3,16 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-xs border border-muted/70 bg-surface px-3.5 py-2.5 text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-ink focus-visible:border-ink focus-visible:outline-2 aria-[invalid=true]:border-danger";
+  "w-full rounded-xs border border-field bg-raised px-4 py-3 text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-ink focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_18%,transparent)] focus-visible:outline-none aria-[invalid=true]:border-danger";
 
-type FieldProps = { id: string; label: string; optional?: boolean; hint?: ReactNode; error?: string; children: ReactNode };
+type FieldProps = {
+  id: string;
+  label: string;
+  optional?: boolean;
+  hint?: ReactNode;
+  error?: string;
+  children: ReactNode;
+};
 
 /** Label above, hint and error below, all wired with aria-describedby by the control. */
 export function Field({ id, label, optional, hint, error, children }: FieldProps) {
@@ -33,18 +40,29 @@ export function Field({ id, label, optional, hint, error, children }: FieldProps
 export const describedBy = (id: string, hint?: boolean, error?: string) =>
   [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
 
-export const Input = ({ className, ...p }: ComponentProps<"input">) => <input className={cn(control, "min-h-11", className)} {...p} />;
+export const Input = ({ className, ...p }: ComponentProps<"input">) => (
+  <input className={cn(control, "min-h-11", className)} {...p} />
+);
 export const Textarea = ({ className, ...p }: ComponentProps<"textarea">) => (
   <textarea className={cn(control, "min-h-36 resize-y", className)} {...p} />
 );
 export const Select = ({ className, ...p }: ComponentProps<"select">) => (
   <div className="relative">
     <select className={cn(control, "min-h-11 appearance-none pr-10", className)} {...p} />
-    <ChevronDown aria-hidden strokeWidth={1.5} className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted" />
+    <ChevronDown
+      aria-hidden
+      strokeWidth={1.5}
+      className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted"
+    />
   </div>
 );
 
-export function Checkbox({ id, error, children, ...p }: ComponentProps<"input"> & { id: string; error?: string; children: ReactNode }) {
+export function Checkbox({
+  id,
+  error,
+  children,
+  ...p
+}: ComponentProps<"input"> & { id: string; error?: string; children: ReactNode }) {
   return (
     <div className="grid gap-2">
       <div className="flex items-start gap-3">

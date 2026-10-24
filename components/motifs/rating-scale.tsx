@@ -31,7 +31,7 @@ export function RatingScale() {
       <div className="relative mx-3 md:mx-8">
         <div className="h-px w-full bg-line" />
         <m.div
-          className="absolute top-0 left-0 h-[2px] w-full origin-left bg-accent motion-reduce:![transform:scaleX(0.7143)]"
+          className="absolute top-0 left-0 h-[2px] w-full origin-left bg-signal motion-reduce:![transform:scaleX(0.7143)]"
           style={{ scaleX: fill }}
           aria-hidden
         />
@@ -39,19 +39,26 @@ export function RatingScale() {
           {GRADES.map((r, i) => (
             <li key={r.g} className="absolute -translate-x-1/2" style={{ left: `${pct(i)}%` }}>
               <span className="block h-3 w-px bg-ink/60" />
-              <span className={`mt-3 block font-mono text-sm md:text-base ${i >= TO ? "text-accent" : "text-ink"}`}>{r.g}</span>
-              <span className="mt-1 hidden w-24 -translate-x-[calc(50%-0.75rem)] text-center text-xs text-muted lg:block">{r.note}</span>
+              <span
+                className={`mt-3 block font-mono text-sm md:text-base ${i >= TO ? "font-semibold text-ink" : "text-muted"}`}
+              >
+                {r.g}
+              </span>
+              <span className="mt-1 hidden w-24 -translate-x-[calc(50%-0.75rem)] text-center text-xs text-muted lg:block">
+                {r.note}
+              </span>
             </li>
           ))}
         </ol>
         <m.span
           aria-hidden
-          className="absolute top-0 size-4 -translate-x-1/2 motion-reduce:!left-[71.43%] -translate-y-1/2 rounded-full border-2 border-bg bg-accent shadow-[0_0_0_1px_var(--accent)]"
+          className="absolute top-0 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-signal shadow-[0_0_0_1px_var(--signal)] motion-reduce:!left-[71.43%]"
           style={{ left }}
         />
       </div>
       <figcaption className="mt-24 max-w-[68ch] text-sm text-muted lg:mt-28">
-        Illustrative long-term rating scale. Ratings are assigned independently by SEBI-registered Credit Rating Agencies. Our work improves the quality and completeness of what they assess.
+        Illustrative long-term rating scale. Ratings are assigned independently by SEBI-registered
+        Credit Rating Agencies. Our work improves the quality and completeness of what they assess.
       </figcaption>
     </figure>
   );

@@ -2,45 +2,23 @@ import Link from "next/link";
 import { ManageCookiesButton } from "@/components/consent/consent-panel";
 import { footerColumns } from "@/config/nav";
 import { site } from "@/config/site";
-import { Logo } from "./logo";
 
+/** Apple-style footer: quiet surface, small but legible (14px) type, grouped link columns. */
 export function Footer() {
   const a = site.contact.address;
   return (
-    <footer data-site-footer className="bg-band text-on-band">
-      <div className="container-grid gap-y-12 py-16 md:py-24">
-        <div className="col-span-full lg:col-span-4">
-          <Logo />
-          <address className="mt-6 text-sm leading-relaxed text-on-band-muted not-italic">
-            {a.line1}
-            <br />
-            {a.city}, {a.region} {a.postalCode}
-            <br />
-            <a
-              href={site.contact.phoneHref}
-              className="mt-2 inline-block py-1.5 text-on-band hover:text-band-accent"
-            >
-              {site.contact.phone}
-            </a>
-            <br />
-            <a
-              href={`mailto:${site.contact.email}`}
-              className="inline-block py-1.5 break-all text-on-band hover:text-band-accent"
-            >
-              {site.contact.email}
-            </a>
-          </address>
-        </div>
-        <div className="col-span-full grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:col-span-8">
+    <footer data-site-footer className="bg-surface text-[0.875rem] text-muted">
+      <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)] pt-14 pb-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line pb-10 md:grid-cols-4 lg:grid-cols-5">
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="label text-on-band-muted">{col.title}</p>
-              <ul className="mt-4 grid gap-2.5 text-sm">
+              <p className="font-semibold text-ink">{col.title}</p>
+              <ul className="mt-3 grid gap-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="text-on-band transition-colors hover:text-band-accent"
+                      className="inline-block py-1 transition-colors hover:text-ink hover:underline"
                     >
                       {l.label}
                     </Link>
@@ -49,12 +27,34 @@ export function Footer() {
               </ul>
             </nav>
           ))}
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <p className="font-semibold text-ink">Contact</p>
+            <address className="mt-3 grid gap-1 not-italic">
+              <span>
+                {a.line1}, {a.city}
+                <br />
+                {a.region} {a.postalCode}
+              </span>
+              <a
+                href={site.contact.phoneHref}
+                className="inline-block py-1 hover:text-ink hover:underline"
+              >
+                {site.contact.phone}
+              </a>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="inline-block py-1 break-all hover:text-ink hover:underline"
+              >
+                {site.contact.email}
+              </a>
+            </address>
+          </div>
         </div>
-        <div className="col-span-full flex flex-col gap-4 border-t border-band-line pt-8 text-sm text-on-band-muted md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 pt-6 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            Copyright © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-          <ManageCookiesButton className="self-start text-on-band underline underline-offset-4 hover:text-band-accent md:self-auto" />
+          <ManageCookiesButton className="self-start py-1 text-ink hover:underline md:self-auto" />
         </div>
       </div>
     </footer>

@@ -1,163 +1,245 @@
 "use client";
 
 import * as NM from "@radix-ui/react-navigation-menu";
-import { ChevronDown } from "lucide-react";
+import { AnimatePresence, useScroll, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState, type CSSProperties } from "react";
 import type { NavLink } from "@/config/nav";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo, logoLabel } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
-export type MegaPillar = { id: string; number: string; title: string; summary: string; core?: boolean; links: NavLink[] };
-export type HeaderNav = { about: NavLink[]; services: MegaPillar[]; dpdp: NavLink[]; links: NavLink[]; cta: NavLink };
+export type MegaPillar = {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  core?: boolean;
+  links: NavLink[];
+};
+export type HeaderNav = {
+  about: NavLink[];
+  services: MegaPillar[];
+  dpdp: NavLink[];
+  links: NavLink[];
+  cta: NavLink;
+};
 
 const trigger =
-  "group inline-flex h-11 items-center gap-1 rounded-xs px-3 text-[0.9375rem] text-ink transition-colors hover:text-accent data-[state=open]:text-accent";
-const panel =
-  "absolute top-0 left-0 w-auto data-[motion=from-end]:animate-[fade-in_250ms_var(--ease)] data-[motion=from-start]:animate-[fade-in_250ms_var(--ease)]";
+  "inline-flex h-11 items-center rounded-full px-3 text-[0.9375rem] text-ink/85 transition-colors hover:text-ink data-[state=open]:text-ink data-[active]:text-ink";
 
-function Chevron() {
-  return <ChevronDown aria-hidden strokeWidth={1.5} className="size-4 transition-transform duration-300 ease-brand group-data-[state=open]:rotate-180" />;
+/** Flyout links fade in on a short stagger (Apple global-nav pattern); --i is the item index. */
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
+const itemIn =
+  "motion-safe:animate-[nav-in_380ms_var(--ease-out)_both] motion-safe:[animation-delay:calc(var(--i)*22ms+60ms)]";
+
+function FlyoutLink({
+  link,
+  i,
+  size = "lg",
+  active,
+}: {
+  link: NavLink;
+  i: number;
+  size?: "lg" | "sm";
+  active: boolean;
+}) {
+  return (
+    <li className={itemIn} style={stagger(i)}>
+      <NM.Link asChild active={active}>
+        <Link
+          href={link.href}
+          className={cn(
+            "block rounded-lg py-1 text-ink transition-colors hover:text-accent data-[active]:text-accent",
+            size === "lg"
+              ? "text-[1.5rem] leading-tight font-semibold tracking-[-0.02em]"
+              : "text-[0.9375rem] font-medium",
+          )}
+        >
+          {link.label}
+        </Link>
+      </NM.Link>
+    </li>
+  );
 }
 
-function MenuLink({ link, active }: { link: NavLink; active: boolean }) {
+function Column({
+  heading,
+  children,
+  i,
+}: {
+  heading: string;
+  children: React.ReactNode;
+  i: number;
+}) {
   return (
-    <NM.Link asChild active={active}>
-      <Link
-        href={link.href}
-        className="group/link block rounded-xs px-3 py-2.5 transition-colors hover:bg-accent-wash focus-visible:bg-accent-wash"
-      >
-        <span className="block text-[0.9375rem] font-medium text-ink group-hover/link:text-accent">{link.label}</span>
-        {link.description && <span className="mt-0.5 block text-sm text-muted">{link.description}</span>}
-      </Link>
-    </NM.Link>
+    <div>
+      <p className={cn("mb-3 text-[0.8125rem] text-muted", itemIn)} style={stagger(i)}>
+        {heading}
+      </p>
+      <ul className="grid gap-1.5">{children}</ul>
+    </div>
   );
 }
 
 export function Header({ nav }: { nav: HeaderNav }) {
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href;
+  const [open, setOpen] = useState("");
   const core = nav.services.find((p) => p.core);
   const rest = nav.services.filter((p) => !p.core);
 
+  // Scroll edge effect: the hairline appears only once content scrolls beneath the bar.
+  const { scrollY } = useScroll();
+  const edge = useTransform(scrollY, [0, 24], [0, 1]);
+
   return (
-    <header data-site-header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur-[6px] supports-[backdrop-filter]:bg-bg/85">
-      <div className="mx-auto flex h-[var(--header-h)] max-w-[calc(var(--max)+2*var(--margin))] items-center justify-between gap-6 px-[var(--margin)]">
-        <Link href="/" aria-label={logoLabel} className="text-ink">
-          <Logo />
-        </Link>
+    <>
+      <header data-site-header className="sticky top-0 z-40 glass">
+        <m.span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-px bg-line"
+          style={{ opacity: open ? 0 : edge }}
+        />
+        <div className="mx-auto flex h-[var(--header-h)] max-w-[calc(var(--max)+2*var(--margin))] items-center justify-between gap-6 px-[var(--margin)]">
+          <Link href="/" aria-label={logoLabel} className="text-ink">
+            <Logo />
+          </Link>
 
-        <NM.Root aria-label="Main" className="relative hidden xl:block" delayDuration={120}>
-          <NM.List className="flex items-center gap-0.5">
-            <NM.Item>
-              <NM.Trigger className={trigger}>
-                About <Chevron />
-              </NM.Trigger>
-              <NM.Content className={panel}>
-                <div className="w-[22rem] p-3">
-                  {nav.about.map((l) => (
-                    <MenuLink key={l.href} link={l} active={isActive(l.href)} />
-                  ))}
-                </div>
-              </NM.Content>
-            </NM.Item>
+          <NM.Root
+            aria-label="Main"
+            className="hidden xl:block"
+            delayDuration={80}
+            value={open}
+            onValueChange={setOpen}
+          >
+            <NM.List className="flex items-center">
+              <NM.Item value="about">
+                <NM.Trigger className={trigger}>About</NM.Trigger>
+                <NM.Content className="container-grid py-10">
+                  <div className="col-span-5 col-start-2">
+                    <Column heading="Explore the firm" i={0}>
+                      {nav.about.map((l, i) => (
+                        <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
+                      ))}
+                    </Column>
+                  </div>
+                </NM.Content>
+              </NM.Item>
 
-            <NM.Item>
-              <NM.Trigger className={trigger}>
-                Services <Chevron />
-              </NM.Trigger>
-              <NM.Content className={panel}>
-                <div className="grid w-[min(64rem,calc(100vw-4rem))] grid-cols-12 gap-0">
+              <NM.Item value="services">
+                <NM.Trigger className={trigger}>Services</NM.Trigger>
+                <NM.Content className="container-grid gap-y-8 py-10">
                   {core && (
-                    <div className="col-span-5 bg-band p-7 text-on-band">
-                      <p className="label text-band-accent">
-                        {core.number} · Core practice
-                      </p>
-                      <p className="mt-3 font-display text-h3 leading-tight">{core.title}</p>
-                      <p className="mt-2 text-sm text-on-band-muted">{core.summary}</p>
-                      <ul className="mt-5 grid gap-0.5">
-                        {core.links.map((l) => (
-                          <li key={l.href}>
-                            <NM.Link asChild active={isActive(l.href)}>
-                              <Link href={l.href} className="flex items-center justify-between rounded-xs px-2 py-2 text-[0.9375rem] transition-colors hover:bg-on-band/10 hover:text-band-accent">
-                                {l.label}
-                              </Link>
-                            </NM.Link>
-                          </li>
+                    <div className="col-span-5 col-start-2">
+                      <Column heading={`${core.title}, our core practice`} i={0}>
+                        {core.links.map((l, i) => (
+                          <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
                         ))}
-                      </ul>
+                      </Column>
                     </div>
                   )}
-                  <div className="col-span-7 grid gap-6 p-7">
-                    {rest.map((p) => (
-                      <div key={p.id}>
-                        <p className="text-sm text-muted">
-                          <span className="tabular mr-2 font-mono">{p.number}</span>
-                          {p.title}
-                        </p>
-                        <ul className="mt-1.5 grid grid-cols-2 gap-x-4">
-                          {p.links.map((l) => (
-                            <li key={l.href}>
-                              <NM.Link asChild active={isActive(l.href)}>
-                                <Link href={l.href} className="block rounded-xs px-2 py-1.5 -mx-2 text-[0.9375rem] font-medium text-ink transition-colors hover:text-accent">
-                                  {l.label}
-                                </Link>
-                              </NM.Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                  {rest.map((p, c) => (
+                    <div key={p.id} className="col-span-2">
+                      <Column heading={p.title} i={c + 1}>
+                        {p.links.map((l, i) => (
+                          <FlyoutLink
+                            key={l.href}
+                            link={l}
+                            i={c + i + 2}
+                            size="sm"
+                            active={isActive(l.href)}
+                          />
+                        ))}
+                      </Column>
+                    </div>
+                  ))}
+                  <p
+                    className={cn("col-span-10 col-start-2 border-t border-line pt-5", itemIn)}
+                    style={stagger(8)}
+                  >
                     <NM.Link asChild>
-                      <Link href="/services" className="justify-self-start border-t border-line pt-4 text-sm font-medium text-ink hover:text-accent">
+                      <Link
+                        href="/services"
+                        className="text-[0.9375rem] text-accent hover:underline"
+                      >
                         All services and how we work
                       </Link>
                     </NM.Link>
-                  </div>
-                </div>
-              </NM.Content>
-            </NM.Item>
-
-            <NM.Item>
-              <NM.Trigger className={trigger}>
-                DPDP Services <Chevron />
-              </NM.Trigger>
-              <NM.Content className={panel}>
-                <div className="grid w-[46rem] grid-cols-2 gap-1 p-3">
-                  {nav.dpdp.map((l, i) => (
-                    <div key={l.href} className={i === 0 ? "col-span-2 border-b border-line pb-1" : undefined}>
-                      <MenuLink link={l} active={isActive(l.href)} />
-                    </div>
-                  ))}
-                </div>
-              </NM.Content>
-            </NM.Item>
-
-            {nav.links.map((l) => (
-              <NM.Item key={l.href}>
-                <NM.Link asChild active={isActive(l.href)}>
-                  <Link href={l.href} className={cn(trigger, "data-[active]:text-accent")}>
-                    {l.label}
-                  </Link>
-                </NM.Link>
+                  </p>
+                </NM.Content>
               </NM.Item>
-            ))}
-          </NM.List>
 
-          <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3">
-            <NM.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top overflow-hidden border border-line bg-surface shadow-pop transition-[width,height] duration-300 ease-brand data-[state=closed]:animate-[fade-out_150ms_var(--ease)] data-[state=open]:animate-[fade-in_200ms_var(--ease)]" />
-          </div>
-        </NM.Root>
+              <NM.Item value="dpdp">
+                <NM.Trigger className={trigger}>DPDP Services</NM.Trigger>
+                <NM.Content className="container-grid py-10">
+                  <div className="col-span-5 col-start-2">
+                    <Column heading="DPDP compliance" i={0}>
+                      {nav.dpdp.slice(0, 4).map((l, i) => (
+                        <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
+                      ))}
+                    </Column>
+                  </div>
+                  <div className="col-span-4">
+                    <Column heading="Ongoing support" i={1}>
+                      {nav.dpdp.slice(4).map((l, i) => (
+                        <FlyoutLink
+                          key={l.href}
+                          link={l}
+                          i={i + 2}
+                          size="sm"
+                          active={isActive(l.href)}
+                        />
+                      ))}
+                    </Column>
+                  </div>
+                </NM.Content>
+              </NM.Item>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <ButtonLink href={nav.cta.href}>{nav.cta.label}</ButtonLink>
+              {nav.links.map((l) => (
+                <NM.Item key={l.href}>
+                  <NM.Link asChild active={isActive(l.href)}>
+                    <Link href={l.href} className={trigger}>
+                      {l.label}
+                    </Link>
+                  </NM.Link>
+                </NM.Item>
+              ))}
+            </NM.List>
+
+            {/* Full-width flyout: height animates between menus, like Apple's global nav. */}
+            <div className="absolute inset-x-0 top-full">
+              <NM.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden border-b border-line shadow-pop glass transition-[height] duration-[420ms] ease-brand data-[state=closed]:animate-[fade-out_160ms_var(--ease)]" />
+            </div>
+          </NM.Root>
+
+          <div className="flex items-center gap-1">
+            <div className="hidden sm:block">
+              <ButtonLink href={nav.cta.href} size="sm">
+                {nav.cta.label}
+              </ButtonLink>
+            </div>
+            <MobileNav nav={nav} />
           </div>
-          <MobileNav nav={nav} />
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Page behind an open flyout dims and blurs, keeping focus on the menu. */}
+      <AnimatePresence>
+        {open && (
+          <m.div
+            aria-hidden
+            className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[6px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.3 } }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            onClick={() => setOpen("")}
+          />
+        )}
+      </AnimatePresence>
+    </>
   );
 }

@@ -1,14 +1,21 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { BridgeArc } from "@/components/motifs/bridge-arc";
 import { DpdpTimeline } from "@/components/motifs/dpdp-timeline";
-import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { Carousel } from "@/components/motion/carousel";
+import { ScrollHero } from "@/components/motion/scroll-hero";
+import { StickySteps } from "@/components/motion/sticky-steps";
+import { WordReveal } from "@/components/motion/word-reveal";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, TextLink } from "@/components/ui/button";
+import { HeroText, SharedTitle } from "@/components/ui/hero-text";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
 import { about } from "@/config/about";
 import { industryGroups } from "@/config/industries";
 import { pillars, process, servicesByPillar } from "@/config/services";
 import { site } from "@/config/site";
+
+const wrap = "mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)]";
 
 export default function HomePage() {
   const core = pillars.find((p) => p.core)!;
@@ -16,148 +23,178 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero: split ledger. Ink half carries the message, paper half the drawn motif. */}
-      <section className="grid lg:min-h-[calc(100dvh-var(--header-h))] lg:grid-cols-12">
-        <div className="flex flex-col justify-end bg-band px-[var(--margin)] pt-16 pb-14 text-on-band lg:col-span-7 lg:pt-24 lg:pb-20">
-          <div className="max-w-[44rem] lg:ml-auto lg:w-full lg:pr-12">
-            <p className="label text-band-accent">Credit rating &amp; capital markets advisory</p>
-            <h1 className="mt-6 text-[clamp(2.375rem,1.7rem+2.6vw,3.75rem)] leading-[1.06] tracking-[-0.02em]">
+      {/* Hero: centered statement, then the signature arc in a navy tile that grows as you scroll. */}
+      <ScrollHero
+        copy={
+          <div className="mx-auto max-w-[76rem] px-[var(--margin)] pt-16 pb-12 text-center md:pt-24 md:pb-16">
+            <p className="label text-accent">Credit rating &amp; capital markets advisory</p>
+            <HeroText className="mt-4 text-hero">
               Prepared for the rating.
               <br />
               Ready for the capital.
-            </h1>
-            <p className="mt-6 max-w-[42ch] text-lead text-on-band-muted">
-              Advisory for medium and large enterprises across India: credit ratings, fund raising, IPOs, assurance and risk.
+            </HeroText>
+            <p className="mx-auto mt-6 max-w-[38ch] text-lead text-muted">
+              Advisory for medium and large enterprises across India: credit ratings, fund raising,
+              IPOs, assurance and risk.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/contact" variant="on-band">
-                Book a Consultation
-              </ButtonLink>
-              <ButtonLink href="/services" variant="on-band-outline" arrow={false}>
-                Our services
-              </ButtonLink>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+              <ButtonLink href="/contact">Book a Consultation</ButtonLink>
+              <TextLink href="/services">Explore our services</TextLink>
             </div>
           </div>
-        </div>
-        <div className="flex items-center bg-bg px-[var(--margin)] py-12 lg:col-span-5 lg:py-16 lg:pl-12">
-          <div className="mx-auto w-full max-w-[34rem]">
-            <BridgeArc />
+        }
+        visual={
+          <div className="tile bg-band px-[var(--margin)] pt-10 pb-8 md:pt-16 md:pb-12">
+            <div className="mx-auto max-w-[44rem]">
+              <BridgeArc tone="band" />
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      {/* Who we are */}
-      <section className="container-grid gap-y-10 py-24 md:py-36">
-        <h2 className="col-span-full text-h2 lg:col-span-5">A firm built around how lenders and rating agencies read a business.</h2>
-        <div className="col-span-full grid gap-5 text-lead text-muted lg:col-span-5 lg:col-start-7">
-          <p className="text-ink">{about.intro}</p>
-          <p>{about.body[0]}</p>
-          <TextLink href="/about" className="mt-2 justify-self-start text-body">
-            About the firm
-          </TextLink>
-        </div>
-        <dl className="col-span-full mt-6 grid grid-cols-2 gap-px border-y border-line bg-line md:grid-cols-4 lg:col-span-10 lg:col-start-3">
+      {/* Who we are: read-along statement */}
+      <section aria-labelledby="who-h" className={`${wrap} py-28 md:py-40`}>
+        <h2 id="who-h" className="label text-muted">
+          Who we are
+        </h2>
+        <WordReveal
+          text={about.body[0]}
+          className="mt-6 max-w-[30ch] text-h2 leading-[1.15] font-semibold"
+        />
+        <Reveal as="ul" className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4" step={0.08}>
           {about.disciplines.map((d) => (
-            <div key={d} className="bg-bg py-6 pr-4">
-              <dt className="sr-only">Discipline</dt>
-              <dd className="font-display text-[1.375rem] leading-tight md:pl-4">{d}</dd>
-            </div>
+            <RevealItem
+              as="li"
+              key={d}
+              className="rounded-[20px] bg-surface px-5 py-6 text-[1.1875rem] font-semibold tracking-[-0.014em]"
+            >
+              {d}
+            </RevealItem>
           ))}
-        </dl>
+        </Reveal>
+        <TextLink href="/about" className="mt-8">
+          About the firm
+        </TextLink>
       </section>
 
-      {/* Services: core pillar dominant */}
-      <section className="container-grid gap-y-6 pb-24 md:pb-36" aria-labelledby="services-h">
-        <div className="col-span-full mb-6 flex items-end justify-between gap-6">
+      {/* Services: bento. Core practice dominant; titles morph into the service page heading. */}
+      <section aria-labelledby="services-h" className={`${wrap} pb-28 md:pb-40`}>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <h2 id="services-h" className="text-h2">
             What we do
           </h2>
-          <div className="hidden shrink-0 md:block">
-            <TextLink href="/services">All services</TextLink>
-          </div>
+          <TextLink href="/services">All services</TextLink>
         </div>
-
-        <div className="col-span-full bg-band p-8 text-on-band md:p-12 lg:col-span-7">
-          <p className="tabular font-mono text-sm text-band-accent">{core.number}</p>
-          <h3 className="mt-4 font-display text-h2">{core.title}</h3>
-          <p className="mt-4 max-w-[46ch] text-on-band-muted">{core.summary}</p>
-          <ul className="mt-10 border-t border-band-line">
-            {servicesByPillar(core.id).map((s) => (
-              <li key={s.slug} className="border-b border-band-line">
-                <Link href={`/services/${s.slug}`} className="group flex items-baseline justify-between gap-6 py-4 transition-colors hover:text-band-accent">
-                  <span className="text-[1.0625rem] font-medium">{s.title}</span>
-                  <span className="hidden text-right text-sm text-on-band-muted md:block">{s.short}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <Reveal className="col-span-full grid gap-px bg-line lg:col-span-5" step={0.08}>
-          {others.map((p) => (
-            <RevealItem key={p.id} className="bg-bg p-8 md:p-10">
-              <p className="tabular font-mono text-sm text-muted">{p.number}</p>
-              <h3 className="mt-3 font-display text-h3">{p.title}</h3>
-              <p className="mt-2 text-muted">{p.summary}</p>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {servicesByPillar(p.id).map((s) => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
-                    {s.title}
+        <Reveal className="grid gap-4 lg:grid-cols-3 lg:grid-rows-3" step={0.09}>
+          <RevealItem className="tile bg-band p-8 text-on-band md:p-12 lg:col-span-2 lg:row-span-3">
+            <p className="label text-band-accent">Core practice</p>
+            <h3 className="mt-3 text-h2">{core.title}</h3>
+            <p className="mt-4 max-w-[44ch] text-lead text-on-band-muted">{core.summary}</p>
+            <ul className="mt-10 grid border-t border-band-line">
+              {servicesByPillar(core.id).map((s) => (
+                <li key={s.slug} className="border-b border-band-line">
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="group flex items-center justify-between gap-6 py-4 transition-colors hover:text-band-accent"
+                  >
+                    <span className="text-[1.1875rem] font-semibold tracking-[-0.014em]">
+                      <SharedTitle name={`svc-${s.slug}`}>{s.title}</SharedTitle>
+                    </span>
+                    <ChevronRight
+                      aria-hidden
+                      className="size-5 shrink-0 text-on-band-muted transition-transform duration-300 ease-brand group-hover:translate-x-1 group-hover:text-band-accent"
+                    />
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </RevealItem>
+          {others.map((p) => (
+            <RevealItem
+              key={p.id}
+              className="tile bg-surface p-8 transition-transform duration-500 ease-brand hover:scale-[1.015]"
+            >
+              <h3 className="text-h3">{p.title}</h3>
+              <p className="mt-2 text-muted">{p.summary}</p>
+              <ul className="mt-5 grid gap-1">
+                {servicesByPillar(p.id).map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="group inline-flex items-center gap-0.5 text-accent hover:underline"
+                    >
+                      <SharedTitle name={`svc-${s.slug}`}>{s.title}</SharedTitle>
+                      <ChevronRight
+                        aria-hidden
+                        strokeWidth={2}
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
                 ))}
-              </p>
+              </ul>
             </RevealItem>
           ))}
         </Reveal>
       </section>
 
-      {/* Process */}
-      <section className="bg-accent-wash">
-        <div className="container-grid gap-y-14 py-24 md:py-32">
-          <div className="col-span-full lg:col-span-6">
-            <h2 className="text-h2">How we work</h2>
-            <p className="mt-4 max-w-[52ch] text-lead text-muted">The same four stages on every mandate, whether it is a rating, a raise or an audit.</p>
-          </div>
-          <ProcessTimeline steps={process} />
-        </div>
-      </section>
+      {/* How we work: pinned sequence */}
+      <div className="bg-surface">
+        <StickySteps
+          title="How we work"
+          intro="The same four stages on every mandate, whether it is a rating, a raise or an audit."
+          steps={process}
+        />
+      </div>
 
       {/* DPDP */}
-      <section className="container-grid gap-y-12 py-24 md:py-36">
-        <div className="col-span-full lg:col-span-5">
-          <p className="label text-accent">New · DPDP Act, 2023</p>
-          <h2 className="mt-5 text-h2">India&rsquo;s data protection deadlines are set. Most organisations are not ready.</h2>
-          <p className="mt-6 max-w-[48ch] text-muted">
-            We help organisations map their personal data, fix consent and notices, secure what they hold, and stay audit-ready.
-          </p>
-          <TextLink href="/dpdp" className="mt-8">
-            DPDP compliance services
-          </TextLink>
-        </div>
-        <div className="col-span-full self-end lg:col-span-6 lg:col-start-7">
-          <DpdpTimeline compact />
-        </div>
-      </section>
-
-      {/* Industries */}
-      <section className="border-t border-line">
-        <div className="container-grid gap-y-10 py-24 md:py-32">
-          <h2 className="col-span-full text-h2 lg:col-span-4">Sectors we work in</h2>
-          <div className="col-span-full grid gap-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-            {industryGroups.map((g) => (
-              <div key={g.title}>
-                <h3 className="text-sm font-medium text-muted">{g.title}</h3>
-                <p className="mt-3 font-display text-[1.375rem] leading-snug">{g.items.join(", ")}</p>
-              </div>
-            ))}
-            <TextLink href="/industries" className="sm:col-span-2">
-              Industries
-            </TextLink>
+      <section aria-labelledby="dpdp-h" className="px-3 pt-3 md:px-4 md:pt-4">
+        <div className="tile bg-band text-on-band">
+          <div className={`${wrap} grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:items-end`}>
+            <div>
+              <p className="label text-band-accent">New · DPDP Act, 2023</p>
+              <h2 id="dpdp-h" className="mt-3 text-h2">
+                India&rsquo;s data protection deadlines are set.
+              </h2>
+              <p className="mt-5 max-w-[42ch] text-lead text-on-band-muted">
+                We help organisations map their personal data, fix consent and notices, secure what
+                they hold, and stay audit-ready.
+              </p>
+              <TextLink href="/dpdp" tone="band" className="mt-8">
+                DPDP compliance services
+              </TextLink>
+            </div>
+            <DpdpTimeline compact tone="band" />
           </div>
         </div>
       </section>
 
-      <CtaBand title={`Based in ${site.contact.address.city}. Working with enterprises across India.`} />
+      {/* Industries carousel */}
+      <section aria-labelledby="ind-h" className="py-28 md:py-40">
+        <div className={`${wrap} mb-10 flex flex-wrap items-end justify-between gap-4`}>
+          <h2 id="ind-h" className="text-h2">
+            Sectors we work in
+          </h2>
+          <TextLink href="/industries">Industries</TextLink>
+        </div>
+        <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))]">
+          <Carousel label="Sectors">
+            {industryGroups.map((g) => (
+              <li
+                key={g.title}
+                className="tile flex w-[min(80vw,22rem)] shrink-0 snap-start flex-col bg-surface p-8"
+              >
+                <h3 className="text-h3">{g.title}</h3>
+                <p className="mt-4 text-muted">{g.items.join(", ")}</p>
+              </li>
+            ))}
+          </Carousel>
+        </div>
+      </section>
+
+      <CtaBand
+        title={`Based in ${site.contact.address.city}. Working with enterprises across India.`}
+      />
     </>
   );
 }

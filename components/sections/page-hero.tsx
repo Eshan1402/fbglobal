@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { HeroText } from "@/components/ui/hero-text";
 
-/** Inner-page hero: ink band, offset title (cols 1–8), optional aside (cols 9–12). */
+/** Inner-page hero: Apple product-page style. Large centered title on the page surface, eyebrow in accent. */
 export function PageHero({
   eyebrow,
   title,
@@ -9,6 +10,7 @@ export function PageHero({
   crumbs,
   aside,
   children,
+  titleName,
 }: {
   eyebrow?: string;
   title: string;
@@ -16,18 +18,22 @@ export function PageHero({
   crumbs: { href: string; label: string }[];
   aside?: ReactNode;
   children?: ReactNode;
+  /** Shared-element name: morphs this title from a matching link on the previous page. */
+  titleName?: string;
 }) {
   return (
-    <section className="bg-band text-on-band">
-      <div className="container-grid gap-y-8 pt-10 pb-16 md:pt-14 md:pb-24">
-        <Breadcrumbs items={crumbs} tone="band" />
-        <div className="col-span-full lg:col-span-8">
-          {eyebrow && <p className="label mb-5 text-band-accent">{eyebrow}</p>}
-          <h1 className="text-h1">{title}</h1>
-          {lead && <p className="mt-6 max-w-[56ch] text-lead text-on-band-muted">{lead}</p>}
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-        </div>
-        {aside && <div className="col-span-full self-end lg:col-span-4">{aside}</div>}
+    <section className="bg-bg">
+      <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)] pt-6">
+        <Breadcrumbs items={crumbs} />
+      </div>
+      <div className="mx-auto max-w-[56rem] px-[var(--margin)] pt-14 pb-16 text-center md:pt-20 md:pb-24">
+        {eyebrow && <p className="label text-accent">{eyebrow}</p>}
+        <HeroText as="h1" className="mt-3 text-h1" name={titleName}>
+          {title}
+        </HeroText>
+        {lead && <p className="mx-auto mt-6 max-w-[42ch] text-lead text-muted">{lead}</p>}
+        {children && <div className="mt-9 flex flex-wrap justify-center gap-3">{children}</div>}
+        {aside && <div className="mt-10">{aside}</div>}
       </div>
     </section>
   );

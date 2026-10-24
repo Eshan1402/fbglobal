@@ -4,11 +4,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import type { HeaderNav } from "./header";
 import { Logo } from "./logo";
+
+const itemIn =
+  "motion-safe:animate-[nav-in_380ms_var(--ease-out)_both] motion-safe:[animation-delay:calc(var(--i)*35ms+80ms)]";
 
 export function MobileNav({ nav }: { nav: HeaderNav }) {
   const [open, setOpen] = useState(false);
@@ -21,7 +24,7 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
           <Link
             href={l.href}
             aria-current={pathname === l.href ? "page" : undefined}
-            className="block py-2 text-ink hover:text-accent aria-[current=page]:text-accent"
+            className="block py-2 text-[1.0625rem] text-ink hover:text-accent aria-[current=page]:text-accent"
           >
             {l.label}
           </Link>
@@ -33,17 +36,17 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
-        className="grid size-11 place-items-center rounded-xs text-ink hover:bg-accent-wash xl:hidden"
+        className="grid size-11 place-items-center rounded-full text-ink hover:bg-surface xl:hidden"
         aria-label="Open menu"
       >
         <Menu strokeWidth={1.5} className="size-6" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Content className="fixed inset-0 z-50 overflow-y-auto bg-bg px-[var(--margin)] pb-10 data-[state=open]:animate-[fade-in_200ms_var(--ease)]">
+        <Dialog.Content className="fixed inset-0 z-50 overflow-y-auto px-[var(--margin)] pb-10 glass data-[state=open]:animate-[fade-in_240ms_var(--ease)]">
           <div className="flex h-[var(--header-h)] items-center justify-between">
             <Logo />
             <Dialog.Close
-              className="grid size-11 place-items-center rounded-xs hover:bg-accent-wash"
+              className="grid size-11 place-items-center rounded-full hover:bg-surface"
               aria-label="Close menu"
             >
               <X strokeWidth={1.5} className="size-6" />
@@ -55,36 +58,41 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
             className="mt-4"
             onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
           >
-            <Accordion
-              type="multiple"
-              items={[
-                { id: "about", title: "About", body: list(nav.about) },
-                {
-                  id: "services",
-                  title: "Services",
-                  body: (
-                    <div className="grid gap-5">
-                      {nav.services.map((p) => (
-                        <div key={p.id}>
-                          <p className="label text-muted">
-                            {p.number} {p.title}
-                          </p>
-                          {list(p.links)}
-                        </div>
-                      ))}
-                      {list([{ href: "/services", label: "All services" }])}
-                    </div>
-                  ),
-                },
-                { id: "dpdp", title: "DPDP Services", body: list(nav.dpdp) },
-              ]}
-            />
-            <ul className="mt-2 grid">
-              {nav.links.map((l) => (
-                <li key={l.href} className="border-b border-line">
+            <div className={itemIn} style={{ "--i": 0 } as CSSProperties}>
+              <Accordion
+                type="multiple"
+                size="lg"
+                items={[
+                  { id: "about", title: "About", body: list(nav.about) },
+                  {
+                    id: "services",
+                    title: "Services",
+                    body: (
+                      <div className="grid gap-5">
+                        {nav.services.map((p) => (
+                          <div key={p.id}>
+                            <p className="text-[0.8125rem] text-muted">{p.title}</p>
+                            {list(p.links)}
+                          </div>
+                        ))}
+                        {list([{ href: "/services", label: "All services" }])}
+                      </div>
+                    ),
+                  },
+                  { id: "dpdp", title: "DPDP Services", body: list(nav.dpdp) },
+                ]}
+              />
+            </div>
+            <ul className="grid">
+              {nav.links.map((l, i) => (
+                <li
+                  key={l.href}
+                  className={`border-b border-line ${itemIn}`}
+                  style={{ "--i": i + 1 } as CSSProperties}
+                >
                   <Link
                     href={l.href}
-                    className="block py-5 text-[1.0625rem] font-medium text-ink hover:text-accent"
+                    className="block py-4 text-[1.75rem] font-semibold tracking-[-0.02em] text-ink hover:text-accent"
                   >
                     {l.label}
                   </Link>

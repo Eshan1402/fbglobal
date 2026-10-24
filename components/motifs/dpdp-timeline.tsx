@@ -32,9 +32,9 @@ export function DpdpTimeline({
   })();
   const pos = (i: number) => (i / (n - 1)) * 100;
   const muted = tone === "band" ? "text-on-band-muted" : "text-muted";
-  const accent = tone === "band" ? "text-band-accent" : "text-accent";
+  const accent = tone === "band" ? "font-medium text-on-band" : "font-medium text-ink";
   const line = tone === "band" ? "bg-band-line" : "bg-line";
-  const dot = tone === "band" ? "bg-band-accent" : "bg-accent";
+  const dot = tone === "band" ? "bg-band-signal" : "bg-signal";
   const today = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",

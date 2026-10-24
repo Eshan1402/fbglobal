@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: site.shortName,
     start_url: "/",
     display: "browser",
-    background_color: "#f4f2ec",
+    background_color: "#ffffff",
     theme_color: "#0f1a2a",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };

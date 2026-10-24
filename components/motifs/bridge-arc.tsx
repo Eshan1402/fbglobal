@@ -17,13 +17,19 @@ const arcY = (x: number) => {
 const hangers = Array.from({ length: 11 }, (_, i) => L + ((R - L) / 12) * (i + 1));
 
 /** Hero motif: a bridge arc drawn over ledger rules, standing on a credit rating scale. Total < 1.2s. */
-export function BridgeArc() {
+export function BridgeArc({ tone = "paper" }: { tone?: "paper" | "band" }) {
+  const band = tone === "band";
   return (
-    <svg viewBox={`0 0 ${W} 440`} className="h-auto w-full text-ink" role="img" aria-labelledby="arc-title">
+    <svg
+      viewBox={`0 0 ${W} 440`}
+      className={`h-auto w-full ${band ? "text-on-band" : "text-ink"}`}
+      role="img"
+      aria-labelledby="arc-title"
+    >
       <title id="arc-title">A bridge arc spanning a credit rating scale from D to AAA</title>
 
       {/* ledger rules */}
-      <g className="stroke-line" strokeWidth="1">
+      <g className={band ? "stroke-band-line" : "stroke-line"} strokeWidth="1">
         {Array.from({ length: 9 }, (_, i) => (
           <line key={i} x1="0" x2={W} y1={30 + i * 40} y2={30 + i * 40} />
         ))}
@@ -67,8 +73,28 @@ export function BridgeArc() {
           const x = L + ((R - L) / (GRADES.length - 1)) * i;
           return (
             <g key={g}>
-              <line x1={x} x2={x} y1={DECK + 8} y2={DECK + 18} stroke="currentColor" strokeWidth="1" />
-              <text x={x} y={DECK + 40} textAnchor="middle" className={i >= 5 ? "fill-accent" : "fill-muted"}>
+              <line
+                x1={x}
+                x2={x}
+                y1={DECK + 8}
+                y2={DECK + 18}
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              <text
+                x={x}
+                y={DECK + 40}
+                textAnchor="middle"
+                className={
+                  i >= 5
+                    ? band
+                      ? "fill-band-signal"
+                      : "fill-ink"
+                    : band
+                      ? "fill-on-band-muted"
+                      : "fill-muted"
+                }
+              >
                 {g}
               </text>
             </g>
@@ -79,7 +105,7 @@ export function BridgeArc() {
         cx={L + ((R - L) / 7) * 6}
         cy={DECK + 13}
         r="5"
-        className="fill-accent"
+        className={band ? "fill-band-signal" : "fill-signal"}
         initial={{ opacity: 0, scale: 0.4 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3, ease, delay: 0.85 }}

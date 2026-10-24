@@ -17,7 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.title,
     description: `${s.tagline} ${s.summary}`,
     alternates: { canonical: `/dpdp/${s.slug}` },
-    openGraph: { title: `${s.title} | ${site.name}`, description: s.summary, url: `/dpdp/${s.slug}` },
+    openGraph: {
+      title: `${s.title} | ${site.name}`,
+      description: s.summary,
+      url: `/dpdp/${s.slug}`,
+    },
   };
 }
 
@@ -39,9 +43,12 @@ export default async function DpdpServicePage({ params }: Props) {
         offerings={s.offerings}
         audience={s.audience}
         process={dpdpApproach}
-        related={s.related.map((r) => getDpdpService(r)!).map((r) => ({ href: `/dpdp/${r.slug}`, title: r.navTitle, short: r.tagline }))}
+        related={s.related
+          .map((r) => getDpdpService(r)!)
+          .map((r) => ({ href: `/dpdp/${r.slug}`, title: r.navTitle, short: r.tagline }))}
         formService={`dpdp-${s.slug}`}
         extraLinks={s.links}
+        titleName={`dpdp-${s.slug}`}
       />
       <JsonLd
         data={{

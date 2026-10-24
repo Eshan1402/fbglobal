@@ -4,45 +4,59 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field: var(--field-border);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-accent-wash: var(--accent-wash);
+  --color-signal: var(--signal);
   --color-danger: var(--danger);
   --color-band: var(--band);
   --color-on-band: var(--on-band);
   --color-on-band-muted: var(--on-band-muted);
   --color-band-line: var(--band-line);
   --color-band-accent: var(--band-accent);
+  --color-band-signal: var(--band-signal);
 
-  --font-display: var(--font-newsreader), "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* System font first (SF Pro on Apple devices), self-hosted Inter everywhere else. */
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), system-ui, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-xs: var(--radius);
+  --radius-tile: var(--radius-tile);
   --shadow-pop: var(--shadow-pop);
-  --ease-brand: var(--ease);
+  --shadow-tile: var(--shadow-tile);
+  --ease-brand: var(--ease-out);
 
-  /* Fluid type scale (375px → 1440px) */
-  --text-display: clamp(2.75rem, 1.76rem + 4.23vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.02em;
-  --text-h1: clamp(2.25rem, 1.63rem + 2.63vw, 4rem);
-  --text-h1--line-height: 1.06;
-  --text-h1--letter-spacing: -0.015em;
-  --text-h2: clamp(1.75rem, 1.31rem + 1.88vw, 2.75rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h3: clamp(1.375rem, 1.24rem + 0.56vw, 1.75rem);
-  --text-h3--line-height: 1.25;
-  --text-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
-  --text-lead--line-height: 1.55;
-  --text-body: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
-  --text-body--line-height: 1.6;
-  --text-label: 0.75rem;
+  /* Fluid type scale (375px → 1440px), Apple marketing proportions */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.028em;
+  --text-h1: clamp(2.25rem, 1.65rem + 2.6vw, 4rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 3.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.022em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.016em;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.01em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.53;
+  --text-label: 1.0625rem;
   --text-label--line-height: 1.3;
-  --text-label--letter-spacing: 0.08em;
   --text-figure: clamp(2.5rem, 1.62rem + 3.76vw, 4.5rem);
   --text-figure--line-height: 1;
 }
@@ -61,23 +75,26 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "kern";
-  }
-  ::selection {
-    background: var(--accent-wash);
-    color: var(--ink);
+    letter-spacing: -0.012em;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: var(--radius);
   }
   .bg-band :focus-visible {
     outline-color: var(--band-accent);
   }
-  h1, h2 {
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  h1,
+  h2 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     text-wrap: balance;
+  }
+  h3 {
+    font-weight: 600;
   }
   p {
     text-wrap: pretty;
@@ -107,16 +124,29 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* Eyebrow: Apple-style sentence-case kicker in the display face. */
 @utility label {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 @utility hairline {
   border-color: var(--line);
+}
+
+/* Floating functional layer only (nav, consent): HIG materials.md "Don't use Liquid Glass in the content layer". */
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+@utility tile {
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  isolation: isolate;
 }
 
 /* Print: service and legal pages print as clean documents. */
@@ -153,41 +183,156 @@
 }
 
 @keyframes expand {
-  from { height: 0; opacity: 0; }
-  to { height: var(--radix-accordion-content-height); opacity: 1; }
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
 }
 @keyframes collapse {
-  from { height: var(--radix-accordion-content-height); opacity: 1; }
-  to { height: 0; opacity: 0; }
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes rise {
-  from { opacity: 0; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 @keyframes fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 /* Long-form legal copy */
-.prose-legal > * + * { margin-top: 1rem; }
-.prose-legal strong { color: var(--ink); font-weight: 500; }
-.prose-legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.prose-legal a:hover { color: var(--accent); }
-.prose-legal ul { list-style: none; display: grid; gap: 0.5rem; }
-.prose-legal ul > li { position: relative; padding-left: 1.5rem; }
-.prose-legal ul > li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; height: 1px; background: var(--accent); }
-.prose-legal table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
-.prose-legal th { text-align: left; font-weight: 500; color: var(--ink); }
-.prose-legal th, .prose-legal td { border-bottom: 1px solid var(--line); padding: 0.75rem 1rem 0.75rem 0; vertical-align: top; }
+.prose-legal > * + * {
+  margin-top: 1rem;
+}
+.prose-legal strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.prose-legal a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose-legal a:hover {
+  color: var(--accent);
+}
+.prose-legal ul {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.prose-legal ul > li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.prose-legal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--accent);
+}
+.prose-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose-legal th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink);
+}
+.prose-legal th,
+.prose-legal td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem 0.75rem 0;
+  vertical-align: top;
+}
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes hero-rise {
+  from {
+    translate: 0 0.35em;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Route transitions (React <ViewTransition>): quick crossfade with a slight rise, plus shared-title morphs. */
+::view-transition-old(.page-swap) {
+  animation: 160ms var(--ease) both fade-out;
+}
+::view-transition-new(.page-swap) {
+  animation: 380ms var(--ease-out) both page-in;
+}
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

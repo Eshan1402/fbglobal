@@ -70,7 +70,7 @@ export function FormShell<T extends FieldValues>({
             data-testid={`${testId}-success`}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease } }}
-            className="border-t-2 border-accent bg-surface p-6 md:p-8"
+            className="rounded-[22px] bg-raised p-6 shadow-tile md:p-8"
           >
             <CircleCheck aria-hidden strokeWidth={1.5} className="size-7 text-accent" />
             <h3 className="mt-4 font-display text-h3">{successTitle}</h3>
@@ -78,7 +78,7 @@ export function FormShell<T extends FieldValues>({
             <button
               type="button"
               onClick={() => setDone(null)}
-              className="mt-6 text-sm font-medium text-ink underline underline-offset-4 hover:text-accent"
+              className="mt-6 text-accent hover:underline"
             >
               Send another
             </button>

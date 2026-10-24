@@ -59,10 +59,10 @@ export function ConsentPanel() {
   return (
     <Dialog.Root open={panelOpen} onOpenChange={(o) => !o && closePanel()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-band/50 data-[state=open]:animate-[fade-in_200ms_var(--ease)]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[6px] data-[state=open]:animate-[fade-in_200ms_var(--ease)]" />
         <Dialog.Content
           data-consent
-          className="fixed inset-x-3 bottom-3 z-50 max-h-[90dvh] overflow-y-auto border border-line bg-surface p-6 shadow-pop focus:outline-none data-[state=open]:animate-[fade-in_240ms_var(--ease)] md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:-translate-y-1/2 md:p-8"
+          className="fixed inset-x-3 bottom-3 z-50 max-h-[90dvh] overflow-y-auto rounded-[22px] bg-raised p-6 shadow-pop focus:outline-none data-[state=open]:animate-[fade-in_240ms_var(--ease)] md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:-translate-y-1/2 md:p-8"
         >
           <PanelBody />
         </Dialog.Content>

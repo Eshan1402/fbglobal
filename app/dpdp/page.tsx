@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { DpdpTimeline } from "@/components/motifs/dpdp-timeline";
-import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { StickySteps } from "@/components/motion/sticky-steps";
+import { Reveal, RevealItem } from "@/components/ui/reveal";
+import { SharedTitle } from "@/components/ui/hero-text";
+import { ChevronRight } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -29,9 +32,7 @@ export default function DpdpPage() {
         lead="India's data protection regime is now in force. We help organisations map their personal data, fix consent and notices, secure what they hold, and stay audit-ready before the deadlines, not after."
         crumbs={[{ href: "/dpdp", label: "DPDP Services" }]}
       >
-        <ButtonLink href="#enquire" variant="on-band">
-          Book a DPDP readiness consultation
-        </ButtonLink>
+        <ButtonLink href="#enquire">Book a DPDP readiness consultation</ButtonLink>
       </PageHero>
 
       <section aria-labelledby="dates-h" className="container-grid gap-y-12 py-20 md:py-28">
@@ -41,18 +42,19 @@ export default function DpdpPage() {
         <DpdpTimeline />
       </section>
 
-      <section aria-labelledby="who-h" className="bg-accent-wash">
-        <div className="container-grid gap-y-8 py-20 md:py-28">
+      <section aria-labelledby="who-h" className="px-3 md:px-4">
+        <div className="tile container-grid gap-y-8 bg-surface py-20 md:py-28">
           <h2 id="who-h" className="col-span-full text-h2 lg:col-span-5">
             Who needs this
           </h2>
           <div className="col-span-full lg:col-span-6 lg:col-start-7">
             <p className="text-lead">
-              Any organisation that processes digital personal data of individuals in India. The baseline obligations apply regardless of company size.
+              Any organisation that processes digital personal data of individuals in India. The
+              baseline obligations apply regardless of company size.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {dpdpAudience.map((a) => (
-                <li key={a} className="rounded-full border border-ink/25 px-4 py-1.5 text-sm">
+                <li key={a} className="rounded-full bg-bg px-4 py-2 text-[0.9375rem]">
                   {a}
                 </li>
               ))}
@@ -65,51 +67,67 @@ export default function DpdpPage() {
         <h2 id="svc-h" className="col-span-full text-h2">
           Our DPDP services
         </h2>
-        <ol className="col-span-full border-t border-line">
-          {dpdpServices.map((s, i) => (
-            <li key={s.slug} className="border-b border-line">
+        <Reveal
+          as="ul"
+          className="col-span-full grid gap-3 md:grid-cols-2 lg:grid-cols-3"
+          step={0.06}
+        >
+          {dpdpServices.map((s) => (
+            <RevealItem as="li" key={s.slug}>
               <Link
                 href={`/dpdp/${s.slug}`}
-                className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-6 transition-colors hover:bg-surface md:grid-cols-[4rem_1fr_1fr_2rem] md:px-4"
+                className="group flex h-full flex-col justify-between gap-8 rounded-[20px] bg-surface p-7 transition-transform duration-500 ease-brand hover:scale-[1.02]"
               >
-                <span className="tabular font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[1.125rem] font-medium text-ink group-hover:text-accent">{s.navTitle}</span>
-                <span className="col-start-2 text-muted md:col-start-3 md:font-display md:text-[1.25rem] md:text-ink">{s.tagline}</span>
-                <span aria-hidden className="hidden text-right text-muted transition-transform duration-300 ease-brand group-hover:translate-x-1 md:block">
-                  →
+                <span className="text-h3 text-ink">{s.tagline}</span>
+                <span className="inline-flex items-center gap-0.5 text-accent group-hover:underline">
+                  <SharedTitle name={`dpdp-${s.slug}`}>{s.navTitle}</SharedTitle>
+                  <ChevronRight
+                    aria-hidden
+                    strokeWidth={2}
+                    className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  />
                 </span>
               </Link>
-            </li>
+            </RevealItem>
           ))}
-        </ol>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="approach-h" className="bg-band text-on-band">
-        <div className="container-grid gap-y-14 py-20 md:py-28">
-          <h2 id="approach-h" className="col-span-full text-h2">
-            Our approach
-          </h2>
-          <ProcessTimeline steps={dpdpApproach} tone="band" />
+      <div className="px-3 md:px-4">
+        <div className="tile bg-band text-on-band">
+          <StickySteps
+            title="Our approach"
+            intro="Four stages, from first assessment to steady-state compliance."
+            steps={dpdpApproach}
+            tone="band"
+          />
         </div>
-      </section>
+      </div>
 
       <section aria-labelledby="faq-h" className="container-grid gap-y-10 py-20 md:py-28">
         <div className="col-span-full lg:col-span-4">
           <h2 id="faq-h" className="text-h2">
             Common questions
           </h2>
-          <p className="mt-4 font-mono text-xs text-accent">[REVIEW: legal] Answers to be checked by a lawyer or CA before launch.</p>
+          <p className="mt-4 font-mono text-xs text-muted">
+            [REVIEW: legal] Answers to be checked by a lawyer or CA before launch.
+          </p>
         </div>
         <div className="col-span-full lg:col-span-7 lg:col-start-6">
-          <Accordion items={dpdpFaq.map((f, i) => ({ id: `faq-${i}`, title: f.q, body: <p>{f.a}</p> }))} />
+          <Accordion
+            items={dpdpFaq.map((f, i) => ({ id: `faq-${i}`, title: f.q, body: <p>{f.a}</p> }))}
+          />
         </div>
       </section>
 
-      <section id="enquire" className="border-t border-line bg-surface">
+      <section id="enquire" className="bg-surface">
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
             <h2 className="text-h2">Book a DPDP readiness consultation</h2>
-            <p className="mt-4 max-w-[40ch] text-muted">Tell us about your organisation and the personal data you handle. We reply within two working days.</p>
+            <p className="mt-4 max-w-[40ch] text-muted">
+              Tell us about your organisation and the personal data you handle. We reply within two
+              working days.
+            </p>
           </div>
           <div className="col-span-full lg:col-span-7 lg:col-start-6">
             <EnquiryForm defaultService="dpdp" />
@@ -128,7 +146,10 @@ export default function DpdpPage() {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "DPDP services",
-            itemListElement: dpdpServices.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/dpdp/${s.slug}` } })),
+            itemListElement: dpdpServices.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/dpdp/${s.slug}` },
+            })),
           },
         }}
       />
@@ -136,7 +157,11 @@ export default function DpdpPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: dpdpFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          mainEntity: dpdpFaq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }}
       />
     </>

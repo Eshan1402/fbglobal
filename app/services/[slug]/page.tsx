@@ -18,7 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.title,
     description: s.summary,
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.title} | ${site.name}`, description: s.summary, url: `/services/${s.slug}` },
+    openGraph: {
+      title: `${s.title} | ${site.name}`,
+      description: s.summary,
+      url: `/services/${s.slug}`,
+    },
   };
 }
 
@@ -41,8 +45,11 @@ export default async function ServicePage({ params }: Props) {
         offerings={s.offerings}
         audience={s.audience}
         process={process}
-        related={s.related.map((r) => getService(r)!).map((r) => ({ href: `/services/${r.slug}`, title: r.title, short: r.short }))}
+        related={s.related
+          .map((r) => getService(r)!)
+          .map((r) => ({ href: `/services/${r.slug}`, title: r.title, short: r.short }))}
         formService={s.slug}
+        titleName={`svc-${s.slug}`}
         feature={
           s.slug === "credit-rating-advisory" ? (
             <section aria-labelledby="scale-h" className="border-t border-line py-16 md:py-24">
@@ -50,7 +57,8 @@ export default async function ServicePage({ params }: Props) {
                 Where the rating can move
               </h2>
               <p className="mt-4 max-w-[60ch] text-muted">
-                A rating reflects the information an agency has and how clearly it is presented. Preparation is the part you control.
+                A rating reflects the information an agency has and how clearly it is presented.
+                Preparation is the part you control.
               </p>
               <div className="mt-14 grid">
                 <RatingScale />
