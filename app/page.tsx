@@ -54,20 +54,27 @@ const industryTone = [
   "bg-raised",
 ];
 
-// Hero services menu: every advisory service by practice, plus the main DPDP offers.
-const heroGroups = [
-  ...pillars.map((p) => ({
-    title: p.title,
-    href: `/services#pillar-${p.id}`,
-    icon: pillarIcon[p.id],
-    links: servicesByPillar(p.id).map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
-  })),
-  {
-    title: "DPDP Compliance",
-    href: "/dpdp",
-    icon: Lock,
-    links: dpdpServices.slice(0, 4).map((s) => ({ href: `/dpdp/${s.slug}`, label: s.navTitle })),
-  },
+// Hero services menu: every advisory service by practice, plus DPDP. Split into two columns of
+// near-equal height (7 rows + 2 headings vs 6 rows + 3 headings) so both end on the same line.
+const heroGroup = (p: (typeof pillars)[number]) => ({
+  title: p.title,
+  href: `/services#pillar-${p.id}`,
+  icon: pillarIcon[p.id],
+  links: servicesByPillar(p.id).map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
+});
+const [credit, assurance, tax, ops] = pillars.map(heroGroup);
+const heroColumns = [
+  [credit!, assurance!],
+  [
+    tax!,
+    ops!,
+    {
+      title: "DPDP Compliance",
+      href: "/dpdp",
+      icon: Lock,
+      links: dpdpServices.slice(0, 2).map((s) => ({ href: `/dpdp/${s.slug}`, label: s.navTitle })),
+    },
+  ],
 ];
 
 export default function HomePage() {
@@ -101,12 +108,12 @@ export default function HomePage() {
           </div>
 
           <div className="grid items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4 lg:pt-4">
+            <div className="lg:col-span-5 lg:pt-4">
               <p className="max-w-[36ch] text-lead text-muted">
                 Advisory for medium and large enterprises across India: credit ratings, fund
                 raising, IPOs, assurance and risk.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3 xl:flex-nowrap">
                 <ButtonLink href="/contact" arrow>
                   Book a Consultation
                 </ButtonLink>
@@ -117,33 +124,43 @@ export default function HomePage() {
             </div>
             <nav
               aria-label="Our services"
-              className="bezel motion-safe:animate-[rise_900ms_120ms_var(--ease-out)_both] lg:col-span-8"
+              className="bezel motion-safe:animate-[rise_900ms_120ms_var(--ease-out)_both] lg:col-span-7"
             >
-              <div className="grid gap-x-8 gap-y-6 bezel-core p-5 sm:grid-cols-2 md:p-7">
-                {heroGroups.map((g, gi) => (
-                  <div key={g.title} className={gi === 0 ? "sm:row-span-2" : undefined}>
-                    <p className="flex items-center gap-2 text-[0.875rem] font-semibold text-ink">
-                      <g.icon aria-hidden strokeWidth={1.75} className="size-4 text-accent" />
-                      <Link href={g.href} className="hover:text-accent hover:underline">
-                        {g.title}
-                      </Link>
-                    </p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {g.links.map((l, li) => (
-                        <li
-                          key={l.href}
-                          className="motion-safe:animate-[rise_600ms_var(--ease-out)_both] motion-safe:[animation-delay:calc(var(--i)*35ms+250ms)]"
-                          style={{ "--i": gi * 4 + li } as CSSProperties}
-                        >
-                          <Link
-                            href={l.href}
-                            className="inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.875rem] text-ink transition-[background-color,border-color,color,transform] duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
-                          >
-                            {l.label}
+              <div className="grid gap-x-6 gap-y-6 bezel-core p-5 sm:grid-cols-2 md:p-7">
+                {heroColumns.map((col, ci) => (
+                  <div key={ci} className="grid content-start gap-6">
+                    {col.map((g, gi) => (
+                      <div key={g.title}>
+                        <p className="flex h-5 items-center gap-2 text-[0.875rem] font-semibold text-ink">
+                          <g.icon aria-hidden strokeWidth={1.75} className="size-4 text-accent" />
+                          <Link href={g.href} className="hover:text-accent hover:underline">
+                            {g.title}
                           </Link>
-                        </li>
-                      ))}
-                    </ul>
+                        </p>
+                        <ul className="mt-3 grid gap-2">
+                          {g.links.map((l, li) => (
+                            <li
+                              key={l.href}
+                              className="motion-safe:animate-[rise_600ms_var(--ease-out)_both] motion-safe:[animation-delay:calc(var(--i)*35ms+250ms)]"
+                              style={{ "--i": ci * 3 + gi * 2 + li } as CSSProperties}
+                            >
+                              <Link
+                                href={l.href}
+                                className="group flex h-10 w-full items-center justify-between gap-3 rounded-full border border-line bg-surface pr-1.5 pl-4 text-[0.875rem] text-ink transition-[background-color,border-color,color] duration-300 ease-[var(--ease-spring)] hover:border-accent hover:bg-accent hover:text-white"
+                              >
+                                <span className="truncate">{l.label}</span>
+                                <span
+                                  aria-hidden
+                                  className="grid size-7 shrink-0 place-items-center rounded-full bg-raised text-accent transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:bg-white/15 group-hover:text-white"
+                                >
+                                  <ArrowUpRight strokeWidth={1.75} className="size-3.5" />
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
