@@ -106,7 +106,7 @@ export function Header({ nav }: { nav: HeaderNav }) {
         />
         <div className="mx-auto flex h-[var(--header-h)] max-w-[calc(var(--max)+2*var(--margin))] items-center justify-between gap-6 px-[var(--margin)]">
           <Link href="/" aria-label={logoLabel} className="text-ink">
-            <Logo />
+            <Logo priority />
           </Link>
 
           <NM.Root

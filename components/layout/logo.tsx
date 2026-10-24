@@ -1,26 +1,42 @@
+import { getImageProps } from "next/image";
 import { site } from "@/config/site";
+import full from "@/public/brand/finbridge-logo.png";
+import fullDark from "@/public/brand/finbridge-logo-dark.png";
+import compact from "@/public/brand/finbridge-logo-compact.png";
+import compactDark from "@/public/brand/finbridge-logo-compact-dark.png";
 
-/** Mark: a single bridge arc resting on a ledger line. Wordmark set in the display face. */
-export function Logo({ className }: { className?: string }) {
+// Client artwork (raster, from the supplied PNG). [REVIEW: client] replace with the original SVG when available.
+// Dark variant: brand blue reversed to off-white so the wordmark stays legible on dark surfaces.
+const variants = { compact: [compact, compactDark], full: [full, fullDark] } as const;
+
+/** Company logo. `compact` (no tagline) for the nav; `full` (with tagline) for the footer. */
+export function Logo({
+  variant = "compact",
+  height = 32,
+  priority = false,
+}: {
+  variant?: "compact" | "full";
+  height?: number;
+  priority?: boolean;
+}) {
+  const [light, dark] = variants[variant];
+  const width = Math.round((light.width / light.height) * height);
+  const common = { alt: site.name, width, height, priority, sizes: `${width}px` };
+  const { props: lightProps } = getImageProps({ ...common, src: light });
+  const {
+    props: { srcSet: darkSrcSet },
+  } = getImageProps({ ...common, src: dark });
+
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <svg
-        viewBox="0 0 32 32"
-        aria-hidden
-        className="size-8 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="square"
-      >
-        <path d="M4 24 C 9 9, 23 9, 28 24" />
-        <path d="M2 24 H30" />
-        <path d="M10 24 V17.5 M16 24 V14.5 M22 24 V17.5" strokeWidth="1.25" />
-      </svg>
-      <span className="font-display text-[1.25rem] leading-none font-semibold tracking-[-0.022em]">
-        FinBridge<span className="sr-only"> Advisors</span>
-      </span>
-    </span>
+    <picture className="block shrink-0">
+      <source media="(prefers-color-scheme: dark)" srcSet={darkSrcSet} />
+      <img
+        {...lightProps}
+        alt={lightProps.alt}
+        className="h-auto"
+        style={{ width, height: "auto" }}
+      />
+    </picture>
   );
 }
 

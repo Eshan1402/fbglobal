@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ManageCookiesButton } from "@/components/consent/consent-panel";
 import { footerColumns } from "@/config/nav";
 import { site } from "@/config/site";
+import { Logo } from "./logo";
 
 /** Apple-style footer: quiet surface, small but legible (14px) type, grouped link columns. */
 export function Footer() {
@@ -9,6 +10,9 @@ export function Footer() {
   return (
     <footer data-site-footer className="bg-surface text-[0.875rem] text-muted">
       <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)] pt-14 pb-8">
+        <div className="mb-10">
+          <Logo variant="full" height={48} />
+        </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line pb-10 md:grid-cols-4 lg:grid-cols-5">
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
