@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { BridgeArc } from "@/components/motifs/bridge-arc";
+import { RisingGrades } from "@/components/motifs/rising-grades";
 import { DpdpTimeline } from "@/components/motifs/dpdp-timeline";
 import { Carousel } from "@/components/motion/carousel";
 import { ScrollHero } from "@/components/motion/scroll-hero";
@@ -44,10 +44,20 @@ export default function HomePage() {
           </div>
         }
         visual={
-          <div className="tile bg-band px-[var(--margin)] pt-10 pb-8 md:pt-16 md:pb-12">
-            <div className="mx-auto max-w-[44rem]">
-              <BridgeArc tone="band" />
-            </div>
+          <div className="tile grid items-center gap-10 bg-surface px-[var(--margin)] py-12 md:grid-cols-2 md:py-16">
+            <p className="text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] md:pl-6">
+              Trust.
+              <br />
+              Expertise.
+              <br />
+              <span className="text-brand-orange">Results.</span>
+            </p>
+            <figure>
+              <RisingGrades />
+              <figcaption className="mt-3 text-center text-[0.8125rem] text-muted">
+                Illustrative rating path. Ratings are assigned by SEBI-registered agencies.
+              </figcaption>
+            </figure>
           </div>
         }
       />

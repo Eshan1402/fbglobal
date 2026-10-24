@@ -20,6 +20,8 @@
   --color-band-line: var(--band-line);
   --color-band-accent: var(--band-accent);
   --color-band-signal: var(--band-signal);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-orange: var(--brand-orange);
 
   /* System font first (SF Pro on Apple devices), self-hosted Inter everywhere else. */
   --font-display:

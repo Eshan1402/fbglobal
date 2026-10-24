@@ -177,3 +177,4 @@ This revision was requested by the client team. It was audited against the `appl
   - Full-width flyouts reveal their links on a stagger.
   - Route changes crossfade (React `<ViewTransition>`), and service titles morph into the page heading.
   - Under reduced motion, every scroll-linked element is pinned to its final state, the pinned sequences fall back to plain lists, and view transitions are disabled.
+- **Hero visual (2026-10-24, client request).** The bridge arc is replaced by "Rising grades": ascending columns in the logo blue, crowned by the logo orange, set beside the logo tagline "Trust. Expertise. Results." (`components/motifs/rising-grades.tsx`).
