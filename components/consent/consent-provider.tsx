@@ -24,9 +24,17 @@ export function useConsent() {
   return ctx;
 }
 
-export function ConsentProvider({ initial, children }: { initial: Consent | null; children: ReactNode }) {
+export function ConsentProvider({
+  initial,
+  children,
+}: {
+  initial: Consent | null;
+  children: ReactNode;
+}) {
   // Re-ask when the cookie policy version changes.
-  const [consent, setConsent] = useState(initial?.v === legalVersions.cookies.version ? initial : null);
+  const [consent, setConsent] = useState(
+    initial?.v === legalVersions.cookies.version ? initial : null,
+  );
   const [panelOpen, setPanelOpen] = useState(false);
 
   const save = useCallback(
@@ -50,7 +58,13 @@ export function ConsentProvider({ initial, children }: { initial: Consent | null
   );
 
   const value = useMemo(
-    () => ({ consent, panelOpen, openPanel: () => setPanelOpen(true), closePanel: () => setPanelOpen(false), save }),
+    () => ({
+      consent,
+      panelOpen,
+      openPanel: () => setPanelOpen(true),
+      closePanel: () => setPanelOpen(false),
+      save,
+    }),
     [consent, panelOpen, save],
   );
   return <ConsentContext.Provider value={value}>{children}</ConsentContext.Provider>;

@@ -7,7 +7,8 @@ import { grievanceOfficer } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Data Rights Request",
-  description: "Exercise your rights under the DPDP Act, 2023: access, correction, erasure, nomination, grievance and withdrawal of consent.",
+  description:
+    "Exercise your rights under the DPDP Act, 2023: access, correction, erasure, nomination, grievance and withdrawal of consent.",
   alternates: { canonical: "/data-rights" },
 };
 
@@ -30,13 +31,22 @@ export default function DataRightsPage() {
               `We act on the request and reply within ${grievanceOfficer.responseDays} days.`,
             ].map((s, i) => (
               <li key={s} className="flex gap-4">
-                <span className="tabular font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-accent tabular">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {s}
               </li>
             ))}
           </ol>
           <p className="text-sm">
-            Read more about your rights in our <Link href="/privacy-policy#your-rights" className="text-ink underline underline-offset-4">Privacy Policy</Link>.
+            Read more about your rights in our{" "}
+            <Link
+              href="/privacy-policy#your-rights"
+              className="text-ink underline underline-offset-4"
+            >
+              Privacy Policy
+            </Link>
+            .
           </p>
         </div>
         <div className="col-span-full lg:col-span-7 lg:col-start-6">

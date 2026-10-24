@@ -6,7 +6,8 @@ import { about } from "@/config/about";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Work with Chartered Accountants, corporate lawyers, cost specialists and credit analysts at FinBridge Advisors.",
+  description:
+    "Work with Chartered Accountants, corporate lawyers, cost specialists and credit analysts at FinBridge Advisors.",
   alternates: { canonical: "/careers" },
 };
 
@@ -24,7 +25,9 @@ export default function CareersPage() {
           <p className="mt-4 text-muted">
             <Placeholder>current openings, or confirm &ldquo;none listed&rdquo;</Placeholder>
           </p>
-          <p className="mt-4 text-muted">You can send us your CV at any time and we will consider it for suitable roles.</p>
+          <p className="mt-4 text-muted">
+            You can send us your CV at any time and we will consider it for suitable roles.
+          </p>
         </div>
         <div className="col-span-full lg:col-span-7 lg:col-start-6">
           <CareersForm />

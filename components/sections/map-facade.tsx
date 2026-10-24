@@ -20,11 +20,17 @@ export function MapFacade() {
           sandbox="allow-scripts allow-same-origin allow-popups"
         />
       ) : (
-        <div className="grid size-full place-items-center p-6 text-center [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:40px_40px]">
+        <div className="grid size-full place-items-center [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:40px_40px] p-6 text-center">
           <div className="bg-surface p-6">
             <MapPin aria-hidden strokeWidth={1.5} className="mx-auto size-6 text-accent" />
-            <p className="mt-3 text-sm text-muted">Loading the map shares your IP address with Google.</p>
-            <button type="button" onClick={() => setLoad(true)} className="mt-4 min-h-11 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg">
+            <p className="mt-3 text-sm text-muted">
+              Loading the map shares your IP address with Google.
+            </p>
+            <button
+              type="button"
+              onClick={() => setLoad(true)}
+              className="mt-4 min-h-11 border border-ink px-4 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg"
+            >
               Load map
             </button>
           </div>

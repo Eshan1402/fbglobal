@@ -178,3 +178,26 @@ This revision was requested by the client team. It was audited against the `appl
   - Route changes crossfade (React `<ViewTransition>`), and service titles morph into the page heading.
   - Under reduced motion, every scroll-linked element is pinned to its final state, the pinned sequences fall back to plain lists, and view transitions are disabled.
 - **Hero visual (2026-10-24, client request).** The bridge arc is replaced by "Rising grades": ascending columns in the logo blue, crowned by the logo orange, set beside the logo tagline "Trust. Expertise. Results." (`components/motifs/rising-grades.tsx`).
+
+## Revision 3: "Aurora" (Oct 2026)
+
+Brief from the client: vibrant and eye-catching but still professional, background animation, scroll effects, a 3D background that responds to touch, the theme taken from the logo, and the logo never recoloured.
+
+- **Palette from the logo.** FinBridge blue `#24528d` is the only action colour (buttons, links, focus). FinBridge orange `#e74725` is the highlight for large type and graphics only (3.8:1). `--highlight-ink` `#c43a1b` is the orange for small text (5.2:1).
+- **Light only.** Dark mode was removed so the logo always appears in its original colours. The dark logo variants were deleted.
+- **Type.** Geist and Geist Mono, self-hosted through next/font.
+- **Background, in three layers.**
+  - `Aurora`: CSS-only drifting gradient blobs, with parallax on scroll.
+  - `Terrain`: a canvas 2D perspective point field. Pointer or finger position tilts the camera, and a tap, click or drag sends ripples. It pauses off screen and draws one still frame under reduced motion.
+  - A fixed film grain over everything.
+- **Surfaces.**
+  - Double-bezel cards (`bezel` / `bezel-core`).
+  - A floating glass pill nav.
+  - Pill buttons with a button-in-button arrow.
+  - A pointer `Spotlight` on cards.
+- **Scroll.**
+  - The hero chart builds partway on load and scroll finishes it.
+  - The brand line marquee, "Trust. Expertise. Results.", moves with scroll.
+  - Read-along statement, pinned "How we work", and a horizontal pan through sectors on large screens.
+- **Contrast with decoration.** Aurora strength is 0.2 on phones and 0.42 from 768px. On desktop the terrain is masked under the copy column; on phones it runs at about 40–45% opacity.
+- **Fix found on the way.** Writing both `backdrop-filter` and `-webkit-backdrop-filter` made the CSS minifier keep only the prefix, so glass never blurred in current Chrome. The utility now writes only the unprefixed property.

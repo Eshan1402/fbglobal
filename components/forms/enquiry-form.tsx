@@ -17,7 +17,10 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: s
     defaultValues: { service: defaultService, consent: undefined as unknown as true },
     mode: "onTouched",
   });
-  const { register, formState: { errors: e } } = form;
+  const {
+    register,
+    formState: { errors: e },
+  } = form;
 
   return (
     <FormShell
@@ -31,22 +34,43 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: s
         <p>
           {ref && (
             <>
-              Your reference is <span className="tabular font-mono text-ink">{ref}</span>.{" "}
+              Your reference is <span className="font-mono text-ink tabular">{ref}</span>.{" "}
             </>
           )}
-          A member of our team will reply within two working days. If it is urgent, call {site.contact.phone}.
+          A member of our team will reply within two working days. If it is urgent, call{" "}
+          {site.contact.phone}.
         </p>
       )}
     >
       <div className="grid gap-6 md:grid-cols-2">
         <Field id="eq-name" label="Full name" error={e.name?.message}>
-          <Input id="eq-name" autoComplete="name" aria-invalid={!!e.name} aria-describedby={describedBy("eq-name", false, e.name?.message)} {...register("name")} />
+          <Input
+            id="eq-name"
+            autoComplete="name"
+            aria-invalid={!!e.name}
+            aria-describedby={describedBy("eq-name", false, e.name?.message)}
+            {...register("name")}
+          />
         </Field>
         <Field id="eq-email" label="Work email" error={e.email?.message}>
-          <Input id="eq-email" type="email" autoComplete="email" aria-invalid={!!e.email} aria-describedby={describedBy("eq-email", false, e.email?.message)} {...register("email")} />
+          <Input
+            id="eq-email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={!!e.email}
+            aria-describedby={describedBy("eq-email", false, e.email?.message)}
+            {...register("email")}
+          />
         </Field>
         <Field id="eq-phone" label="Phone" optional error={e.phone?.message}>
-          <Input id="eq-phone" type="tel" autoComplete="tel" aria-invalid={!!e.phone} aria-describedby={describedBy("eq-phone", false, e.phone?.message)} {...register("phone")} />
+          <Input
+            id="eq-phone"
+            type="tel"
+            autoComplete="tel"
+            aria-invalid={!!e.phone}
+            aria-describedby={describedBy("eq-phone", false, e.phone?.message)}
+            {...register("phone")}
+          />
         </Field>
         <Field id="eq-company" label="Company" optional>
           <Input id="eq-company" autoComplete="organization" {...register("company")} />
@@ -56,20 +80,33 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: s
         <Select id="eq-service" aria-invalid={!!e.service} {...register("service")}>
           {groups.map((g) => (
             <optgroup key={g} label={g}>
-              {serviceOptions.filter((o) => o.group === g).map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
+              {serviceOptions
+                .filter((o) => o.group === g)
+                .map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
             </optgroup>
           ))}
         </Select>
       </Field>
-      <Field id="eq-message" label="Your message" hint="Please don't include financial statements or account numbers here. We'll arrange a secure way to share documents." error={e.message?.message}>
-        <Textarea id="eq-message" aria-invalid={!!e.message} aria-describedby={describedBy("eq-message", true, e.message?.message)} {...register("message")} />
+      <Field
+        id="eq-message"
+        label="Your message"
+        hint="Please don't include financial statements or account numbers here. We'll arrange a secure way to share documents."
+        error={e.message?.message}
+      >
+        <Textarea
+          id="eq-message"
+          aria-invalid={!!e.message}
+          aria-describedby={describedBy("eq-message", true, e.message?.message)}
+          {...register("message")}
+        />
       </Field>
       <Checkbox id="eq-consent" error={e.consent?.message} {...register("consent")}>
-        I agree to FinBridge Advisors processing these details to respond to my enquiry, as described in the{" "}
+        I agree to FinBridge Advisors processing these details to respond to my enquiry, as
+        described in the{" "}
         <Link href="/privacy-policy" className="underline underline-offset-4">
           Privacy Policy
         </Link>

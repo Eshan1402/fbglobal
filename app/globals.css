@@ -8,6 +8,10 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-glass-line: var(--glass-line);
+  --color-accent-hover: var(--accent-hover);
+  --color-highlight: var(--highlight);
+  --color-highlight-ink: var(--highlight-ink);
   --color-field: var(--field-border);
   --color-accent: var(--accent);
   --color-accent-fill: var(--accent-fill);
@@ -23,12 +27,10 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-orange: var(--brand-orange);
 
-  /* System font first (SF Pro on Apple devices), self-hosted Inter everywhere else. */
-  --font-display:
-    -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), system-ui, sans-serif;
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* Self-hosted Geist (next/font) everywhere, so the brand reads the same on every device. */
+  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
 
   --radius-xs: var(--radius);
   --radius-tile: var(--radius-tile);
@@ -37,18 +39,18 @@
   --ease-brand: var(--ease-out);
 
   /* Fluid type scale (375px → 1440px), Apple marketing proportions */
-  --text-hero: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
-  --text-hero--line-height: 1.05;
-  --text-hero--letter-spacing: -0.03em;
+  --text-hero: clamp(2.6rem, 1.4rem + 4.6vw, 6.25rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.045em;
   --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.028em;
   --text-h1: clamp(2.25rem, 1.65rem + 2.6vw, 4rem);
   --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.025em;
+  --text-h1--letter-spacing: -0.035em;
   --text-h2: clamp(1.875rem, 1.4rem + 2vw, 3.5rem);
   --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.022em;
+  --text-h2--letter-spacing: -0.03em;
   --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
   --text-h3--line-height: 1.2;
   --text-h3--letter-spacing: -0.016em;
@@ -141,14 +143,51 @@
 /* Floating functional layer only (nav, consent): HIG materials.md "Don't use Liquid Glass in the content layer". */
 @utility glass {
   background: var(--glass);
+  /* Unprefixed only: the CSS minifier adds -webkit- itself, and writing both made it keep just the prefix. */
   backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 @utility tile {
   border-radius: var(--radius-tile);
   overflow: hidden;
   isolation: isolate;
+}
+
+/* Double-bezel card: a tinted tray (outer) holding a raised plate (inner, .bezel-core). Concentric radii. */
+@utility bezel {
+  border-radius: var(--radius-tile);
+  padding: 6px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+@utility bezel-core {
+  border-radius: calc(var(--radius-tile) - 6px);
+  background: var(--raised);
+  box-shadow:
+    var(--shadow-tile),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+/* Brand gradient for large fills (CTA). FinBridge navy to logo blue, so white text stays >= 7.9:1 anywhere on it;
+   the colour comes from the aurora layered on top at low strength. */
+@utility brand-gradient {
+  background: linear-gradient(135deg, #0f2547 0%, #1b3f6e 45%, #24528d 100%);
+}
+
+/* Fixed film grain over the whole page (pointer-events none, never on a scrolling layer). */
+@utility grain {
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    @media (prefers-contrast: more) {
+      display: none;
+    }
+  }
 }
 
 /* Print: service and legal pages print as clean documents. */
@@ -301,6 +340,39 @@
     translate: 0 0;
   }
 }
+/* Aurora blobs drift on long, offset loops (transform only). */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-10%, 4%, 0) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6%, -8%, 0) rotate(18deg);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
 @keyframes hero-rise {
   from {
     translate: 0 0.35em;
@@ -336,5 +408,37 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Aurora background blob: colour from --c, strength from --aurora-alpha. Soft edges come from the
+   gradient itself, not filter: blur(), so it costs no extra GPU pass. */
+@utility aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--aurora-alpha);
+  background: radial-gradient(closest-side, var(--c), transparent);
+  will-change: transform;
+}
+
+/* Pointer spotlight: a soft accent glow that follows the cursor (--x/--y set by <Spotlight>). */
+@utility spotlight {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--aurora-1) 16%, transparent),
+      transparent 60%
+    );
+  }
+  &:hover::before {
+    opacity: 1;
   }
 }

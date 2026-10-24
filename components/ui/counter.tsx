@@ -12,7 +12,10 @@ export function Counter({ value }: { value: number }) {
   useEffect(() => {
     if (!inView || !ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
-    const controls = animate(0, value, { ...counter, onUpdate: (v) => (el.textContent = Math.round(v).toLocaleString("en-IN")) });
+    const controls = animate(0, value, {
+      ...counter,
+      onUpdate: (v) => (el.textContent = Math.round(v).toLocaleString("en-IN")),
+    });
     return () => controls.stop();
   }, [inView, value]);
 

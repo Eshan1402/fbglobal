@@ -1,86 +1,77 @@
-/* FinBridge design tokens: Apple-inspired system (see docs/design-direction.md, "Revision 2").
-   One color, one meaning: --accent = interactive, --signal = status/rating, --band = FinBridge navy (content layer).
-   Contrast verified: ink 16.8:1, muted 5.07:1 (bg) / 4.66:1 (surface), accent 5.57:1, white-on-button 5.57:1. */
+/* FinBridge design tokens, Revision 3 "Aurora" (see docs/design-direction.md).
+   The palette is taken from the logo: FinBridge blue (#24528d) for every action, FinBridge orange (#e74725)
+   for highlights. The site is light-only so the logo always appears in its original colours.
+   One colour, one meaning: --accent = interactive, --highlight = brand emphasis (large text and graphics only),
+   --signal = status/rating, --band = FinBridge navy block. The aurora hues are decoration only, never text.
+   Contrast verified: ink 18.1:1, muted 6.1:1 bg / 5.6:1 surface, accent 7.7:1 bg / 7.1:1 surface,
+   white on button 7.9:1, orange 3.8:1 (large text only), highlight-ink (small orange text) 5.2:1. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --bg: #ffffff;
-  --surface: #f5f5f7;
+  --bg: #fbfcfe;
+  --surface: #f0f3f9;
   --raised: #ffffff;
-  --ink: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --field-border: #86868b;
-  --accent: #0066cc;
-  --accent-fill: #0066cc;
-  --accent-wash: #e8f1fb;
+  --ink: #0b1324;
+  --muted: #566176;
+  --line: #dde3ed;
+  --field-border: #8792a6;
+  --accent: #24528d;
+  --accent-fill: #24528d;
+  --accent-hover: #1b3f6e;
+  --accent-wash: #e9eff8;
+  --highlight: #e74725;
+  --highlight-ink: #c43a1b;
   --signal: #a8761c;
   --danger: #c4161c;
-  --band: #0b1424;
-  --on-band: #f5f5f7;
-  --on-band-muted: #a1a1a6;
-  --band-line: #26324a;
-  --band-accent: #2997ff;
-  --band-signal: #d6a84f;
-  --glass: rgb(255 255 255 / 0.72);
-  /* Logo colours (from the supplied artwork). Graphics and large text only: orange is 3.6:1. */
+  --band: #0a1328;
+  --on-band: #eef2f8;
+  --on-band-muted: #a3b0c8;
+  --band-line: #22304d;
+  --band-accent: #8fb6ea;
+  --band-signal: #e0b45c;
+  --glass: rgb(255 255 255 / 0.68);
+  --glass-line: rgb(11 19 36 / 0.08);
+  /* Logo colours (from the supplied artwork). Graphics and large text only: orange is 3.8:1. */
   --brand-blue: #24528d;
   --brand-orange: #e74725;
 
-  --shadow-pop: 0 12px 40px -12px rgb(0 0 0 / 0.16);
-  --shadow-tile: 0 2px 12px rgb(0 0 0 / 0.04);
+  /* Background aurora (decoration only) */
+  --aurora-1: #2d63b5;
+  --aurora-2: #5aa7e6;
+  --aurora-3: #e74725;
+  --aurora-4: #ffb547;
+  /* Phones: text overlaps blob centres, so 0.2 keeps muted text >= 4.5:1. Desktop text sits clear of them. */
+  --aurora-alpha: 0.2;
+
+  --shadow-pop: 0 24px 60px -24px rgb(20 46 82 / 0.28);
+  --shadow-tile: 0 1px 2px rgb(16 36 84 / 0.04), 0 12px 32px -16px rgb(16 36 84 / 0.14);
   --radius: 12px;
   --radius-tile: 28px;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
   --gutter: 16px;
   --margin: clamp(20px, 5vw, 64px);
-  --max: 1200px;
-  --header-h: 56px;
+  --max: 1240px;
+  /* Floating pill nav: 12px gap above + 56px pill */
+  --header-h: 68px;
 }
 
 @media (min-width: 768px) {
   :root {
     --gutter: 24px;
+    --aurora-alpha: 0.42;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0b0d;
-    --surface: #1c1c1e;
-    --raised: #242426;
-    --ink: #f5f5f7;
-    --muted: #a1a1a6;
-    --line: #38383a;
-    --field-border: #6e6e73;
-    --accent: #2997ff;
-    --accent-fill: #0066cc;
-    --accent-wash: #0f2238;
-    --signal: #d6a84f;
-    --danger: #ff6961;
-    --band: #0d1628;
-    --band-line: #2a3650;
-    --glass: rgb(22 22 23 / 0.72);
-    --brand-blue: #6f9be0;
-    --brand-orange: #ff6a45;
-    --shadow-pop: 0 12px 40px -12px rgb(0 0 0 / 0.7);
-    --shadow-tile: none;
-  }
-}
-
-/* Increased contrast: drop translucency and strengthen secondary text and hairlines. */
+/* Increased contrast: drop translucency and decoration, strengthen secondary text and hairlines. */
 @media (prefers-contrast: more) {
   :root {
-    --muted: #4a4a4f;
-    --line: #86868b;
+    --muted: #3d4657;
+    --line: #8792a6;
     --glass: var(--bg);
-  }
-}
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root {
-    --muted: #d1d1d6;
+    --aurora-alpha: 0.12;
   }
 }
 @media (prefers-reduced-transparency: reduce) {

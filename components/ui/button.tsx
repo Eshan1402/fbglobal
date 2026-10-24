@@ -1,17 +1,18 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "on-band" | "on-band-outline";
 
-// Apple-style pill buttons: 44px minimum target, subtle press feedback only (HIG motion.md: avoid motion on frequent interactions).
+// Pill buttons: 44px minimum target, press feedback via scale (transform only).
 const base =
-  "group inline-flex items-center justify-center gap-1.5 rounded-full font-normal tracking-[-0.01em] whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-brand active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[var(--ease-spring)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent-fill text-white hover:bg-[#0055b3]" /* fill 5.57:1, hover 7.2:1 with white */,
-  secondary: "border border-accent text-accent hover:bg-accent hover:text-white",
+  primary:
+    "bg-accent-fill text-white shadow-[0_10px_30px_-12px_rgb(36_82_141/0.6),inset_0_1px_0_rgb(255_255_255/0.25)] hover:bg-accent-hover" /* white on fill 7.9:1, hover 10.6:1 */,
+  secondary: "border border-line bg-raised/70 text-ink hover:border-accent hover:text-accent",
   "on-band": "bg-on-band text-band hover:bg-white",
   "on-band-outline":
     "border border-on-band/60 text-on-band hover:border-on-band hover:bg-on-band/10",
@@ -19,8 +20,8 @@ const variants: Record<Variant, string> = {
 
 // sm is for the desktop nav bar only (HIG desktop minimum 28pt); md keeps the 44px touch target.
 const sizes = {
-  md: "min-h-11 px-5 py-2.5 text-[1.0625rem]",
-  sm: "min-h-8 px-3.5 py-1 text-[0.875rem]",
+  md: "min-h-12 px-6 py-3 text-base",
+  sm: "min-h-9 px-4 py-1.5 text-[0.875rem]",
 };
 
 export const buttonClass = (
@@ -28,6 +29,19 @@ export const buttonClass = (
   className?: string,
   size: keyof typeof sizes = "md",
 ) => cn(base, sizes[size], variants[variant], className);
+
+/** Button-in-button trailing icon: its own circle that nudges diagonally on hover. */
+const Arrow = ({ variant }: { variant: Variant }) => (
+  <span
+    aria-hidden
+    className={cn(
+      "-mr-2.5 grid size-8 place-items-center rounded-full transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-0.5 group-hover:-translate-y-px group-hover:scale-105",
+      variant === "primary" ? "bg-white/15" : "bg-ink/5",
+    )}
+  >
+    <ArrowUpRight strokeWidth={1.75} className="size-4" />
+  </span>
+);
 
 const Chevron = () => (
   <ChevronRight
@@ -55,7 +69,7 @@ export function ButtonLink({
   return (
     <Link href={href} className={buttonClass(variant, className, size)}>
       {children}
-      {arrow && <Chevron />}
+      {arrow && <Arrow variant={variant} />}
     </Link>
   );
 }

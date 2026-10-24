@@ -15,7 +15,14 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const url = new URL(request.url);
   const notFound = new Response("Not found", { status: 404 });
   if (!/^[0-9a-f-]{36}\.(pdf|docx)$/.test(id)) return notFound;
-  if (!verifySignedPath(`/api/admin/file/${id}`, url.searchParams.get("exp"), url.searchParams.get("sig"))) return notFound;
+  if (
+    !verifySignedPath(
+      `/api/admin/file/${id}`,
+      url.searchParams.get("exp"),
+      url.searchParams.get("sig"),
+    )
+  )
+    return notFound;
   try {
     const body = decryptBuffer(await readFile(dataDir("uploads", `${id}.enc`), "utf8"));
     audit("admin.file_download", id);

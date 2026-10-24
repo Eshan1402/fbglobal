@@ -5,7 +5,8 @@ import { industryGroups } from "@/config/industries";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Sectors we advise: manufacturing, engineering, financial services, infrastructure, technology, healthcare and more.",
+  description:
+    "Sectors we advise: manufacturing, engineering, financial services, infrastructure, technology, healthcare and more.",
   alternates: { canonical: "/industries" },
 };
 
@@ -19,7 +20,11 @@ export default function IndustriesPage() {
       />
       <div className="container-grid py-12 md:py-20">
         {industryGroups.map((g, i) => (
-          <section key={g.title} aria-labelledby={`ind-${i}`} className="col-span-full grid gap-y-6 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-[var(--gutter)]">
+          <section
+            key={g.title}
+            aria-labelledby={`ind-${i}`}
+            className="col-span-full grid gap-y-6 border-b border-line py-12 lg:grid-cols-12 lg:gap-x-[var(--gutter)]"
+          >
             <h2 id={`ind-${i}`} className="text-h3 lg:col-span-4">
               {g.title}
             </h2>
@@ -32,7 +37,10 @@ export default function IndustriesPage() {
             </ul>
           </section>
         ))}
-        <p className="col-span-full mt-8 font-mono text-xs text-accent">[REVIEW: client] Sector list taken from the current Risk Advisory page; confirm it applies firm-wide.</p>
+        <p className="col-span-full mt-8 font-mono text-xs text-accent">
+          [REVIEW: client] Sector list taken from the current Risk Advisory page; confirm it applies
+          firm-wide.
+        </p>
       </div>
       <CtaBand />
     </>

@@ -10,7 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
   const { service } = await searchParams;
   const a = site.contact.address;
   return (
@@ -27,13 +31,19 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <aside className="col-span-full grid content-start gap-10 lg:col-span-4 lg:col-start-9">
           <div>
             <h2 className="text-sm text-muted">Call</h2>
-            <a href={site.contact.phoneHref} className="mt-1 block font-display text-h3 tabular hover:text-accent">
+            <a
+              href={site.contact.phoneHref}
+              className="mt-1 block font-display text-h3 tabular hover:text-accent"
+            >
               {site.contact.phone}
             </a>
           </div>
           <div>
             <h2 className="text-sm text-muted">Email</h2>
-            <a href={`mailto:${site.contact.email}`} className="mt-1 block break-all hover:text-accent">
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="mt-1 block break-all hover:text-accent"
+            >
               {site.contact.email}
             </a>
           </div>

@@ -29,7 +29,7 @@ export type HeaderNav = {
 };
 
 const trigger =
-  "inline-flex h-11 items-center rounded-full px-3 text-[0.9375rem] text-ink/85 transition-colors hover:text-ink data-[state=open]:text-ink data-[active]:text-ink";
+  "inline-flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink data-[state=open]:bg-ink/5 data-[state=open]:text-ink data-[active]:text-ink";
 
 /** Flyout links fade in on a short stagger (Apple global-nav pattern); --i is the item index. */
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -98,15 +98,16 @@ export function Header({ nav }: { nav: HeaderNav }) {
 
   return (
     <>
-      <header data-site-header className="sticky top-0 z-40 glass">
-        <m.span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px bg-line"
-          style={{ opacity: open ? 0 : edge }}
-        />
-        <div className="mx-auto flex h-[var(--header-h)] max-w-[calc(var(--max)+2*var(--margin))] items-center justify-between gap-6 px-[var(--margin)]">
+      <header data-site-header className="sticky top-0 z-40 px-3 pt-3 md:px-4">
+        {/* Floating glass island; its shadow appears only once content scrolls beneath it. */}
+        <div className="relative mx-auto flex h-14 max-w-[calc(var(--max)+2*var(--margin))] items-center justify-between gap-6 rounded-full pr-2 pl-5 ring-1 ring-glass-line glass md:pl-6">
+          <m.span
+            aria-hidden
+            className="absolute inset-0 -z-10 rounded-full shadow-pop"
+            style={{ opacity: open ? 1 : edge }}
+          />
           <Link href="/" aria-label={logoLabel} className="text-ink">
-            <Logo priority />
+            <Logo priority height={28} />
           </Link>
 
           <NM.Root
@@ -211,14 +212,14 @@ export function Header({ nav }: { nav: HeaderNav }) {
             </NM.List>
 
             {/* Full-width flyout: height animates between menus, like Apple's global nav. */}
-            <div className="absolute inset-x-0 top-full">
-              <NM.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden border-b border-line shadow-pop glass transition-[height] duration-[420ms] ease-brand data-[state=closed]:animate-[fade-out_160ms_var(--ease)]" />
+            <div className="absolute inset-x-0 top-full pt-2">
+              <NM.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-[28px] shadow-pop ring-1 ring-glass-line glass transition-[height] duration-[420ms] ease-brand data-[state=closed]:animate-[fade-out_160ms_var(--ease)]" />
             </div>
           </NM.Root>
 
           <div className="flex items-center gap-1">
             <div className="hidden sm:block">
-              <ButtonLink href={nav.cta.href} size="sm">
+              <ButtonLink href={nav.cta.href} size="sm" arrow>
                 {nav.cta.label}
               </ButtonLink>
             </div>

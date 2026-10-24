@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { ViewTransition, type ReactNode } from "react";
 import { Analytics } from "@/components/consent/analytics";
@@ -14,8 +14,14 @@ import { site } from "@/config/site";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import "./globals.css";
 
-// Self-hosted fallback for non-Apple devices; Apple devices render SF Pro via the system stack (globals.css).
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Self-hosted at build time by next/font (no request to Google at runtime, so font-src 'self' holds).
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,10 +38,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
-  ],
+  // Light-only: keeps the logo in its original colours on every device.
+  colorScheme: "light",
+  themeColor: "#fbfcfe",
 };
 
 const headerNav: HeaderNav = {
@@ -53,8 +58,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const a = site.contact.address;
 
   return (
-    <html lang="en-IN" className={inter.variable}>
-      <body className="flex min-h-dvh flex-col">
+    <html lang="en-IN" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="grain flex min-h-dvh flex-col">
         <a
           href="#main"
           className="fixed top-3 left-3 z-[60] -translate-y-24 bg-ink px-4 py-3 text-bg transition-transform focus-visible:translate-y-0"

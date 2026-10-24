@@ -44,7 +44,7 @@ export function StickySteps({
                 className={`h-1 w-10 overflow-hidden rounded-full ${tone === "band" ? "bg-band-line" : "bg-line"}`}
               >
                 <m.span
-                  className={`block h-full origin-left rounded-full ${tone === "band" ? "bg-on-band" : "bg-ink"}`}
+                  className={`block h-full origin-left rounded-full ${tone === "band" ? "bg-band-accent" : "bg-accent"}`}
                   animate={{ scaleX: i <= active ? 1 : 0 }}
                   transition={{ duration: 0.4 }}
                 />

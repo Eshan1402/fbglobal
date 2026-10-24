@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { Aurora } from "@/components/motion/aurora";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
 import { OnThisPage } from "./on-this-page";
@@ -44,7 +45,9 @@ export function ServiceTemplate(p: Props) {
         crumbs={p.crumbs}
         titleName={p.titleName}
       >
-        <ButtonLink href="#enquire">Book a Consultation</ButtonLink>
+        <ButtonLink href="#enquire" arrow>
+          Book a Consultation
+        </ButtonLink>
       </PageHero>
 
       <div className="container-grid">
@@ -75,17 +78,17 @@ export function ServiceTemplate(p: Props) {
             <h2 className="text-h2">What we offer</h2>
             <Reveal as="ol" className="mt-10 grid gap-3 md:grid-cols-2">
               {p.offerings.map((o, i) => (
-                <RevealItem
-                  as="li"
-                  key={o.title}
-                  className="flex gap-5 rounded-[20px] bg-surface p-6 transition-transform duration-500 ease-brand hover:scale-[1.01]"
-                >
-                  <span className="font-mono text-sm text-muted tabular">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="text-[1.1875rem] tracking-[-0.014em] text-ink">{o.title}</h3>
-                    {o.detail && <p className="mt-1.5 text-muted">{o.detail}</p>}
+                <RevealItem as="li" key={o.title} className="bezel">
+                  <div className="flex h-full gap-5 bezel-core p-6 transition-transform duration-500 ease-[var(--ease-spring)] hover:-translate-y-0.5">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-wash font-mono text-sm text-accent tabular">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-[1.1875rem] font-semibold tracking-[-0.014em] text-ink">
+                        {o.title}
+                      </h3>
+                      {o.detail && <p className="mt-1.5 text-muted">{o.detail}</p>}
+                    </div>
                   </div>
                 </RevealItem>
               ))}
@@ -108,8 +111,9 @@ export function ServiceTemplate(p: Props) {
 
           <section
             id="who-its-for"
-            className="tile grid gap-8 bg-band p-8 text-on-band md:grid-cols-9 md:p-12"
+            className="relative tile isolate grid gap-8 bg-band p-8 text-on-band md:grid-cols-9 md:p-12"
           >
+            <Aurora variant="band" />
             <h2 className="text-h2 md:col-span-3">Who it&rsquo;s for</h2>
             <ul className="grid gap-4 md:col-span-6">
               {p.audience.map((a) => (
@@ -135,7 +139,7 @@ export function ServiceTemplate(p: Props) {
                 <li key={r.href}>
                   <Link
                     href={r.href}
-                    className="group flex h-full flex-col gap-2 rounded-[20px] bg-surface p-6 transition-transform duration-500 ease-brand hover:scale-[1.02]"
+                    className="group flex h-full flex-col gap-2 rounded-[22px] bg-surface p-6 ring-1 ring-glass-line transition-[transform,box-shadow] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1 hover:shadow-pop"
                   >
                     <span className="text-[1.1875rem] font-semibold tracking-[-0.014em] text-ink group-hover:text-accent">
                       {r.title}
@@ -149,7 +153,7 @@ export function ServiceTemplate(p: Props) {
         </div>
       </div>
 
-      <section id="enquire" className="bg-surface" data-no-print>
+      <section id="enquire" className="relative isolate overflow-hidden bg-surface" data-no-print>
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
             <h2 className="text-h2">

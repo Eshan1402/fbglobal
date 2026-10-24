@@ -5,7 +5,8 @@ import { privacySections } from "@/content/legal/privacy";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How FinBridge Advisors handles personal data as a Data Fiduciary under the DPDP Act, 2023.",
+  description:
+    "How FinBridge Advisors handles personal data as a Data Fiduciary under the DPDP Act, 2023.",
   alternates: { canonical: "/privacy-policy" },
 };
 

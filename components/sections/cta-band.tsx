@@ -1,8 +1,9 @@
-import { ButtonLink, TextLink } from "@/components/ui/button";
+import { Aurora } from "@/components/motion/aurora";
+import { ButtonLink } from "@/components/ui/button";
 import { cta } from "@/config/nav";
 import { site } from "@/config/site";
 
-/** Closing call to action: centered, generous, on the FinBridge navy band. */
+/** Closing call to action: the page's loudest moment, white type on the live brand gradient. */
 export function CtaBand({
   title = "Talk to us about your next rating, raise or listing.",
   href = cta.href,
@@ -14,13 +15,16 @@ export function CtaBand({
 }) {
   return (
     <section className="px-3 pb-3 md:px-4 md:pb-4" data-no-print>
-      <div className="tile bg-band px-[var(--margin)] py-20 text-center text-on-band md:py-28">
-        <h2 className="mx-auto max-w-[22ch] text-h2">{title}</h2>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-          <ButtonLink href={href}>{label}</ButtonLink>
-          <TextLink href={site.contact.phoneHref} tone="band">
+      <div className="relative tile isolate px-[var(--margin)] py-24 text-center text-white brand-gradient md:py-36">
+        <Aurora variant="band" className="opacity-60" />
+        <h2 className="mx-auto max-w-[20ch] text-h1">{title}</h2>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <ButtonLink href={href} variant="on-band" arrow>
+            {label}
+          </ButtonLink>
+          <ButtonLink href={site.contact.phoneHref} variant="on-band-outline">
             Call {site.contact.phone}
-          </TextLink>
+          </ButtonLink>
         </div>
       </div>
     </section>

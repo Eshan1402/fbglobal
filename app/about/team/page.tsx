@@ -10,7 +10,13 @@ export default function TeamPage() {
   if (team.length === 0) notFound();
   return (
     <>
-      <PageHero title="Our team" crumbs={[{ href: "/about", label: "About" }, { href: "/about/team", label: "Our Team" }]} />
+      <PageHero
+        title="Our team"
+        crumbs={[
+          { href: "/about", label: "About" },
+          { href: "/about/team", label: "Our Team" },
+        ]}
+      />
       <ul className="container-grid gap-y-12 py-20">
         {team.map((m) => (
           <li key={m.name} className="col-span-full md:col-span-4">

@@ -6,7 +6,14 @@ import { PageHero } from "./page-hero";
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
 const fmt = (iso: string) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : iso;
+  /^\d{4}-\d{2}-\d{2}$/.test(iso)
+    ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : iso;
 
 /** Legal page: sticky contents on desktop, collapsible contents on mobile, numbered sections, print-friendly. */
 export function LegalLayout({
@@ -53,7 +60,9 @@ export function LegalLayout({
           <details className="group border border-line lg:hidden" data-no-print>
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-medium">
               Contents
-              <span aria-hidden className="transition-transform duration-300 group-open:rotate-45">+</span>
+              <span aria-hidden className="transition-transform duration-300 group-open:rotate-45">
+                +
+              </span>
             </summary>
             <ol className="border-t border-line px-4 py-3 text-sm">
               {toc.map((t) => (
@@ -74,7 +83,9 @@ export function LegalLayout({
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="border-b border-line py-10">
               <h2 className="font-sans text-h3 font-medium">
-                <span className="tabular mr-3 font-mono text-base text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mr-3 font-mono text-base text-muted tabular">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {s.title}
               </h2>
               <div className="prose-legal mt-5 max-w-[68ch] text-muted">{s.body}</div>

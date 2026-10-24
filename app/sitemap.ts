@@ -24,5 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/data-rights",
   ];
   const lastModified = new Date("2026-10-22");
-  return paths.map((p) => ({ url: `${site.url}${p}`, lastModified, priority: p === "" ? 1 : p.split("/").length === 2 ? 0.8 : 0.6 }));
+  return paths.map((p) => ({
+    url: `${site.url}${p}`,
+    lastModified,
+    priority: p === "" ? 1 : p.split("/").length === 2 ? 0.8 : 0.6,
+  }));
 }
