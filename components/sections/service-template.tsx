@@ -153,7 +153,7 @@ export function ServiceTemplate(p: Props) {
         </div>
       </div>
 
-      <section id="enquire" className="relative isolate overflow-hidden bg-surface" data-no-print>
+      <section id="enquire" className="bg-surface" data-no-print>
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
             <h2 className="text-h2">

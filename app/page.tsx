@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   ArrowUpRight,
   Banknote,
@@ -8,6 +9,7 @@ import {
   Cpu,
   Factory,
   Landmark,
+  Lock,
   MonitorSmartphone,
   Scale,
   ShieldCheck,
@@ -21,6 +23,7 @@ import { HorizontalPan } from "@/components/motion/horizontal-pan";
 import { Marquee } from "@/components/motion/marquee";
 import { Spotlight } from "@/components/motion/spotlight";
 import { Terrain } from "@/components/motion/terrain";
+import { StrokeReveal } from "@/components/motion/stroke-reveal";
 import { StickySteps } from "@/components/motion/sticky-steps";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -28,6 +31,7 @@ import { ButtonLink, TextLink } from "@/components/ui/button";
 import { HeroText, SharedTitle } from "@/components/ui/hero-text";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
 import { about } from "@/config/about";
+import { dpdpServices } from "@/config/dpdp";
 import { industryGroups } from "@/config/industries";
 import { pillars, process, servicesByPillar, type PillarId } from "@/config/services";
 import { site } from "@/config/site";
@@ -50,22 +54,38 @@ const industryTone = [
   "bg-raised",
 ];
 
+// Hero services menu: every advisory service by practice, plus the main DPDP offers.
+const heroGroups = [
+  ...pillars.map((p) => ({
+    title: p.title,
+    href: `/services#pillar-${p.id}`,
+    icon: pillarIcon[p.id],
+    links: servicesByPillar(p.id).map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
+  })),
+  {
+    title: "DPDP Compliance",
+    href: "/dpdp",
+    icon: Lock,
+    links: dpdpServices.slice(0, 4).map((s) => ({ href: `/dpdp/${s.slug}`, label: s.navTitle })),
+  },
+];
+
 export default function HomePage() {
   const core = pillars.find((p) => p.core)!;
   const others = pillars.filter((p) => !p.core);
 
   return (
     <>
-      {/* Hero: full-width statement over a drifting aurora; the rating chart builds as you arrive and scroll. */}
+      {/* Hero: statement with a cursor-lit outline line, and the firm's services laid out as a live menu. */}
       <section aria-labelledby="hero-h" className="relative isolate -mt-[var(--header-h)]">
         <Aurora variant="hero" parallax />
-        {/* Faded under the copy column so body text stays readable; full strength around the chart. */}
+        {/* Faded under the copy column so body text stays readable; full strength behind the services panel. */}
         <Terrain
           horizon={0.46}
           className="max-lg:opacity-45 lg:[mask-image:linear-gradient(90deg,rgb(0_0_0/0.18)_0%,rgb(0_0_0/0.18)_32%,#000_58%)]"
         />
         <div
-          className={`${wrap} flex min-h-[100dvh] flex-col justify-center gap-12 pt-[calc(var(--header-h)+2.5rem)] pb-16 md:pb-20`}
+          className={`${wrap} flex min-h-[100dvh] flex-col justify-center gap-10 pt-[calc(var(--header-h)+2.5rem)] pb-16 md:pb-20`}
         >
           <div>
             <p className="inline-flex rounded-full border border-glass-line bg-raised/70 px-4 py-1.5 text-[0.875rem] font-medium text-ink">
@@ -75,13 +95,13 @@ export default function HomePage() {
               <span id="hero-h">
                 Prepared for the rating.
                 <br />
-                <span className="text-highlight">Ready for the capital.</span>
+                <StrokeReveal className="text-highlight">Ready for the capital.</StrokeReveal>
               </span>
             </HeroText>
           </div>
 
-          <div className="grid items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5 lg:pb-6">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4 lg:pt-4">
               <p className="max-w-[36ch] text-lead text-muted">
                 Advisory for medium and large enterprises across India: credit ratings, fund
                 raising, IPOs, assurance and risk.
@@ -95,17 +115,39 @@ export default function HomePage() {
                 </ButtonLink>
               </div>
             </div>
-            <figure className="bezel motion-safe:animate-[rise_900ms_120ms_var(--ease-out)_both] lg:col-span-6 lg:col-start-7">
-              <div className="bezel-core px-5 pt-5 pb-4 md:px-8 md:pt-7">
-                <figcaption className="flex items-baseline justify-between gap-4 text-[0.875rem]">
-                  <span className="font-semibold text-ink">Illustrative rating path</span>
-                  <span className="text-muted">Assigned by SEBI-registered agencies</span>
-                </figcaption>
-                <div className="mt-2 md:mx-auto md:max-w-[30rem]">
-                  <RisingGrades />
-                </div>
+            <nav
+              aria-label="Our services"
+              className="bezel motion-safe:animate-[rise_900ms_120ms_var(--ease-out)_both] lg:col-span-8"
+            >
+              <div className="grid gap-x-8 gap-y-6 bezel-core p-5 sm:grid-cols-2 md:p-7">
+                {heroGroups.map((g, gi) => (
+                  <div key={g.title} className={gi === 0 ? "sm:row-span-2" : undefined}>
+                    <p className="flex items-center gap-2 text-[0.875rem] font-semibold text-ink">
+                      <g.icon aria-hidden strokeWidth={1.75} className="size-4 text-accent" />
+                      <Link href={g.href} className="hover:text-accent hover:underline">
+                        {g.title}
+                      </Link>
+                    </p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {g.links.map((l, li) => (
+                        <li
+                          key={l.href}
+                          className="motion-safe:animate-[rise_600ms_var(--ease-out)_both] motion-safe:[animation-delay:calc(var(--i)*35ms+250ms)]"
+                          style={{ "--i": gi * 4 + li } as CSSProperties}
+                        >
+                          <Link
+                            href={l.href}
+                            className="inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.875rem] text-ink transition-[background-color,border-color,color,transform] duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+                          >
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            </figure>
+            </nav>
           </div>
         </div>
       </section>
@@ -173,7 +215,15 @@ export default function HomePage() {
               <p className="label text-band-accent">Core practice</p>
             </div>
             <h3 className="mt-8 text-h2">{core.title}</h3>
-            <p className="mt-4 max-w-[44ch] text-lead text-on-band-muted">{core.summary}</p>
+            <div className="mt-4 grid items-end gap-8 md:grid-cols-[1fr_15rem] xl:grid-cols-[1fr_19rem]">
+              <p className="max-w-[44ch] text-lead text-on-band-muted">{core.summary}</p>
+              <figure className="max-md:max-w-[22rem]">
+                <RisingGrades tone="band" />
+                <figcaption className="mt-1 text-[0.8125rem] text-on-band-muted">
+                  Illustrative rating path. Ratings are assigned by SEBI-registered agencies.
+                </figcaption>
+              </figure>
+            </div>
             <ul className="mt-10 grid border-t border-white/12">
               {servicesByPillar(core.id).map((s) => (
                 <li key={s.slug} className="border-b border-white/12">
@@ -227,7 +277,7 @@ export default function HomePage() {
       </section>
 
       {/* How we work: pinned sequence */}
-      <div className="relative isolate overflow-hidden bg-surface">
+      <div className="bg-surface">
         <StickySteps
           title="How we work"
           intro="The same four stages on every mandate, whether it is a rating, a raise or an audit."
