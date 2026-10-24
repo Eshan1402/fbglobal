@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { RisingGrades } from "@/components/motifs/rising-grades";
+import { RisingGrades, RisingWord } from "@/components/motifs/rising-grades";
 import { DpdpTimeline } from "@/components/motifs/dpdp-timeline";
 import { Carousel } from "@/components/motion/carousel";
 import { ScrollHero } from "@/components/motion/scroll-hero";
@@ -46,11 +46,13 @@ export default function HomePage() {
         visual={
           <div className="tile grid items-center gap-10 bg-surface px-[var(--margin)] py-12 md:grid-cols-2 md:py-16">
             <p className="text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] md:pl-6">
-              Trust.
+              <RisingWord i={0}>Trust.</RisingWord>
               <br />
-              Expertise.
+              <RisingWord i={1}>Expertise.</RisingWord>
               <br />
-              <span className="text-brand-orange">Results.</span>
+              <RisingWord i={2} className="text-brand-orange">
+                Results.
+              </RisingWord>
             </p>
             <figure>
               <RisingGrades />
