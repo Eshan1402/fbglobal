@@ -19,7 +19,6 @@ import {
 import { DpdpTimeline } from "@/components/motifs/dpdp-timeline";
 import { RisingGrades } from "@/components/motifs/rising-grades";
 import { Aurora } from "@/components/motion/aurora";
-import { HorizontalPan } from "@/components/motion/horizontal-pan";
 import { Marquee } from "@/components/motion/marquee";
 import { Spotlight } from "@/components/motion/spotlight";
 import { Terrain } from "@/components/motion/terrain";
@@ -27,6 +26,7 @@ import { StrokeReveal } from "@/components/motion/stroke-reveal";
 import { StickySteps } from "@/components/motion/sticky-steps";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { CtaBand } from "@/components/sections/cta-band";
+import { SectorAccordion, type SectorPanel } from "@/components/sections/sector-accordion";
 import { ButtonLink, TextLink } from "@/components/ui/button";
 import { HeroText, SharedTitle } from "@/components/ui/hero-text";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
@@ -35,6 +35,11 @@ import { dpdpServices } from "@/config/dpdp";
 import { industryGroups } from "@/config/industries";
 import { pillars, process, servicesByPillar, type PillarId } from "@/config/services";
 import { site } from "@/config/site";
+// [PLACEHOLDER: sector photographs] procedural stand-ins; replace with real photos at the same paths.
+import energyImg from "@/public/sectors/energy.jpg";
+import financeImg from "@/public/sectors/finance.jpg";
+import manufacturingImg from "@/public/sectors/manufacturing.jpg";
+import technologyImg from "@/public/sectors/technology.jpg";
 
 const wrap = "mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)]";
 
@@ -45,14 +50,32 @@ const pillarIcon: Record<PillarId, typeof TrendingUp> = {
   "operations-technology": Cpu,
 };
 const disciplineIcon = [Calculator, Scale, ChartPie, ChartLine];
-const industryIcon = [Factory, Zap, Banknote, MonitorSmartphone];
-// Industry cards alternate surfaces so the row has rhythm, not four identical boxes.
-const industryTone = [
-  "bg-raised",
-  "bg-accent-wash",
-  "bg-band text-on-band [&_p]:text-on-band-muted",
-  "bg-raised",
+// Sector list as a sentence: "manufacturing, engineering and aviation" (acronyms keep their case).
+const asSentence = (items: readonly string[]) => {
+  const words = items.map((w) => (w === w.toUpperCase() ? w : w.toLowerCase()));
+  return `${words.slice(0, -1).join(", ")}${words.length > 1 ? " and " : ""}${words.at(-1)}`;
+};
+const sectorArt = [
+  { icon: <Factory aria-hidden strokeWidth={1.5} className="acc-icon" />, image: manufacturingImg },
+  { icon: <Zap aria-hidden strokeWidth={1.5} className="acc-icon" />, image: energyImg },
+  { icon: <Banknote aria-hidden strokeWidth={1.5} className="acc-icon" />, image: financeImg },
+  {
+    icon: <MonitorSmartphone aria-hidden strokeWidth={1.5} className="acc-icon" />,
+    image: technologyImg,
+  },
 ];
+// Soft hyphens (shown only when a line breaks there) so long words split cleanly in narrow closed panels.
+const shy = (t: string) =>
+  t
+    .replace("Manufacturing", "Manu\u00adfac\u00adtur\u00ading")
+    .replace("Infrastructure", "Infra\u00adstruc\u00adture")
+    .replace("Financial", "Finan\u00adcial")
+    .replace("Technology", "Tech\u00adnol\u00adogy");
+const sectorPanels: SectorPanel[] = industryGroups.map((g, i) => ({
+  title: shy(g.title),
+  description: `Clients in ${asSentence(g.items)}.`,
+  ...sectorArt[i % sectorArt.length]!,
+}));
 
 // Hero services menu: every advisory service by practice, plus DPDP. Split into two columns of
 // near-equal height (7 rows + 2 headings vs 6 rows + 3 headings) so both end on the same line.
@@ -327,34 +350,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Industries: vertical scroll pans the sector cards sideways while the heading holds. */}
-      <HorizontalPan
-        header={
-          <div
-            className={`${wrap} mb-10 flex w-full flex-wrap items-end justify-between gap-4 pt-28 md:pt-40 lg:motion-safe:pt-0`}
-          >
-            <h2 className="max-w-[18ch] text-h1">Sectors we work in</h2>
-            <TextLink href="/industries">Industries</TextLink>
-          </div>
-        }
-      >
-        {industryGroups.map((g, i) => {
-          const Icon = industryIcon[i % industryIcon.length]!;
-          return (
-            <li key={g.title} className="w-[min(84vw,26rem)] shrink-0 snap-start bezel">
-              <div
-                className={`flex min-h-[22rem] flex-col bezel-core p-8 ${industryTone[i % industryTone.length]}`}
-              >
-                <Icon aria-hidden strokeWidth={1.5} className="size-8" />
-                <h3 className="mt-auto pt-12 text-h3">{g.title}</h3>
-                <p className="mt-3 text-muted">{g.items.join(", ")}</p>
-              </div>
-            </li>
-          );
-        })}
-      </HorizontalPan>
+      {/* Industries: expanding photo panels, one sector open at a time. */}
+      <div className={`${wrap} py-28 md:py-40`}>
+        <SectorAccordion label="Industries" heading="Sectors we work in" panels={sectorPanels} />
+        <TextLink href="/industries" className="mt-8">
+          All industries
+        </TextLink>
+      </div>
 
-      <div className="pt-28 md:pt-40 lg:motion-safe:pt-0">
+      <div>
         <CtaBand
           title={`Based in ${site.contact.address.city}. Working with enterprises across India.`}
         />
