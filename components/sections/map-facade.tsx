@@ -5,14 +5,14 @@ import { useState } from "react";
 import { site } from "@/config/site";
 
 /** Click-to-load Google Map: nothing is requested from Google until the visitor asks. */
-export function MapFacade() {
+export function MapFacade({ query = site.contact.mapQuery }: { query?: string }) {
   const [load, setLoad] = useState(false);
-  const q = encodeURIComponent(site.contact.mapQuery);
+  const q = encodeURIComponent(query);
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-surface">
       {load ? (
         <iframe
-          title={`Map showing ${site.contact.mapQuery}`}
+          title={`Map showing ${query}`}
           src={`https://www.google.com/maps?q=${q}&output=embed`}
           className="size-full"
           loading="lazy"

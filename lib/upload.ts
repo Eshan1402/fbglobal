@@ -15,7 +15,11 @@ const ZIP = [0x50, 0x4b, 0x03, 0x04]; // DOCX is a ZIP container
 const starts = (buf: Buffer, sig: number[]) => sig.every((b, i) => buf[i] === b);
 
 /** Checks declared type, extension and magic bytes agree. Returns the canonical extension or null. */
-export function sniffDocument(buf: Buffer, declaredType: string, name: string): "pdf" | "docx" | null {
+export function sniffDocument(
+  buf: Buffer,
+  declaredType: string,
+  name: string,
+): "pdf" | "docx" | null {
   const ext = name.toLowerCase().split(".").pop();
   if (ext === "pdf" && declaredType === "application/pdf" && starts(buf, PDF)) return "pdf";
   if (
@@ -42,7 +46,9 @@ export async function scan(buf: Buffer): Promise<"clean" | "infected" | "skipped
     });
     sock.on("error", () => resolve("skipped"));
     sock.on("data", (d) => (reply += d.toString()));
-    sock.on("end", () => resolve(reply.includes("OK") && !reply.includes("FOUND") ? "clean" : "infected"));
+    sock.on("end", () =>
+      resolve(reply.includes("OK") && !reply.includes("FOUND") ? "clean" : "infected"),
+    );
     sock.on("connect", () => {
       sock.write("zINSTREAM\0");
       const len = Buffer.alloc(4);

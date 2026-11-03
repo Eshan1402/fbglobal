@@ -29,7 +29,9 @@ export function env() {
     Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== "")),
   );
   if (!parsed.success) {
-    throw new Error(`Invalid environment: ${parsed.error.issues.map((i) => i.path.join(".")).join(", ")}`);
+    throw new Error(
+      `Invalid environment: ${parsed.error.issues.map((i) => i.path.join(".")).join(", ")}`,
+    );
   }
   cached = parsed.data;
   return cached;

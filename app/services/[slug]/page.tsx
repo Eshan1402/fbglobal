@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: Props) {
     <>
       <ServiceTemplate
         crumbs={[
-          { href: "/services", label: "Services" },
+          { href: "/services", label: "Our Expertise" },
           { href: `/services/${s.slug}`, label: s.title },
         ]}
         eyebrow={pillar.title}

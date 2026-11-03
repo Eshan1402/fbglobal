@@ -1,13 +1,25 @@
-// Service content. Sourced from fbglobal.in (Oct 2026) pending finbridge-website-brief.md.
-// [REVIEW: client] The four-pillar grouping is a proposal; the brief defines the final pillars.
+// Service content. Practices and service lists from the client's "FBA Our Story" document (Nov 2026).
+// Only services with a written-up page appear in `services`; every other service is listed by name
+// under its practice (`pillar.items`) until its page content is supplied. [PLACEHOLDER: service pages]
 
-export type PillarId = "credit-capital" | "assurance-risk" | "tax-corporate" | "operations-technology";
+import { site } from "./site";
+
+export type PillarId =
+  | "credit-capital"
+  | "assurance-risk"
+  | "tax-regulatory"
+  | "business-solutions"
+  | "technology-trust";
+
+/** A listed service: a name, or a name with an external link (e.g. Data Protection on DPDP Edge). */
+export type PillarItem = string | { title: string; href: string };
 
 export type Pillar = {
   id: PillarId;
   number: string;
   title: string;
   summary: string;
+  items: PillarItem[];
   core?: boolean;
 };
 
@@ -23,40 +35,147 @@ export type Service = {
   related: string[];
 };
 
+export const expertise = {
+  headline: "Expertise for every stage of your growth",
+  tagline: "Rated. Funded. Listed. Compliant. Protected.",
+  intro:
+    "From incorporation to listing, FinBridge is one partner across finance, law and technology. Our Chartered Accountants, Company Secretaries, advocates and technology specialists read your business the way lenders, rating agencies and regulators do. That's why the enterprises we serve borrow better, raise capital with confidence and grow without compliance surprises.",
+} as const;
+
+// [REVIEW: client] The one-line practice summaries are ours; the document lists services only.
 export const pillars: Pillar[] = [
   {
     id: "credit-capital",
     number: "01",
     title: "Credit & Capital Markets",
     summary:
-      "Rating advisory, fund raising and listings. The work we are known for, from choosing a rating agency to preparing for a public issue.",
+      "Ratings, listings and every kind of funding. The work we are known for, from choosing a rating agency to preparing for a public issue.",
     core: true,
+    items: [
+      "Credit Rating Advisory",
+      "ESG Rating Readiness",
+      "SME IPO Advisory",
+      "Main Board IPO Advisory",
+      "IPO Monitoring Advisory",
+      "Listed Company Compliance",
+      "Bonds & Debt Capital Markets",
+      "Working Capital Solutions",
+      "Project Finance & Term Loans",
+      "Green & Sustainable Finance",
+      "Smart Refinancing & Loan Takeover",
+      "Equity & Venture Capital",
+      "Government-Backed Finance",
+      "Stressed Asset Resolution",
+    ],
   },
   {
     id: "assurance-risk",
     number: "02",
-    title: "Assurance & Risk",
-    summary: "Audits, internal controls and enterprise risk, performed to ICAI standards.",
+    title: "Assurance, Risk & ESG",
+    summary:
+      "Audits, controls, risk management and ESG reporting that stand up to lenders and boards.",
+    items: [
+      "Statutory & Tax Audit",
+      "Risk-Based Internal Audit",
+      "Process Audit & Optimisation",
+      "IS Audit (Information Systems Audit)",
+      "Lender Monitoring & End-Use Verification",
+      "Forensic Audit & Fraud Investigation",
+      "Transaction Due Diligence",
+      "Certifications & Attestation",
+      "Internal Financial Controls",
+      "Enterprise Risk Management",
+      "Governance & Board Effectiveness",
+      "AML/KYC & Compliance Reviews",
+      "ESG & BRSR Reporting",
+    ],
   },
   {
-    id: "tax-corporate",
+    id: "tax-regulatory",
     number: "03",
-    title: "Tax & Corporate Advisory",
-    summary: "Direct and indirect tax, valuations, due diligence and transactions.",
+    title: "Tax & Regulatory",
+    summary:
+      "Direct and indirect tax, corporate secretarial work and regulatory compliance, with representation when it matters.",
+    items: [
+      "Direct Tax Advisory, Litigation & Representation",
+      "GST Compliance, Advisory & Litigation",
+      "Customs & Foreign Trade",
+      "Transfer Pricing",
+      "International Tax & NRI Services",
+      "Corporate Secretarial Services",
+      "Corporate Changes & Closures",
+      "FEMA & RBI Compliance",
+      "SEBI Compliance",
+      "Labour Law & Payroll Compliance",
+      "Legal Support",
+    ],
   },
   {
-    id: "operations-technology",
+    id: "business-solutions",
     number: "04",
-    title: "Outsourcing & Technology",
-    summary: "Accounting, payroll and compliance support, with IT security and audit.",
+    title: "Business Solutions",
+    summary:
+      "Setup, finance operations, valuation, transactions and growth strategy, from first registration to expansion.",
+    items: [
+      "Business Setup & Incorporation",
+      "Start-up Launchpad",
+      "India Entry Services",
+      "Accounting & Bookkeeping",
+      "Payroll Management",
+      "Virtual CFO",
+      "MIS & Performance Dashboards",
+      "Business Valuation",
+      "Mergers & Acquisitions",
+      "Corporate Restructuring",
+      "Family Business & Succession",
+      "Strategy & Business Planning",
+      "Cost & Profitability Improvement",
+      "Working Capital Optimisation",
+      "Government Incentives & Subsidies",
+      "Global Expansion",
+      "MSME Growth Advisory",
+    ],
+  },
+  {
+    id: "technology-trust",
+    number: "05",
+    title: "Technology & Digital Trust",
+    summary:
+      "IT governance, cyber security, automation and AI, so your systems are as sound as your numbers.",
+    items: [
+      "IT Governance & Controls",
+      "ERP & Application Controls Review",
+      "Accounting Software Audit Trail",
+      "Cyber Security Assessment",
+      "Incident Response & CERT-In Compliance",
+      "ISO Certification Readiness",
+      "ERP Selection & Implementation",
+      "Finance Automation & RPA",
+      "AI Adoption & Governance",
+      "Data Analytics & Dashboards",
+      "Digital Transformation",
+      { title: "Data Protection", href: site.dpdpEdge },
+    ],
   },
 ];
 
 export const process = [
-  { title: "Understand", body: "We study how your business earns, spends and borrows before we form a view." },
-  { title: "Evaluate", body: "A detailed financial evaluation against the standards your lenders, rating agency or regulator apply." },
-  { title: "Strategise", body: "A plan with clear priorities: what to fix, what to present, and in which order." },
-  { title: "Deliver", body: "We see it through to the report, the listing or the filing, and stay on for monitoring." },
+  {
+    title: "Understand",
+    body: "We study how your business earns, spends and borrows before we form a view.",
+  },
+  {
+    title: "Evaluate",
+    body: "A detailed financial evaluation against the standards your lenders, rating agency or regulator apply.",
+  },
+  {
+    title: "Strategise",
+    body: "A plan with clear priorities: what to fix, what to present, and in which order.",
+  },
+  {
+    title: "Deliver",
+    body: "We see it through to the report, the listing or the filing, and stay on for monitoring.",
+  },
 ] as const;
 
 export const services: Service[] = [
@@ -72,57 +191,55 @@ export const services: Service[] = [
       "We analyse your operations and financials the way a rating analyst would, identify what is holding the rating back, and help you address it before and during the rating exercise.",
     ],
     offerings: [
-      { title: "Rating readiness review", detail: "A detailed financial evaluation of the business from a rating analyst's point of view." },
-      { title: "Choosing a Credit Rating Agency", detail: "Guidance on selecting the agency that suits your instrument and sector." },
-      { title: "Process management", detail: "Information requests, management meetings and follow-ups, through to completion of the rating report." },
-      { title: "Rating improvement", detail: "Strategies to strengthen your credit standing and the factors agencies weigh." },
-      { title: "Ongoing monitoring", detail: "Support through surveillance reviews so the rating holds." },
+      {
+        title: "Rating readiness review",
+        detail:
+          "A detailed financial evaluation of the business from a rating analyst's point of view.",
+      },
+      {
+        title: "Choosing a Credit Rating Agency",
+        detail: "Guidance on selecting the agency that suits your instrument and sector.",
+      },
+      {
+        title: "Process management",
+        detail:
+          "Information requests, management meetings and follow-ups, through to completion of the rating report.",
+      },
+      {
+        title: "Rating improvement",
+        detail: "Strategies to strengthen your credit standing and the factors agencies weigh.",
+      },
+      {
+        title: "Ongoing monitoring",
+        detail: "Support through surveillance reviews so the rating holds.",
+      },
     ],
     audience: [
       "Companies borrowing from banks where the rating affects interest rates and limits",
       "Issuers of bonds, NCDs or commercial paper",
       "Businesses whose rating has been downgraded or placed on watch",
     ],
-    related: ["resolution-plan-rating-advisory", "fund-raising-advisory", "risk-advisory"],
+    related: ["sme-ipo-advisory", "main-board-ipo-advisory"],
   },
   {
-    slug: "resolution-plan-rating-advisory",
+    slug: "sme-ipo-advisory",
     pillar: "credit-capital",
-    title: "Resolution Plan Rating Advisory",
-    short: "Independent assessment of resolution plans under insolvency.",
+    title: "SME IPO Advisory",
+    short: "Take a small or medium enterprise from private to listed.",
     summary:
-      "Independent assessment and guidance to develop and strengthen resolution plans for corporate debtors in insolvency.",
+      "Advisory for small and medium enterprises moving from private to public through an SME IPO.",
     overview: [
-      "Resolution plans for corporate debtors are evaluated and rated before creditors decide on them. A well-structured plan stands a better chance of approval.",
-      "We assess the plan independently and advise on how to improve its structure, feasibility and presentation.",
+      "An SME listing gives a growing business access to public capital and visibility, with obligations that need planning.",
+      "We support the move from strategy through to investor relations after listing.",
     ],
     offerings: [
-      { title: "Independent plan assessment" },
-      { title: "Guidance on plan structure and feasibility" },
-      { title: "Support through the rating of the resolution plan" },
-    ],
-    audience: ["Resolution applicants", "Resolution professionals", "Committees of creditors seeking an independent view"],
-    related: ["credit-rating-advisory", "corporate-advisory", "fund-raising-advisory"],
-  },
-  {
-    slug: "fund-raising-advisory",
-    pillar: "credit-capital",
-    title: "Fund Raising Advisory",
-    short: "Raise debt or equity on the right terms and on schedule.",
-    summary:
-      "We bring market knowledge to valuation, deal structure and due diligence, and keep your fund raise on schedule.",
-    overview: [
-      "Raising capital is a project with many moving parts: a credible valuation, a structure that suits both sides, and diligence that will not stall at the last stage.",
-      "We manage those parts so that you can keep running the business while the raise progresses.",
-    ],
-    offerings: [
+      { title: "Strategic planning for the listing" },
+      { title: "Regulatory compliance" },
       { title: "Valuation" },
-      { title: "Deal structuring" },
-      { title: "Due diligence support" },
-      { title: "Process management to keep the raise on schedule" },
+      { title: "Investor relations" },
     ],
-    audience: ["Growing companies raising debt or equity", "Promoters planning a capital restructure"],
-    related: ["credit-rating-advisory", "main-board-ipo-advisory", "corporate-advisory"],
+    audience: ["Small and medium enterprises considering an SME platform listing"],
+    related: ["main-board-ipo-advisory", "credit-rating-advisory"],
   },
   {
     slug: "main-board-ipo-advisory",
@@ -140,155 +257,26 @@ export const services: Service[] = [
       { title: "Support for IPOs and FPOs on BSE and NSE" },
       { title: "Post-listing compliance support" },
     ],
-    audience: ["Companies planning a main board IPO", "Listed companies planning a follow-on offer"],
-    related: ["sme-ipo-advisory", "fund-raising-advisory", "assurance"],
-  },
-  {
-    slug: "sme-ipo-advisory",
-    pillar: "credit-capital",
-    title: "SME IPO Advisory",
-    short: "Take a small or medium enterprise from private to listed.",
-    summary: "Advisory for small and medium enterprises moving from private to public through an SME IPO.",
-    overview: [
-      "An SME listing gives a growing business access to public capital and visibility, with obligations that need planning.",
-      "We support the move from strategy through to investor relations after listing.",
+    audience: [
+      "Companies planning a main board IPO",
+      "Listed companies planning a follow-on offer",
     ],
-    offerings: [
-      { title: "Strategic planning for the listing" },
-      { title: "Regulatory compliance" },
-      { title: "Valuation" },
-      { title: "Investor relations" },
-    ],
-    audience: ["Small and medium enterprises considering an SME platform listing"],
-    related: ["main-board-ipo-advisory", "fund-raising-advisory", "outsourcing"],
-  },
-  {
-    slug: "assurance",
-    pillar: "assurance-risk",
-    title: "Assurance",
-    short: "Audits and accounting opinions performed to ICAI standards.",
-    summary:
-      "Audits, investigations and accounting conversions performed under ICAI standards, with close attention to internal controls.",
-    overview: [
-      "Assurance work is only useful if it is independent and rigorous. We perform it to the standards issued by the Institute of Chartered Accountants of India.",
-    ],
-    offerings: [
-      { title: "Statutory audits" },
-      { title: "Special audits and investigations" },
-      { title: "Special audits of entities and projects funded by multilateral lending agencies" },
-      { title: "Tax and GST audits" },
-      { title: "Opinions on accounting and auditing matters" },
-      { title: "Conversion of financial statements to IFRS and Ind AS" },
-    ],
-    audience: ["Companies requiring statutory or special audits", "Projects funded by multilateral agencies"],
-    related: ["risk-advisory", "tax-advisory", "main-board-ipo-advisory"],
-  },
-  {
-    slug: "risk-advisory",
-    pillar: "assurance-risk",
-    title: "Risk Advisory",
-    short: "Internal controls, governance and enterprise risk.",
-    summary: "Controls, governance and risk management that hold up to auditors, lenders and boards.",
-    overview: [
-      "Weak controls show up in audit findings, rating reports and, eventually, losses. We help you design controls that work in practice and test that they do.",
-    ],
-    offerings: [
-      { title: "Internal control review" },
-      { title: "Corporate governance" },
-      { title: "Risk assessment" },
-      { title: "Internal Financial Controls (IFC)", detail: "Design, implementation support and testing." },
-      { title: "SOX compliance" },
-      { title: "Forensic reviews" },
-      { title: "Design and review of SOPs and accounting manuals" },
-      { title: "Enterprise Risk Management (ERM)" },
-      { title: "Diagnostic reviews" },
-      { title: "Business process documentation" },
-      { title: "Cyber security" },
-    ],
-    audience: ["Boards and audit committees", "Companies preparing for listing or a rating", "Organisations after a control failure"],
-    related: ["assurance", "information-technology", "credit-rating-advisory"],
-  },
-  {
-    slug: "tax-advisory",
-    pillar: "tax-corporate",
-    title: "Tax Advisory",
-    short: "Direct and indirect tax: compliance, litigation and advice.",
-    summary:
-      "Compliance, litigation and advisory across direct and indirect tax, for organisations and individuals.",
-    overview: [
-      "Our tax team brings together chartered accountants and a retired Appellate Tribunal member. [REVIEW: client] Confirm this description before launch.",
-    ],
-    offerings: [
-      { title: "Direct tax", detail: "Compliance, advisory and litigation support." },
-      { title: "Indirect tax", detail: "GST compliance, advisory and litigation support." },
-    ],
-    audience: ["Companies and groups", "Individuals with complex tax positions"],
-    related: ["assurance", "corporate-advisory", "outsourcing"],
-  },
-  {
-    slug: "corporate-advisory",
-    pillar: "tax-corporate",
-    title: "Corporate Advisory",
-    short: "Valuations, due diligence and transactions.",
-    summary:
-      "Objective, plain-language advice for growth decisions: joint ventures, acquisitions, valuations and the work around them.",
-    overview: [
-      "Growth decisions such as a joint venture or an acquisition depend on sound numbers and a clear view of risk. We provide both, explained plainly.",
-    ],
-    offerings: [
-      { title: "Valuation services" },
-      { title: "Due diligence" },
-      { title: "Deal structuring" },
-      { title: "M&A advisory" },
-      { title: "Corporate secretarial services" },
-      { title: "Agency for Specialised Monitoring (ASM) for banks" },
-      { title: "Sustainability" },
-    ],
-    audience: ["Companies evaluating acquisitions or joint ventures", "Banks requiring specialised monitoring of borrowers"],
-    related: ["fund-raising-advisory", "tax-advisory", "resolution-plan-rating-advisory"],
-  },
-  {
-    slug: "outsourcing",
-    pillar: "operations-technology",
-    title: "Outsourcing",
-    short: "Accounting, payroll and statutory compliance, handled.",
-    summary: "Business process outsourcing for finance and compliance work, so your team can focus on the business.",
-    overview: [
-      "Routine finance and compliance work still has to be right every time. We take it on and keep it current.",
-    ],
-    offerings: [
-      { title: "Registration under various enactments" },
-      { title: "Book-keeping and accounting" },
-      { title: "Payroll processing" },
-      { title: "Statutory compliances" },
-      { title: "Preparation of financial statements" },
-      { title: "Asset verification and updating of records" },
-    ],
-    audience: ["Growing companies without a full in-house finance function", "Groups managing many entities"],
-    related: ["tax-advisory", "assurance", "sme-ipo-advisory"],
-  },
-  {
-    slug: "information-technology",
-    pillar: "operations-technology",
-    title: "Information Technology",
-    short: "IT audit, cyber security and data analytics.",
-    summary: "IT risk, security and audit services, including assessments, forensics and training.",
-    overview: [
-      "Technology risk is now financial risk. We assess how your systems are secured and controlled, and help close the gaps.",
-    ],
-    offerings: [
-      { title: "Data analytics" },
-      { title: "IT security audit, IT risk assessment and GDPR review" },
-      { title: "Vulnerability assessment" },
-      { title: "Cyber security audit" },
-      { title: "Cyber forensic investigation and management services" },
-      { title: "ERP functionality and post-implementation review" },
-      { title: "Specialised IT and security corporate training" },
-    ],
-    audience: ["Organisations handling sensitive financial or personal data", "Companies after an ERP implementation"],
-    related: ["risk-advisory", "assurance", "outsourcing"],
+    related: ["sme-ipo-advisory", "credit-rating-advisory"],
   },
 ];
 
 export const servicesByPillar = (id: PillarId) => services.filter((s) => s.pillar === id);
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+export const getPillar = (id: PillarId) => pillars.find((p) => p.id === id)!;
+export const serviceCount = pillars.reduce((n, p) => n + p.items.length, 0);
+
+/** Where a listed service links: its own page if it has one, the external site, or its practice section. */
+export function itemLink(item: PillarItem, pillar: PillarId) {
+  if (typeof item !== "string") return { title: item.title, href: item.href, external: true };
+  const page = services.find((s) => s.title === item);
+  return {
+    title: item,
+    href: page ? `/services/${page.slug}` : `/services#pillar-${pillar}`,
+    external: false,
+  };
+}

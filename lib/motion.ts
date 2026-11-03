@@ -22,7 +22,11 @@ export const reveal: Variants = {
 
 export const drawPath: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
-  show: { pathLength: 1, opacity: 1, transition: { pathLength: { duration: duration.draw, ease }, opacity: { duration: 0.2 } } },
+  show: {
+    pathLength: 1,
+    opacity: 1,
+    transition: { pathLength: { duration: duration.draw, ease }, opacity: { duration: 0.2 } },
+  },
 };
 
 /** Exit runs ~70% of enter. */

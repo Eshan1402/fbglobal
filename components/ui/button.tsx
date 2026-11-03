@@ -56,10 +56,13 @@ export function ButtonLink({
   variant = "primary",
   arrow = false,
   size = "md",
+  newTab = false,
   className,
   children,
 }: {
   href: string;
+  /** Opens off-site links (DPDP Edge) in a new tab, with a screen-reader note. */
+  newTab?: boolean;
   variant?: Variant;
   arrow?: boolean;
   size?: keyof typeof sizes;
@@ -67,8 +70,13 @@ export function ButtonLink({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className={buttonClass(variant, className, size)}>
+    <Link
+      href={href}
+      className={buttonClass(variant, className, size)}
+      {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
+    >
       {children}
+      {newTab && <span className="sr-only"> (opens in a new tab)</span>}
       {arrow && <Arrow variant={variant} />}
     </Link>
   );

@@ -1,33 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ExternalMark } from "@/components/layout/external";
 import { ProcessTimeline } from "@/components/motifs/process-timeline";
 import { CtaBand } from "@/components/sections/cta-band";
-import { SharedTitle } from "@/components/ui/hero-text";
 import { PageHero } from "@/components/sections/page-hero";
-import { pillars, process, servicesByPillar } from "@/config/services";
+import { ButtonLink } from "@/components/ui/button";
+import { SharedTitle } from "@/components/ui/hero-text";
+import { expertise, itemLink, pillars, process, services } from "@/config/services";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Credit rating advisory, fund raising, IPO advisory, assurance, risk, tax, corporate advisory, outsourcing and IT services for enterprises across India.",
+  title: "Our Expertise",
+  description: expertise.intro,
   alternates: { canonical: "/services" },
 };
+
+const hasPage = (title: string) => services.some((s) => s.title === title);
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Eleven services, one standard of work."
-        lead="Grouped into four practices. Credit and capital markets is where we started, and it shapes how we approach everything else."
-        crumbs={[{ href: "/services", label: "Services" }]}
-      />
+        eyebrow="Our Expertise"
+        title={expertise.headline}
+        lead={expertise.tagline}
+        crumbs={[{ href: "/services", label: "Our Expertise" }]}
+      >
+        <p className="max-w-[68ch] text-muted">{expertise.intro}</p>
+      </PageHero>
 
       <div className="container-grid">
         {pillars.map((p) => (
           <section
             key={p.id}
             aria-labelledby={`pillar-${p.id}`}
-            className="col-span-full grid gap-y-8 py-12 md:py-16 lg:grid-cols-12 lg:gap-x-[var(--gutter)]"
+            className="col-span-full grid gap-y-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-x-[var(--gutter)]"
           >
             <div className="lg:col-span-4">
               {p.core && <p className="label text-accent">Core practice</p>}
@@ -35,25 +42,56 @@ export default function ServicesPage() {
                 {p.title}
               </h2>
               <p className="mt-4 max-w-[38ch] text-muted">{p.summary}</p>
+              <ButtonLink
+                href={`/contact?service=${p.id}`}
+                variant="secondary"
+                size="sm"
+                className="mt-6"
+              >
+                Enquire about {p.title}
+              </ButtonLink>
             </div>
-            <ul
-              className={`grid gap-3 lg:col-span-7 lg:col-start-6 ${servicesByPillar(p.id).length > 2 ? "md:grid-cols-2" : ""}`}
-            >
-              {servicesByPillar(p.id).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className={`group flex h-full flex-col gap-2 rounded-[20px] p-6 transition-transform duration-500 ease-brand hover:scale-[1.02] ${p.core ? "bg-band text-on-band" : "bg-surface"}`}
-                  >
-                    <span
-                      className={`text-[1.1875rem] font-semibold tracking-[-0.014em] ${p.core ? "group-hover:text-band-accent" : "text-ink group-hover:text-accent"}`}
-                    >
-                      <SharedTitle name={`svc-${s.slug}`}>{s.title}</SharedTitle>
-                    </span>
-                    <span className={p.core ? "text-on-band-muted" : "text-muted"}>{s.short}</span>
-                  </Link>
-                </li>
-              ))}
+            <ul className="grid content-start gap-2 sm:grid-cols-2 lg:col-span-8 lg:col-start-5">
+              {p.items.map((it) => {
+                const l = itemLink(it, p.id);
+                const linked = l.external || hasPage(l.title);
+                const box = `flex min-h-12 items-center justify-between gap-3 rounded-[16px] px-4 py-3 ${p.core ? "bg-band text-on-band" : "bg-surface text-ink"}`;
+                return (
+                  <li key={l.title}>
+                    {linked ? (
+                      <Link
+                        href={l.href}
+                        {...(l.external && { target: "_blank", rel: "noopener noreferrer" })}
+                        className={`group ${box} font-medium ring-1 ring-transparent transition-[box-shadow] hover:ring-accent`}
+                      >
+                        <span>
+                          {l.external ? (
+                            <>
+                              {l.title} on DPDP Edge
+                              <ExternalMark />
+                            </>
+                          ) : (
+                            <SharedTitle
+                              name={`svc-${services.find((s) => s.title === l.title)!.slug}`}
+                            >
+                              {l.title}
+                            </SharedTitle>
+                          )}
+                        </span>
+                        {!l.external && (
+                          <ArrowUpRight
+                            aria-hidden
+                            strokeWidth={1.75}
+                            className="size-4 shrink-0"
+                          />
+                        )}
+                      </Link>
+                    ) : (
+                      <span className={box}>{l.title}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}

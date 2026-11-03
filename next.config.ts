@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { site } from "./config/site";
 
 // Static security headers. CSP is per-request (nonce) and lives in proxy.ts.
 const securityHeaders = [
@@ -25,6 +26,26 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   // inlineCss is off on purpose: Next does not nonce inlined <style> tags, which the strict CSP would block.
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  // Retired pages (Nov 2026 content update): DPDP moved to DPDP Edge; services folded into practice lists.
+  async redirects() {
+    const pillar = (slug: string, id: string) => ({
+      source: `/services/${slug}`,
+      destination: `/services#pillar-${id}`,
+      permanent: true,
+    });
+    return [
+      { source: "/dpdp", destination: site.dpdpEdge, permanent: true },
+      { source: "/dpdp/:path*", destination: site.dpdpEdge, permanent: true },
+      pillar("resolution-plan-rating-advisory", "credit-capital"),
+      pillar("fund-raising-advisory", "credit-capital"),
+      pillar("assurance", "assurance-risk"),
+      pillar("risk-advisory", "assurance-risk"),
+      pillar("tax-advisory", "tax-regulatory"),
+      pillar("corporate-advisory", "business-solutions"),
+      pillar("outsourcing", "business-solutions"),
+      pillar("information-technology", "technology-trust"),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

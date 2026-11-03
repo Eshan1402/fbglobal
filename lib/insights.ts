@@ -4,7 +4,14 @@ import path from "node:path";
 
 const dir = path.join(process.cwd(), "content/insights");
 
-export type InsightMeta = { title: string; description: string; date: string; author?: string };
+export type InsightMeta = {
+  title: string;
+  description: string;
+  date: string;
+  author?: string;
+  /** One of insightCategories ids (config/insights.ts). */
+  category?: string;
+};
 
 /** Files starting with "_" are drafts: visible in development only. */
 export function insightSlugs(): string[] {

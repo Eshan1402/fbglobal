@@ -1,18 +1,13 @@
 import { z } from "zod";
-import { dpdpServices } from "@/config/dpdp";
-import { services } from "@/config/services";
+import { pillars, services } from "@/config/services";
 
 // Zod 4 probes `new Function` for its JIT, which our CSP (no unsafe-eval) correctly blocks.
 z.config({ jitless: true });
 
+// Values are stored with each enquiry; keep old ones valid only if they are still offered.
 export const serviceOptions = [
-  ...services.map((s) => ({ value: s.slug, label: s.title, group: "Advisory services" })),
-  { value: "dpdp", label: "DPDP compliance (general)", group: "DPDP services" },
-  ...dpdpServices.map((s) => ({
-    value: `dpdp-${s.slug}`,
-    label: s.navTitle,
-    group: "DPDP services",
-  })),
+  ...services.map((s) => ({ value: s.slug, label: s.title, group: "Services" })),
+  ...pillars.map((p) => ({ value: p.id, label: `${p.title} (any service)`, group: "Practices" })),
   { value: "general", label: "General enquiry", group: "Other" },
 ];
 
@@ -46,6 +41,12 @@ export const enquirySchema = z.object({
   consent,
 });
 export type EnquiryInput = z.infer<typeof enquirySchema>;
+
+export const newsletterSchema = z.object({
+  email,
+  consent: z.literal(true, { error: "Please confirm you would like to receive our updates." }),
+});
+export type NewsletterInput = z.infer<typeof newsletterSchema>;
 
 export const ALLOWED_CV_TYPES = [
   "application/pdf",

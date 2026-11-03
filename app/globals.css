@@ -553,7 +553,16 @@
   overflow-wrap: break-word;
 }
 .acc-title > span {
-  min-width: 0;
+  /* Logical, so the title can shrink and wrap in both horizontal and vertical (closed) writing modes. */
+  min-inline-size: 0;
+}
+/* With seven panels a closed one is only ~125px wide, so its title runs vertically (reads bottom to top). */
+@media (min-width: 961px) {
+  .acc-panel:not(.is-open) .acc-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    max-block-size: calc(520px - 64px);
+  }
 }
 .acc-icon {
   color: #ff6a45;
@@ -571,6 +580,11 @@
   transition:
     opacity 0.6s var(--acc-ease),
     transform 0.8s var(--acc-ease);
+}
+/* Closed: the hidden description takes no space, so it can't push the title out of a narrow panel. */
+.acc-panel:not(.is-open) .acc-desc {
+  position: absolute;
+  inset-inline: 32px;
 }
 .acc-panel.is-open .acc-desc {
   opacity: 1;

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ManageCookiesButton } from "@/components/consent/consent-panel";
 import { footerColumns } from "@/config/nav";
 import { site } from "@/config/site";
+import { ExternalMark, externalProps } from "./external";
 import { Logo } from "./logo";
 
 /** Apple-style footer: quiet surface, small but legible (14px) type, grouped link columns. */
 export function Footer() {
-  const a = site.contact.address;
   return (
     <footer data-site-footer className="bg-surface text-[0.875rem] text-muted">
       <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)] pt-14 pb-8">
@@ -22,9 +22,11 @@ export function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
+                      {...externalProps(l)}
                       className="inline-block py-1 transition-colors hover:text-ink hover:underline"
                     >
                       {l.label}
+                      {l.external && <ExternalMark />}
                     </Link>
                   </li>
                 ))}
@@ -33,24 +35,29 @@ export function Footer() {
           ))}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <p className="font-semibold text-ink">Contact</p>
-            <address className="mt-3 grid gap-1 not-italic">
+            <address className="mt-3 grid gap-3 not-italic">
+              {site.offices.map((o) => (
+                <span key={o.name}>
+                  <span className="block text-ink">{o.name}</span>
+                  {o.lines.join(", ")}
+                </span>
+              ))}
               <span>
-                {a.line1}, {a.city}
+                <a
+                  href={site.contact.phoneHref}
+                  className="inline-block hover:text-ink hover:underline"
+                >
+                  {site.contact.phone}
+                </a>
                 <br />
-                {a.region} {a.postalCode}
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="inline-block break-all hover:text-ink hover:underline"
+                >
+                  {site.contact.email}
+                </a>
               </span>
-              <a
-                href={site.contact.phoneHref}
-                className="inline-block py-1 hover:text-ink hover:underline"
-              >
-                {site.contact.phone}
-              </a>
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="inline-block py-1 break-all hover:text-ink hover:underline"
-              >
-                {site.contact.email}
-              </a>
+              <span>{site.contact.hours}</span>
             </address>
           </div>
         </div>

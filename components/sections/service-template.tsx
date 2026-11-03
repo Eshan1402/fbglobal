@@ -156,13 +156,10 @@ export function ServiceTemplate(p: Props) {
       <section id="enquire" className="bg-surface" data-no-print>
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
-            <h2 className="text-h2">
-              Discuss{" "}
-              {p.title.toLowerCase().startsWith("dpdp") ? "DPDP compliance" : "this service"} with
-              us
-            </h2>
+            <h2 className="text-h2">Discuss this service with us</h2>
             <p className="mt-4 max-w-[40ch] text-muted">
-              Tell us where you are and what you need. We reply within two working days.
+              Tell us where you are and what you need. A senior professional replies within one
+              working day.
             </p>
           </div>
           <div className="col-span-full lg:col-span-7 lg:col-start-6">

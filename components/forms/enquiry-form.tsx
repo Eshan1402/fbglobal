@@ -37,7 +37,7 @@ export function EnquiryForm({ defaultService = "general" }: { defaultService?: s
               Your reference is <span className="font-mono text-ink tabular">{ref}</span>.{" "}
             </>
           )}
-          A member of our team will reply within two working days. If it is urgent, call{" "}
+          A senior FinBridge professional will reply within one working day. If it is urgent, call{" "}
           {site.contact.phone}.
         </p>
       )}

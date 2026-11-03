@@ -21,7 +21,8 @@ export function clean(value: unknown, multiline = false): string {
 
 export type GuardResult = { ok: true; ip: string } | { ok: false; error: string };
 
-const GENERIC = "We couldn't send this right now. Please try again in a few minutes, or email us directly.";
+const GENERIC =
+  "We couldn't send this right now. Please try again in a few minutes, or email us directly.";
 
 /**
  * Runs before every mutation: CSRF origin check (on top of Next's built-in Server Action check),
@@ -47,12 +48,18 @@ export async function guard(route: string, form: FormData, limit = 5): Promise<G
 
   if (!rateLimit(`${route}:${ip}`, limit, 10 * 60_000)) {
     log("warn", "security.rate_limited", { route });
-    return { ok: false, error: "Too many submissions from your network. Please wait ten minutes and try again." };
+    return {
+      ok: false,
+      error: "Too many submissions from your network. Please wait ten minutes and try again.",
+    };
   }
 
   if (!(await verifyTurnstile(form.get("cf-turnstile-response") as string | null, ip))) {
     log("warn", "security.turnstile_failed", { route });
-    return { ok: false, error: "We couldn't verify this submission. Please refresh the page and try again." };
+    return {
+      ok: false,
+      error: "We couldn't verify this submission. Please refresh the page and try again.",
+    };
   }
 
   return { ok: true, ip };

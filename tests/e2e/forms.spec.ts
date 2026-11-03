@@ -76,26 +76,22 @@ test("careers upload accepts a real PDF and rejects a disguised file", async ({ 
 
   // Executable bytes renamed to .pdf: magic-byte check must reject it.
   await fill();
-  await form
-    .getByLabel("CV")
-    .setInputFiles({
-      name: "cv.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("MZ\x90\x00 not a pdf"),
-    });
+  await form.getByLabel("CV").setInputFiles({
+    name: "cv.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("MZ\x90\x00 not a pdf"),
+  });
   await waitForTurnstile(page);
   await form.getByRole("button", { name: "Send application" }).click();
   await expect(page.locator("#ap-cv-error")).toHaveText("Only PDF or DOCX files are accepted.", {
     timeout: 15_000,
   });
 
-  await form
-    .getByLabel("CV")
-    .setInputFiles({
-      name: "cv.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("%PDF-1.4\n%test\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"),
-    });
+  await form.getByLabel("CV").setInputFiles({
+    name: "cv.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4\n%test\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"),
+  });
   await waitForTurnstile(page);
   await form.getByRole("button", { name: "Send application" }).click();
   await expect(page.getByTestId("careers-success")).toContainText(/AP-\d{6}-[A-Z0-9]{6}/, {

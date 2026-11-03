@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { team } from "@/config/about";
-import { dpdpServices } from "@/config/dpdp";
 import { services } from "@/config/services";
 import { site } from "@/config/site";
 import { insightSlugs } from "@/lib/insights";
@@ -12,18 +11,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(team.length ? ["/about/team"] : []),
     "/services",
     ...services.map((s) => `/services/${s.slug}`),
-    "/dpdp",
-    ...dpdpServices.map((s) => `/dpdp/${s.slug}`),
     "/industries",
     "/careers",
     "/contact",
-    ...(insightSlugs().length ? ["/insights", ...insightSlugs().map((s) => `/insights/${s}`)] : []),
+    "/insights",
+    ...insightSlugs().map((s) => `/insights/${s}`),
     "/privacy-policy",
     "/cookie-policy",
     "/terms",
     "/data-rights",
   ];
-  const lastModified = new Date("2026-10-22");
+  const lastModified = new Date("2026-11-03");
   return paths.map((p) => ({
     url: `${site.url}${p}`,
     lastModified,

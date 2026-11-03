@@ -8,8 +8,9 @@ import { ConsentPanel } from "@/components/consent/consent-panel";
 import { Footer } from "@/components/layout/footer";
 import { Header, type HeaderNav } from "@/components/layout/header";
 import { Providers } from "@/components/layout/providers";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { JsonLd } from "@/components/ui/json-ld";
-import { aboutMenu, cta, dpdpMenu, primaryLinks, servicesMenu } from "@/config/nav";
+import { aboutMenu, cta, insightsMenu, primaryLinks, servicesMenu } from "@/config/nav";
 import { site } from "@/config/site";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import "./globals.css";
@@ -46,7 +47,7 @@ export const viewport: Viewport = {
 const headerNav: HeaderNav = {
   about: aboutMenu,
   services: servicesMenu,
-  dpdp: dpdpMenu,
+  insights: insightsMenu,
   links: primaryLinks,
   cta,
 };
@@ -72,6 +73,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <ViewTransition default="page-swap">{children}</ViewTransition>
           </main>
           <Footer />
+          <WhatsAppButton />
           <ConsentBanner />
           <ConsentPanel />
           <Analytics />

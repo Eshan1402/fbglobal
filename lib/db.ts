@@ -18,7 +18,7 @@ export function getDb(): DatabaseSync {
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS submissions (
       id TEXT PRIMARY KEY,
-      kind TEXT NOT NULL,              -- enquiry | application | dataRights
+      kind TEXT NOT NULL,              -- enquiry | application | dataRights | newsletter
       created_at TEXT NOT NULL,
       expires_at TEXT NOT NULL,
       email_hash TEXT NOT NULL,
@@ -50,7 +50,9 @@ export function getDb(): DatabaseSync {
 }
 
 export function audit(event: string, ref?: string) {
-  getDb().prepare("INSERT INTO audit_log (at, event, ref) VALUES (?, ?, ?)").run(new Date().toISOString(), event, ref ?? null);
+  getDb()
+    .prepare("INSERT INTO audit_log (at, event, ref) VALUES (?, ?, ?)")
+    .run(new Date().toISOString(), event, ref ?? null);
 }
 
 export const daysFromNow = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();

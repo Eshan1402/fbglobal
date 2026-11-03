@@ -10,6 +10,7 @@ import type { NavLink } from "@/config/nav";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo, logoLabel } from "./logo";
+import { ExternalMark, externalProps } from "./external";
 import { MobileNav } from "./mobile-nav";
 
 export type MegaPillar = {
@@ -23,7 +24,7 @@ export type MegaPillar = {
 export type HeaderNav = {
   about: NavLink[];
   services: MegaPillar[];
-  dpdp: NavLink[];
+  insights: NavLink[];
   links: NavLink[];
   cta: NavLink;
 };
@@ -52,6 +53,7 @@ function FlyoutLink({
       <NM.Link asChild active={active}>
         <Link
           href={link.href}
+          {...externalProps(link)}
           className={cn(
             "block rounded-lg py-1 text-ink transition-colors hover:text-accent data-[active]:text-accent",
             size === "lg"
@@ -60,6 +62,7 @@ function FlyoutLink({
           )}
         >
           {link.label}
+          {link.external && <ExternalMark />}
         </Link>
       </NM.Link>
     </li>
@@ -119,10 +122,10 @@ export function Header({ nav }: { nav: HeaderNav }) {
           >
             <NM.List className="flex items-center">
               <NM.Item value="about">
-                <NM.Trigger className={trigger}>About</NM.Trigger>
+                <NM.Trigger className={trigger}>Who We Are</NM.Trigger>
                 <NM.Content className="container-grid py-10">
                   <div className="col-span-5 col-start-2">
-                    <Column heading="Explore the firm" i={0}>
+                    <Column heading="FinBridge Advisors" i={0}>
                       {nav.about.map((l, i) => (
                         <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
                       ))}
@@ -132,25 +135,16 @@ export function Header({ nav }: { nav: HeaderNav }) {
               </NM.Item>
 
               <NM.Item value="services">
-                <NM.Trigger className={trigger}>Services</NM.Trigger>
+                <NM.Trigger className={trigger}>Our Expertise</NM.Trigger>
                 <NM.Content className="container-grid gap-y-8 py-10">
-                  {core && (
-                    <div className="col-span-5 col-start-2">
-                      <Column heading={`${core.title}, our core practice`} i={0}>
-                        {core.links.map((l, i) => (
-                          <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
-                        ))}
-                      </Column>
-                    </div>
-                  )}
-                  {rest.map((p, c) => (
-                    <div key={p.id} className="col-span-2">
-                      <Column heading={p.title} i={c + 1}>
+                  {[...(core ? [core] : []), ...rest].map((p, c) => (
+                    <div key={p.id} className={p.core ? "col-span-3 col-start-2" : "col-span-2"}>
+                      <Column heading={p.core ? `${p.title}, our core practice` : p.title} i={c}>
                         {p.links.map((l, i) => (
                           <FlyoutLink
-                            key={l.href}
+                            key={l.href + l.label}
                             link={l}
-                            i={c + i + 2}
+                            i={c + i + 1}
                             size="sm"
                             active={isActive(l.href)}
                           />
@@ -167,36 +161,40 @@ export function Header({ nav }: { nav: HeaderNav }) {
                         href="/services"
                         className="text-[0.9375rem] text-accent hover:underline"
                       >
-                        All services and how we work
+                        All services, by practice
                       </Link>
                     </NM.Link>
                   </p>
                 </NM.Content>
               </NM.Item>
 
-              <NM.Item value="dpdp">
-                <NM.Trigger className={trigger}>DPDP Services</NM.Trigger>
-                <NM.Content className="container-grid py-10">
-                  <div className="col-span-5 col-start-2">
-                    <Column heading="DPDP compliance" i={0}>
-                      {nav.dpdp.slice(0, 4).map((l, i) => (
-                        <FlyoutLink key={l.href} link={l} i={i + 1} active={isActive(l.href)} />
+              <NM.Item value="insights">
+                <NM.Trigger className={trigger}>Insights</NM.Trigger>
+                <NM.Content className="container-grid gap-y-8 py-10">
+                  {[0, 1].map((c) => (
+                    <div key={c} className={c ? "col-span-4" : "col-span-4 col-start-2"}>
+                      <Column heading={c ? "Tools and events" : "Read"} i={c}>
+                        {nav.insights
+                          .filter((l) => !l.external)
+                          .slice(c * 3, c * 3 + 3)
+                          .map((l, i) => (
+                            <FlyoutLink
+                              key={l.href}
+                              link={l}
+                              i={c + i + 1}
+                              active={isActive(l.href)}
+                            />
+                          ))}
+                      </Column>
+                    </div>
+                  ))}
+                  <ul className="col-span-10 col-start-2 border-t border-line pt-5">
+                    {nav.insights
+                      .filter((l) => l.external)
+                      .map((l) => (
+                        <FlyoutLink key={l.href} link={l} i={7} size="sm" active={false} />
                       ))}
-                    </Column>
-                  </div>
-                  <div className="col-span-4">
-                    <Column heading="Ongoing support" i={1}>
-                      {nav.dpdp.slice(4).map((l, i) => (
-                        <FlyoutLink
-                          key={l.href}
-                          link={l}
-                          i={i + 2}
-                          size="sm"
-                          active={isActive(l.href)}
-                        />
-                      ))}
-                    </Column>
-                  </div>
+                  </ul>
                 </NM.Content>
               </NM.Item>
 

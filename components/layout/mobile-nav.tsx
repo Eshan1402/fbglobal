@@ -7,7 +7,9 @@ import { usePathname } from "next/navigation";
 import { useState, type CSSProperties } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
+import { ExternalMark, externalProps } from "./external";
 import type { HeaderNav } from "./header";
+import type { NavLink } from "@/config/nav";
 import { Logo } from "./logo";
 
 const itemIn =
@@ -17,16 +19,18 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const list = (links: { href: string; label: string }[]) => (
+  const list = (links: NavLink[]) => (
     <ul className="grid gap-0.5">
       {links.map((l) => (
         <li key={l.href}>
           <Link
             href={l.href}
+            {...externalProps(l)}
             aria-current={pathname === l.href ? "page" : undefined}
             className="block py-2 text-[1.0625rem] text-ink hover:text-accent aria-[current=page]:text-accent"
           >
             {l.label}
+            {l.external && <ExternalMark />}
           </Link>
         </li>
       ))}
@@ -63,10 +67,10 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
                 type="multiple"
                 size="lg"
                 items={[
-                  { id: "about", title: "About", body: list(nav.about) },
+                  { id: "about", title: "Who We Are", body: list(nav.about) },
                   {
                     id: "services",
-                    title: "Services",
+                    title: "Our Expertise",
                     body: (
                       <div className="grid gap-5">
                         {nav.services.map((p) => (
@@ -75,11 +79,11 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
                             {list(p.links)}
                           </div>
                         ))}
-                        {list([{ href: "/services", label: "All services" }])}
+                        {list([{ href: "/services", label: "All services, by practice" }])}
                       </div>
                     ),
                   },
-                  { id: "dpdp", title: "DPDP Services", body: list(nav.dpdp) },
+                  { id: "insights", title: "Insights", body: list(nav.insights) },
                 ]}
               />
             </div>

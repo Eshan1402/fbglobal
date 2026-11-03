@@ -1,40 +1,87 @@
 import { team } from "./about";
-import { dpdpServices } from "./dpdp";
-import { pillars, services } from "./services";
-import { hasInsights } from "@/lib/insights";
+import { insightCategories } from "./insights";
+import { itemLink, pillars, serviceCount } from "./services";
+import { site } from "./site";
 
-export type NavLink = { href: string; label: string; description?: string };
+/** `external` links open the sister site (DPDP Edge) in a new tab and show an outward arrow. */
+export type NavLink = { href: string; label: string; description?: string; external?: boolean };
 
 export const aboutMenu: NavLink[] = [
-  { href: "/about", label: "About the Firm", description: "Who we are and how we work" },
-  ...(team.length ? [{ href: "/about/team", label: "Our Team", description: "The people behind the work" }] : []),
+  { href: "/about", label: "Our Story", description: "Who we are and why we exist" },
+  {
+    href: "/about#vision",
+    label: "Vision & Mission",
+    description: "Bridging ambition and achievement",
+  },
+  {
+    href: "/about#values",
+    label: "Core Values",
+    description: "What we stand for, on every mandate",
+  },
+  ...(team.length
+    ? [{ href: "/about/team", label: "Leadership", description: "Seasoned minds on every mandate" }]
+    : []),
 ];
 
+/** Mega menu: each practice with its first few services and a link to the full list. */
+const MENU_ITEMS = 4;
 export const servicesMenu = pillars.map((p) => ({
   ...p,
-  links: services.filter((s) => s.pillar === p.id).map((s) => ({ href: `/services/${s.slug}`, label: s.title, description: s.short })),
+  links: [
+    ...p.items.slice(0, MENU_ITEMS).map((it) => {
+      const l = itemLink(it, p.id);
+      return { href: l.href, label: l.title, external: l.external };
+    }),
+    { href: `/services#pillar-${p.id}`, label: `All ${p.items.length} services` },
+  ],
 }));
 
-export const dpdpMenu: NavLink[] = [
-  { href: "/dpdp", label: "DPDP Compliance Overview", description: "The Act, the deadlines and our approach" },
-  ...dpdpServices.map((s) => ({ href: `/dpdp/${s.slug}`, label: s.navTitle, description: s.tagline })),
+export const dpdpEdgeLink = (label: string): NavLink => ({
+  href: site.dpdpEdge,
+  label,
+  external: true,
+});
+
+export const insightsMenu: NavLink[] = [
+  ...insightCategories.map((c) => ({
+    href: `/insights#${c.id}`,
+    label: c.title,
+    description: c.body,
+  })),
+  dpdpEdgeLink("Data Protection Insights on DPDP Edge"),
 ];
 
 export const primaryLinks: NavLink[] = [
   { href: "/industries", label: "Industries" },
-  ...(hasInsights() ? [{ href: "/insights", label: "Insights" }] : []),
-  { href: "/careers", label: "Careers" },
+  { href: "/careers", label: "Join Us" },
 ];
 
 export const cta: NavLink = { href: "/contact", label: "Book a Consultation" };
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
-    title: "Firm",
-    links: [...aboutMenu, { href: "/industries", label: "Industries" }, { href: "/careers", label: "Careers" }, { href: "/contact", label: "Contact" }],
+    title: "Who We Are",
+    links: [
+      ...aboutMenu,
+      { href: "/careers", label: "Join Us" },
+      { href: "/contact", label: "Contact Us" },
+    ],
   },
-  { title: "Services", links: [{ href: "/services", label: "All services" }, ...services.slice(0, 5).map((s) => ({ href: `/services/${s.slug}`, label: s.title }))] },
-  { title: "DPDP", links: dpdpMenu.slice(0, 5) },
+  {
+    title: "Our Expertise",
+    links: [
+      ...pillars.map((p) => ({ href: `/services#pillar-${p.id}`, label: p.title })),
+      { href: "/services", label: `All ${serviceCount} services` },
+    ],
+  },
+  {
+    title: "Insights",
+    links: [
+      { href: "/insights", label: "All insights" },
+      { href: "/industries", label: "Industries" },
+      dpdpEdgeLink("DPDP Edge"),
+    ],
+  },
   {
     title: "Legal",
     links: [

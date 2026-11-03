@@ -15,9 +15,16 @@ export async function purgeExpired(now = new Date()) {
   }
   const submissions = db.prepare("DELETE FROM submissions WHERE expires_at < ?").run(iso).changes;
   const consents = db.prepare("DELETE FROM consent_log WHERE expires_at < ?").run(iso).changes;
-  const audits = db.prepare("DELETE FROM audit_log WHERE at < ?").run(new Date(now.getTime() - 3 * 365 * 86_400_000).toISOString()).changes;
+  const audits = db
+    .prepare("DELETE FROM audit_log WHERE at < ?")
+    .run(new Date(now.getTime() - 3 * 365 * 86_400_000).toISOString()).changes;
   db.exec("VACUUM");
-  const result = { submissions: Number(submissions), files: files.length, consents: Number(consents), audits: Number(audits) };
+  const result = {
+    submissions: Number(submissions),
+    files: files.length,
+    consents: Number(consents),
+    audits: Number(audits),
+  };
   audit("retention.purge", JSON.stringify(result));
   log("info", "retention.purge", result);
   return result;

@@ -11,12 +11,12 @@ test("home renders with a single h1 and skip link", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
-test("services mega menu is keyboard operable", async ({ page, isMobile }) => {
+test("expertise mega menu is keyboard operable", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation");
   await page.goto("/");
   const trigger = page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("button", { name: "Services", exact: true });
+    .getByRole("button", { name: "Our Expertise", exact: true });
   await trigger.focus();
   await page.keyboard.press("Enter");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -30,14 +30,24 @@ test("services mega menu is keyboard operable", async ({ page, isMobile }) => {
   await expect(page.locator("h1")).toHaveText("Credit Rating Advisory");
 });
 
-test("DPDP menu lists all eight entries", async ({ page, isMobile }) => {
+test("insights menu links out to DPDP Edge in a new tab", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation");
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("button", { name: "DPDP Services" })
+    .getByRole("button", { name: "Insights" })
     .click();
-  await expect(page.locator('[data-state="open"] a[href^="/dpdp"]')).toHaveCount(8);
+  const open = page.locator('[data-state="open"]');
+  await expect(open.locator('a[href^="/insights#"]')).toHaveCount(6);
+  const edge = open.locator('a[href^="https://www.dpdpedge.com"]');
+  await expect(edge).toHaveAttribute("target", "_blank");
+  await expect(edge).toHaveAttribute("rel", /noopener/);
+});
+
+test("retired DPDP pages redirect to DPDP Edge", async ({ request }) => {
+  const res = await request.get("/dpdp/breach-response", { maxRedirects: 0 });
+  expect([301, 308]).toContain(res.status());
+  expect(res.headers().location).toContain("dpdpedge.com");
 });
 
 test("mobile menu opens, expands and navigates", async ({ page, isMobile }) => {
@@ -45,9 +55,9 @@ test("mobile menu opens, expands and navigates", async ({ page, isMobile }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open menu" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "DPDP Services" }).click();
-  await dialog.getByRole("link", { name: "Breach Response & Security Safeguards" }).click();
-  await expect(page).toHaveURL(/\/dpdp\/breach-response$/);
+  await dialog.getByRole("button", { name: "Our Expertise" }).click();
+  await dialog.getByRole("link", { name: "SME IPO Advisory" }).click();
+  await expect(page).toHaveURL(/\/services\/sme-ipo-advisory$/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 

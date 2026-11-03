@@ -48,7 +48,8 @@ test("no console CSP violations on key pages", async ({ page, context, baseURL }
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   for (const path of [
     "/",
-    "/dpdp",
+    "/about",
+    "/insights",
     "/services/credit-rating-advisory",
     "/privacy-policy",
     "/contact",

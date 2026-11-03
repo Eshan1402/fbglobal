@@ -9,7 +9,13 @@ export function parseConsent(raw: string | undefined): Consent | null {
   try {
     const c = JSON.parse(decodeURIComponent(raw)) as Partial<Consent>;
     if (typeof c.id !== "string" || typeof c.v !== "string") return null;
-    return { id: c.id, v: c.v, analytics: c.analytics === true, marketing: c.marketing === true, t: String(c.t ?? "") };
+    return {
+      id: c.id,
+      v: c.v,
+      analytics: c.analytics === true,
+      marketing: c.marketing === true,
+      t: String(c.t ?? ""),
+    };
   } catch {
     return null;
   }
