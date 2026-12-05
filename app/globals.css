@@ -66,6 +66,12 @@
 }
 
 @layer base {
+  /* Client request: body paragraphs line up on both the left and right edge. Last lines stay left,
+     and utilities such as text-center still win because this sits in the base layer. */
+  main p {
+    text-align: justify;
+    hyphens: auto;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px);
@@ -172,7 +178,7 @@
 /* Brand gradient for large fills (CTA). FinBridge navy to logo blue, so white text stays >= 7.9:1 anywhere on it;
    the colour comes from the aurora layered on top at low strength. */
 @utility brand-gradient {
-  background: linear-gradient(135deg, #0f2547 0%, #1b3f6e 45%, #24528d 100%);
+  background: linear-gradient(135deg, #0f2547 0%, #1b3f6e 45%, #31518b 100%);
 }
 
 /* Fixed film grain over the whole page (pointer-events none, never on a scrolling layer). */
@@ -422,25 +428,58 @@
   will-change: transform;
 }
 
-/* Pointer spotlight: a soft accent glow that follows the cursor (--x/--y set by <Spotlight>). */
-@utility spotlight {
-  position: relative;
-  &::before {
+/* Cursor glow on every card and panel (.bezel-core, .tile). <PointerGlow> sets --x/--y and --mix
+   (0% at the box's left edge, 100% at its right), so the glow shifts from logo blue to logo orange
+   as the cursor moves across. Sits behind the content (z-index -1 in an isolated box). */
+/* In a layer so utilities (sticky, absolute) still win on position. */
+@layer components {
+  .bezel-core,
+  .tile {
+    position: relative;
+    isolation: isolate;
+    --glow: color-mix(in oklab, var(--brand-orange) var(--mix, 50%), var(--brand-blue));
+    transition: box-shadow 400ms var(--ease-out);
+  }
+  .bezel-core::before,
+  .tile::before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: -1;
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 500ms var(--ease-out);
+    transition: opacity 400ms var(--ease-out);
     background: radial-gradient(
-      420px circle at var(--x, 50%) var(--y, 50%),
-      color-mix(in srgb, var(--aurora-1) 16%, transparent),
-      transparent 60%
+      380px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--glow) 22%, transparent),
+      transparent 70%
     );
   }
-  &:hover::before {
+}
+@media (hover: hover) and (pointer: fine) {
+  .bezel-core:hover::before,
+  .tile:hover::before {
     opacity: 1;
+  }
+  .bezel-core:hover {
+    box-shadow:
+      var(--shadow-tile),
+      inset 0 0 0 1.5px color-mix(in srgb, var(--glow) 55%, transparent);
+  }
+}
+/* On dark panels the glow needs more strength to read. */
+.tile::before {
+  background: radial-gradient(
+    460px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--glow) 45%, transparent),
+    transparent 70%
+  );
+}
+@media (prefers-contrast: more) {
+  .bezel-core::before,
+  .tile::before {
+    display: none;
   }
 }
 
@@ -590,6 +629,37 @@
   opacity: 1;
   transform: none;
   transition-delay: 0.25s;
+}
+.acc-meta {
+  color: #ff8a6b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+/* Partner panels: keep faces in frame and show the open portrait in colour. */
+.acc--portraits .acc-photo {
+  object-position: 50% 12%;
+}
+/* Partner text spans the panel, so its left and right margins match (the panel padding). */
+.acc--portraits .acc-desc {
+  max-width: none;
+}
+.acc-desc p + p {
+  margin-top: 10px;
+}
+.acc--portraits .acc-panel.is-open .acc-photo {
+  transform: scale(1.03);
+  filter: none;
+}
+.acc-monogram {
+  display: grid;
+  place-items: start center;
+  padding-top: 18%;
+  background: linear-gradient(160deg, #31518b, #0b1324);
+  color: rgb(238 240 241 / 0.22);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
 }
 @media (max-width: 960px) {
   .acc-row {

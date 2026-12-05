@@ -27,7 +27,7 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
             href={l.href}
             {...externalProps(l)}
             aria-current={pathname === l.href ? "page" : undefined}
-            className="block py-2 text-[1.0625rem] text-ink hover:text-accent aria-[current=page]:text-accent"
+            className="block py-2 text-[1.0625rem] text-ink hover:text-highlight-ink aria-[current=page]:text-highlight-ink"
           >
             {l.label}
             {l.external && <ExternalMark />}
@@ -40,7 +40,7 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
-        className="grid size-11 place-items-center rounded-full text-ink hover:bg-surface xl:hidden"
+        className="grid size-11 place-items-center rounded-full text-ink hover:bg-surface min-[1360px]:hidden"
         aria-label="Open menu"
       >
         <Menu strokeWidth={1.5} className="size-6" />
@@ -48,7 +48,7 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
       <Dialog.Portal>
         <Dialog.Content className="fixed inset-0 z-50 overflow-y-auto px-[var(--margin)] pb-10 glass data-[state=open]:animate-[fade-in_240ms_var(--ease)]">
           <div className="flex h-[var(--header-h)] items-center justify-between">
-            <Logo />
+            <Logo height={40} />
             <Dialog.Close
               className="grid size-11 place-items-center rounded-full hover:bg-surface"
               aria-label="Close menu"
@@ -70,7 +70,7 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
                   { id: "about", title: "Who We Are", body: list(nav.about) },
                   {
                     id: "services",
-                    title: "Our Expertise",
+                    title: "Services",
                     body: (
                       <div className="grid gap-5">
                         {nav.services.map((p) => (
@@ -96,9 +96,11 @@ export function MobileNav({ nav }: { nav: HeaderNav }) {
                 >
                   <Link
                     href={l.href}
-                    className="block py-4 text-[1.75rem] font-semibold tracking-[-0.02em] text-ink hover:text-accent"
+                    {...externalProps(l)}
+                    className={`block py-4 text-[1.75rem] font-semibold tracking-[-0.02em] hover:text-accent ${l.external ? "text-accent" : "text-ink"}`}
                   >
                     {l.label}
+                    {l.external && <ExternalMark />}
                   </Link>
                 </li>
               ))}

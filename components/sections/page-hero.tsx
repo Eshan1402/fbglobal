@@ -43,7 +43,7 @@ export function PageHero({
         <HeroText as="h1" className="mt-5 max-w-[20ch] text-h1" name={titleName}>
           {title}
         </HeroText>
-        {lead && <p className="mt-6 max-w-[52ch] text-lead text-muted">{lead}</p>}
+        {lead && <p className="mt-6 text-lead text-muted">{lead}</p>}
         {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
         {aside && <div className="mt-10">{aside}</div>}
       </div>

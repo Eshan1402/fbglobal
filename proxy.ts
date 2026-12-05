@@ -3,6 +3,9 @@ import { legacyRedirects } from "@/config/redirects";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
 const MAPS = "https://www.google.com";
+// Consently cookie banner: settings API + Privacy Centre iframe, logo/icons on Supabase storage.
+const CONSENTLY = "https://www.consently.in";
+const CONSENTLY_ASSETS = "https://zuvrnjambeziurmallbn.supabase.co";
 
 function analyticsOrigin(): string {
   const src = process.env.NEXT_PUBLIC_ANALYTICS_SRC;
@@ -25,18 +28,18 @@ export function proxy(request: NextRequest) {
   const isDev = process.env.NODE_ENV === "development";
   const analytics = analyticsOrigin();
 
-  // style-src-attr allows style="" attributes only (Motion/next/image initial styles).
-  // <style> and <script> elements still require the nonce. See SECURITY.md §CSP.
+  // <script> elements require the nonce. Styles allow 'unsafe-inline' because Consently injects
+  // un-nonced <style> tags (a nonce would make browsers ignore 'unsafe-inline'). See SECURITY.md §CSP.
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    // Dev only: Turbopack injects un-nonced <style> tags for HMR. Production stays nonce-only.
-    isDev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
-    "style-src-attr 'unsafe-inline'",
-    "img-src 'self' blob: data:",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' blob: data: ${CONSENTLY_ASSETS}`,
     "font-src 'self'",
-    `connect-src 'self' ${TURNSTILE} ${analytics}${isDev ? " ws:" : ""}`.trim(),
-    `frame-src ${TURNSTILE} ${MAPS}`,
+    `connect-src 'self' ${TURNSTILE} ${CONSENTLY} ${analytics}${isDev ? " ws:" : ""}`.trim(),
+    `frame-src ${TURNSTILE} ${MAPS} ${CONSENTLY}`,
+    // blob: for Consently's "Listen" (text-to-speech) button.
+    "media-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

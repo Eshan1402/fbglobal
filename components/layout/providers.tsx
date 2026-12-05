@@ -2,14 +2,14 @@
 
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import type { ReactNode } from "react";
-import { ConsentProvider } from "@/components/consent/consent-provider";
-import type { Consent } from "@/lib/consent";
+import { PointerGlow } from "@/components/motion/pointer-glow";
 
-export function Providers({ consent, children }: { consent: Consent | null; children: ReactNode }) {
+export function Providers({ children }: { children: ReactNode }) {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <ConsentProvider initial={consent}>{children}</ConsentProvider>
+        {children}
+        <PointerGlow />
       </MotionConfig>
     </LazyMotion>
   );

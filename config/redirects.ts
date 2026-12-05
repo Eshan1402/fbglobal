@@ -12,7 +12,7 @@ export const legacyRedirects: Record<string, string> = {
   "/smeipo.aspx": "/services/sme-ipo-advisory",
   "/assurance.aspx": "/services#pillar-assurance-risk",
   "/riskadvisory.aspx": "/services#pillar-assurance-risk",
-  "/taxadvisory.aspx": "/services#pillar-tax-regulatory",
+  "/taxadvisory.aspx": "/services",
   "/corporateadvisory.aspx": "/services#pillar-business-solutions",
   "/outsourcing.aspx": "/services#pillar-business-solutions",
   "/informationtechnology.aspx": "/services#pillar-technology-trust",

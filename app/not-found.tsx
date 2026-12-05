@@ -9,7 +9,7 @@ export default function NotFound() {
       <div className="col-span-full lg:col-span-6">
         <p className="font-mono text-sm text-muted tabular">404</p>
         <h1 className="mt-4 text-h1">This page isn&rsquo;t on our books.</h1>
-        <p className="mt-6 max-w-[46ch] text-lead text-muted">
+        <p className="mt-6 text-lead text-muted">
           The address may have changed when we moved to our new site. Most old pages now live under
           Services.
         </p>

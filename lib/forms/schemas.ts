@@ -88,13 +88,6 @@ export const dataRightsSchema = z.object({
 });
 export type DataRightsInput = z.infer<typeof dataRightsSchema>;
 
-export const consentRecordSchema = z.object({
-  subjectId: z.uuid(),
-  analytics: z.boolean(),
-  marketing: z.boolean(),
-  action: z.enum(["accept_all", "reject_all", "custom", "withdraw"]),
-});
-
 export type ActionResult =
   { ok: true; ref?: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 

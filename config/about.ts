@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+import anuruddh from "@/public/team/anuruddh-tiwari.jpg";
+import krishna from "@/public/team/krishna-mittal.jpg";
+import sudhakar from "@/public/team/sudhakar.jpg";
 // "Who We Are" content, from the client's "FBA Our Story" document (Nov 2026).
 export const about = {
   story: {
@@ -108,41 +112,57 @@ export const leadership = {
     "A senior professional leads every FinBridge engagement, from the first conversation to the final outcome. Our leadership brings decades of combined experience across chartered accountancy, corporate law, banking, credit analysis and technology.",
 };
 
-/** Leadership profiles, shown on /about/team. Empty = page and nav item hidden. */
+/** Leadership profiles, shown on /about/team. Order is display order (Sudhakar in the middle, per client). */
 export const team: {
   name: string;
+  /** Short role line under the name on /about/team. */
+  title?: string;
   credentials: string;
+  /** Home-page panel: focus line (replaces credentials) and paragraphs; default is the first bio sentence. */
+  focus?: string;
+  teaser?: string[];
   bio: string[];
   roles?: string[];
-  image?: string; // [PLACEHOLDER: portrait photos]
+  photo?: StaticImageData;
 }[] = [
   {
     name: "CA Anuruddh Tiwari",
+    photo: anuruddh,
+    title: "Chartered Accountant | Law Graduate | Data Privacy & DPDP Specialist",
     credentials: "LL.B., B.Com (H), ACA, DISA, FAFD, AML Specialist, BRSR, PF&GA, DPCAC (ICAI)",
+    // Home-page leadership panel summary, client copy (Nov 2026).
+    focus: "DPDP Act | Data Privacy | Risk Advisory",
+    teaser: [
+      "A Chartered Accountant with Big Four experience, combining financial insight with regulatory expertise to transform data privacy and risk into strategic business strengths.",
+      "Driving the convergence of governance, compliance and technology, enabling organisations to build trust, resilience and confidence in the digital era.",
+    ],
+    // Leadership profile, client copy (Nov 2026).
     bio: [
-      "Anuruddh Tiwari is a Chartered Accountant and law graduate with more than 30 years of experience in audit, taxation, banking and regulatory advisory. He began his career at Ernst & Young. He has since led statutory, concurrent and bank audits and specialised monitoring assignments, including large corporate engagements with credit exposure of over ₹5,000 crore.",
-      "At FinBridge, he leads quality review, risk advisory and the data privacy (DPDP) practice, and he advises MSMEs and start-ups on funding, scaling and growth.",
-      "Trained in leadership at the Indian School of Business (ISB), he is a recognised voice on specialised monitoring, bank audits, risk advisory, data privacy and quality review. He speaks regularly at professional forums and helps MSMEs and start-ups grow with confidence.",
+      "CA Anuruddh Tiwari is a Chartered Accountant and Law Graduate with about a decade of professional practice across bank audit, statutory and concurrent audit, taxation, risk advisory and business restructuring. He began his career with Ernst & Young (EY), and his banking experience includes large-corporate assignments with credit exposure of over ₹5,000 crore and specialised monitoring of listed companies. At the firm, he leads the data privacy practice, helping organisations implement the DPDP Act from gap assessment to full compliance. He also advises MSMEs and start-ups on funding, scaling and expanding globally.",
+      "He holds ICAI post-qualifications in Information Systems Audit (DISA), Forensic Accounting & Fraud Detection (FAFD), Anti-Money Laundering (AML), BRSR, Public Finance & Government Accounting (PF&GA) and Data Protection Compliance & Audit (DPCAC), as well as a certification in Artificial Intelligence. He has also completed the Executive Masterclass on Leadership at the Indian School of Business (ISB).",
     ],
     roles: [
       "Co-opted Member, Committee on Members in Practice, NIRC of ICAI (2026-27)",
-      "Special Invitee, Committee on MSME & Start-up, ICAI (2025-26)",
+      "Special Invitee Member, Committee on MSME & Start-up, ICAI (2025-26)",
       "Co-opted Member, Committee on MSME & Start-up, NIRC of ICAI (2025-26)",
       "President, Global Entrepreneurs & Professionals Association (GEPA)",
     ],
   },
   {
-    name: "CA Krishna Kumar Mittal",
-    credentials: "FCA, Certified DPDPA Compliance Professional",
+    name: "Dr. G. Sudhakar",
+    photo: sudhakar,
+    credentials: "ISO/IEC 27001 Lead Auditor, PCI DSS Implementer",
     bio: [
-      "Krishna Kumar Mittal is a Fellow Chartered Accountant with more than 15 years of experience in valuation, audit, taxation, financial reporting and technology advisory. His practice covers business valuation, M&A, consolidation of listed companies, bank and NBFC due diligence, IFRS convergence and GST advisory. He leads information systems, ISO 27001 and data privacy audits, and is a Special Invitee to ICAI's Insolvency and Valuation Committee (2025-26).",
+      "Dr. G. Sudhakar is a cybersecurity and Governance, Risk & Compliance (GRC) professional and a leader at MATAYO AI Solutions Pvt. Ltd. His expertise spans ISO/IEC 27001, SOC 2, PCI DSS, GDPR and India's DPDP Act. He specialises in privacy gap assessments, data discovery and mapping, third-party risk management, security controls and audit readiness.",
+      "He translates complex regulation into practical, business-ready compliance programmes that protect organisations and build lasting trust.",
     ],
   },
   {
-    name: "Dr. G. Sudhakar",
-    credentials: "ISO/IEC 27001 Lead Auditor, PCI DSS Implementer",
+    name: "CA Krishna Kumar Mittal",
+    photo: krishna,
+    credentials: "FCA, Certified DPDPA Compliance Professional",
     bio: [
-      "Dr. G. Sudhakar is a cybersecurity and Governance, Risk & Compliance (GRC) professional and a leader at MATAYO AI Solutions Pvt. Ltd. His expertise spans ISO/IEC 27001, SOC 2, PCI DSS, GDPR and India's DPDP Act. He specialises in privacy gap assessments, data discovery and mapping, third-party risk management, security controls and audit readiness. He translates complex regulation into practical, business-ready compliance programmes that protect organisations and build lasting trust.",
+      "Krishna Kumar Mittal is a Fellow Chartered Accountant with more than 15 years of experience in valuation, audit, taxation, financial reporting and technology advisory. His practice covers business valuation, M&A, consolidation of listed companies, bank and NBFC due diligence, IFRS convergence and GST advisory. He leads information systems, ISO 27001 and data privacy audits, and is a Special Invitee to ICAI's Insolvency and Valuation Committee (2025-26).",
     ],
   },
 ];

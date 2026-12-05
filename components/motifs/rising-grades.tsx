@@ -85,11 +85,11 @@ export function RisingGrades({ tone = "paper" }: { tone?: Tone }) {
         <defs>
           <linearGradient id="grade-cool" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#5aa7e6" />
-            <stop offset="1" stopColor="#24528d" />
+            <stop offset="1" stopColor="#31518b" />
           </linearGradient>
           <linearGradient id="grade-hot" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffb547" />
-            <stop offset="1" stopColor="#e74725" />
+            <stop offset="1" stopColor="#d55432" />
           </linearGradient>
         </defs>
 

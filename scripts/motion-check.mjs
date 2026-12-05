@@ -3,7 +3,7 @@ import { chromium } from "@playwright/test";
 const [base, out] = process.argv.slice(2);
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
-await ctx.addCookies([{ name: "fb_consent", value: encodeURIComponent(JSON.stringify({ id: "00000000-0000-4000-8000-000000000000", v: "1.0", analytics: false, marketing: false, t: "" })), url: base }]);
+await ctx.addCookies([{ name: "consently_consent", value: encodeURIComponent(JSON.stringify({ status: "rejected", categories: ["necessary"], timestamp: Date.now() })), url: base }]);
 const p = await ctx.newPage();
 const errors = [];
 p.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 200)));

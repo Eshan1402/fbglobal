@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: Props) {
               <h2 id="scale-h" className="text-h2">
                 Where the rating can move
               </h2>
-              <p className="mt-4 max-w-[60ch] text-muted">
+              <p className="mt-4 text-muted">
                 A rating reflects the information an agency has and how clearly it is presented.
                 Preparation is the part you control.
               </p>

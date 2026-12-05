@@ -1,27 +1,16 @@
 import Image from "next/image";
 import { site } from "@/config/site";
-import full from "@/public/brand/finbridge-logo.png";
-import compact from "@/public/brand/finbridge-logo-compact.png";
+import logo from "@/public/brand/finbridge-logo.png";
 
-// Client artwork (raster, from the supplied PNG), always in its original colours.
+// Client artwork (raster, from the supplied file), always in its original colours.
 // [REVIEW: client] replace with the original SVG when available.
-const variants = { compact, full } as const;
 
-/** Company logo. `compact` (no tagline) for the nav; `full` (with tagline) for the footer. */
-export function Logo({
-  variant = "compact",
-  height = 32,
-  priority = false,
-}: {
-  variant?: "compact" | "full";
-  height?: number;
-  priority?: boolean;
-}) {
-  const src = variants[variant];
-  const width = Math.round((src.width / src.height) * height);
+/** Company logo, the full artwork (with tagline) everywhere: navbar, mobile menu and footer. */
+export function Logo({ height = 32, priority = false }: { height?: number; priority?: boolean }) {
+  const width = Math.round((logo.width / logo.height) * height);
   return (
     <Image
-      src={src}
+      src={logo}
       alt={site.name}
       width={width}
       height={height}

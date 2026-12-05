@@ -1,4 +1,7 @@
 // Contact details from the client's "FBA Our Story" document (Nov 2026).
+/** Consently cookie-banner widget (loaded in app/layout.tsx). */
+export const CONSENTLY_ID = "cookie_87e3bea7";
+
 export const site = {
   name: "FinBridge Advisors",
   shortName: "FinBridge",
@@ -39,7 +42,9 @@ export const site = {
   /** Data protection lives on the sister site. */
   dpdpEdge: "https://www.dpdpedge.com",
   social: [
-    { label: "LinkedIn", href: null as string | null }, // [PLACEHOLDER: LinkedIn page URL]
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/143943784" as string | null },
+    { label: "Instagram", href: "https://www.instagram.com/ask_dpdp" as string | null },
+    { label: "Facebook", href: null as string | null }, // [PLACEHOLDER: Facebook page URL]
   ],
   bookingUrl: null as string | null, // [PLACEHOLDER: 30-minute call booking link]
   brochure: null as string | null, // [PLACEHOLDER: brochure PDF]

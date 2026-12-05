@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((s) => `/services/${s.slug}`),
     "/industries",
     "/careers",
+    "/msme-helpdesk",
     "/contact",
     "/insights",
     ...insightSlugs().map((s) => `/insights/${s}`),

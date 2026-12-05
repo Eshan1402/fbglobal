@@ -1,9 +1,10 @@
-// Industries, from the client's "FBA Our Story" document (Nov 2026).
+// Industries copy, client-supplied (Nov 2026).
 export const industries = {
-  headline: "Sector insight, built into every mandate",
-  tagline: "Every industry is read differently by lenders, investors and regulators. We know how.",
+  headline: "Sector insight, built into every mandate.",
+  tagline:
+    "Every industry is assessed differently by lenders, investors and regulators. We understand those differences.",
   brief:
-    "From factory floors to fintech, every sector carries its own risks, regulations and lender expectations. FinBridge brings sector-specific insight to every mandate, so our advice fits how your industry actually works. Across industries, we help businesses get rated, funded, listed and compliant.",
+    "From manufacturing and infrastructure to financial services and technology, each sector carries its own risks, regulations and stakeholder expectations. FinBridge brings deep sector insight and multidisciplinary expertise to every engagement, so our advice reflects how your industry truly operates. Across sectors, we help organisations strengthen their credit standing, access capital, prepare for listing and stay compliant with confidence.",
 } as const;
 
 export const industryGroups = [

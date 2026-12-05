@@ -6,11 +6,22 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 export type SectorPanel = {
   title: string;
-  description: string;
-  image: StaticImageData;
+  description: string | readonly string[];
+  /** Small line above the description, e.g. a partner's credentials. */
+  meta?: string;
+  /** Without one, the panel shows the title's initials. */
+  image?: StaticImageData;
   /** Rendered icon element (components cannot cross the server/client boundary). Give it className="acc-icon". */
-  icon: ReactNode;
+  icon?: ReactNode;
 };
+
+const initials = (name: string) =>
+  name
+    .replace(/^(CA|Dr\.)\s+/, "")
+    .split(/\s+/)
+    .map((w) => w[0])
+    .filter((ch, i, all) => i === 0 || i === all.length - 1)
+    .join("");
 
 /**
  * Horizontal accordion of expanding photo panels. One panel open at a time (the first on load);
@@ -20,10 +31,13 @@ export function SectorAccordion({
   label,
   heading,
   panels,
+  portraits,
 }: {
   label: string;
   heading: string;
   panels: SectorPanel[];
+  /** People rather than places: faces stay in frame and the open panel shows the photo in colour. */
+  portraits?: boolean;
 }) {
   const [openIndex, setOpenIndex] = useState(0);
   const [shown, setShown] = useState(false);
@@ -49,7 +63,12 @@ export function SectorAccordion({
   const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
   return (
-    <section ref={ref} aria-labelledby="acc-h" className="acc" data-shown={shown || undefined}>
+    <section
+      ref={ref}
+      aria-labelledby="acc-h"
+      className={cn("acc", portraits && "acc--portraits")}
+      data-shown={shown || undefined}
+    >
       <p
         className="acc-in inline-flex rounded-full border border-glass-line bg-raised/70 px-4 py-1.5 text-[0.875rem] font-medium text-ink"
         style={step(0)}
@@ -69,19 +88,30 @@ export function SectorAccordion({
             onClick={() => setOpenIndex(i)}
             onFocus={() => setOpenIndex(i)}
           >
-            <Image
-              src={p.image}
-              alt=""
-              fill
-              sizes="(max-width: 960px) 100vw, 60vw"
-              className="acc-photo"
-            />
+            {p.image ? (
+              <Image
+                src={p.image}
+                alt=""
+                fill
+                sizes="(max-width: 960px) 100vw, 60vw"
+                className="acc-photo"
+              />
+            ) : (
+              <span aria-hidden className="acc-photo acc-monogram">
+                {initials(p.title)}
+              </span>
+            )}
             <div className="acc-text">
               <h3 className="acc-title font-semibold tracking-[-0.016em]">
                 {p.icon}
                 <span lang="en">{p.title}</span>
               </h3>
-              <p className="acc-desc">{p.description}</p>
+              <div className="acc-desc">
+                {p.meta && <p className="acc-meta">{p.meta}</p>}
+                {[p.description].flat().map((d) => (
+                  <p key={d}>{d}</p>
+                ))}
+              </div>
             </div>
           </li>
         ))}

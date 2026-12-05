@@ -1,17 +1,17 @@
 import { type BrowserContext, expect, type Page } from "@playwright/test";
 
-/** Pre-set a "rejected" consent cookie so the banner does not cover the page under test. */
-export async function dismissConsent(context: BrowserContext, baseURL: string) {
-  const value = {
-    id: "11111111-1111-4111-8111-111111111111",
-    v: "1.0",
-    analytics: false,
-    marketing: false,
-    t: "",
+/** Consently's consent cookie, so its banner does not cover the page under test. */
+export function consentCookie(baseURL: string, categories: string[] = ["necessary"]) {
+  const value = { status: "rejected", categories, timestamp: Date.now() };
+  return {
+    name: "consently_consent",
+    value: encodeURIComponent(JSON.stringify(value)),
+    url: baseURL,
   };
-  await context.addCookies([
-    { name: "fb_consent", value: encodeURIComponent(JSON.stringify(value)), url: baseURL },
-  ]);
+}
+
+export async function dismissConsent(context: BrowserContext, baseURL: string) {
+  await context.addCookies([consentCookie(baseURL)]);
 }
 
 /** Wait until Cloudflare Turnstile (test key) has issued a token into the form. */

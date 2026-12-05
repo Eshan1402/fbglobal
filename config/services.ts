@@ -5,11 +5,7 @@
 import { site } from "./site";
 
 export type PillarId =
-  | "credit-capital"
-  | "assurance-risk"
-  | "tax-regulatory"
-  | "business-solutions"
-  | "technology-trust";
+  "credit-capital" | "assurance-risk" | "business-solutions" | "technology-trust";
 
 /** A listed service: a name, or a name with an external link (e.g. Data Protection on DPDP Edge). */
 export type PillarItem = string | { title: string; href: string };
@@ -37,7 +33,8 @@ export type Service = {
 
 export const expertise = {
   headline: "Expertise for every stage of your growth",
-  tagline: "Rated. Funded. Listed. Compliant. Protected.",
+  tagline: "Specialist expertise, integrated for every stage of growth.",
+  stages: "Launch · Fund · List · Comply · Protect",
   intro:
     "From incorporation to listing, FinBridge is one partner across finance, law and technology. Our Chartered Accountants, Company Secretaries, advocates and technology specialists read your business the way lenders, rating agencies and regulators do. That's why the enterprises we serve borrow better, raise capital with confidence and grow without compliance surprises.",
 } as const;
@@ -75,7 +72,6 @@ export const pillars: Pillar[] = [
     summary:
       "Audits, controls, risk management and ESG reporting that stand up to lenders and boards.",
     items: [
-      "Statutory & Tax Audit",
       "Risk-Based Internal Audit",
       "Process Audit & Optimisation",
       "IS Audit (Information Systems Audit)",
@@ -91,28 +87,8 @@ export const pillars: Pillar[] = [
     ],
   },
   {
-    id: "tax-regulatory",
-    number: "03",
-    title: "Tax & Regulatory",
-    summary:
-      "Direct and indirect tax, corporate secretarial work and regulatory compliance, with representation when it matters.",
-    items: [
-      "Direct Tax Advisory, Litigation & Representation",
-      "GST Compliance, Advisory & Litigation",
-      "Customs & Foreign Trade",
-      "Transfer Pricing",
-      "International Tax & NRI Services",
-      "Corporate Secretarial Services",
-      "Corporate Changes & Closures",
-      "FEMA & RBI Compliance",
-      "SEBI Compliance",
-      "Labour Law & Payroll Compliance",
-      "Legal Support",
-    ],
-  },
-  {
     id: "business-solutions",
-    number: "04",
+    number: "03",
     title: "Business Solutions",
     summary:
       "Setup, finance operations, valuation, transactions and growth strategy, from first registration to expansion.",
@@ -132,13 +108,12 @@ export const pillars: Pillar[] = [
       "Cost & Profitability Improvement",
       "Working Capital Optimisation",
       "Government Incentives & Subsidies",
-      "Global Expansion",
-      "MSME Growth Advisory",
+      "Global Expansion & MSME Growth Advisory",
     ],
   },
   {
     id: "technology-trust",
-    number: "05",
+    number: "04",
     title: "Technology & Digital Trust",
     summary:
       "IT governance, cyber security, automation and AI, so your systems are as sound as your numbers.",
@@ -159,22 +134,20 @@ export const pillars: Pillar[] = [
   },
 ];
 
+// "The FinBridge Way", client copy (Nov 2026).
 export const process = [
+  { title: "Discover", body: "We learn how your business earns, spends, borrows and operates." },
   {
-    title: "Understand",
-    body: "We study how your business earns, spends and borrows before we form a view.",
+    title: "Diagnose",
+    body: "We assess where you stand against what lenders, investors and regulators expect.",
   },
   {
-    title: "Evaluate",
-    body: "A detailed financial evaluation against the standards your lenders, rating agency or regulator apply.",
-  },
-  {
-    title: "Strategise",
-    body: "A plan with clear priorities: what to fix, what to present, and in which order.",
+    title: "Design",
+    body: "We build a clear, prioritised plan of what to fix, what to present and in what order.",
   },
   {
     title: "Deliver",
-    body: "We see it through to the report, the listing or the filing, and stay on for monitoring.",
+    body: "We see it through to the outcome, and stay on to keep you on track.",
   },
 ] as const;
 

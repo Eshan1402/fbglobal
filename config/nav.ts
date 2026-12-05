@@ -51,9 +51,13 @@ export const insightsMenu: NavLink[] = [
   dpdpEdgeLink("Data Protection Insights on DPDP Edge"),
 ];
 
+/** Top-level links. Industries sits between Services and Insights; the rest follow Insights. */
 export const primaryLinks: NavLink[] = [
   { href: "/industries", label: "Industries" },
-  { href: "/careers", label: "Join Us" },
+  { href: "/careers", label: "Careers" },
+  { href: "/msme-helpdesk", label: "MSME Helpdesk" },
+  { href: "/contact", label: "Contact Us" },
+  dpdpEdgeLink("DPDP Edge"),
 ];
 
 export const cta: NavLink = { href: "/contact", label: "Book a Consultation" };
@@ -63,7 +67,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Who We Are",
     links: [
       ...aboutMenu,
-      { href: "/careers", label: "Join Us" },
+      { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact Us" },
     ],
   },

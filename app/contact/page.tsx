@@ -33,7 +33,7 @@ export default async function ContactPage({
         lead="One conversation can change your rating, your raise, your roadmap."
         crumbs={[{ href: "/contact", label: "Contact Us" }]}
       >
-        <p className="max-w-[68ch] text-muted">{brief}</p>
+        <p className="text-muted">{brief}</p>
         <div className="mt-2 flex w-full flex-wrap gap-3">
           {/* [PLACEHOLDER: booking link] falls back to the enquiry form until site.bookingUrl is set. */}
           <ButtonLink href={site.bookingUrl ?? "#enquire"} arrow newTab={!!site.bookingUrl}>

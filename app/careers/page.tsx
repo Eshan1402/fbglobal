@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CareersForm } from "@/components/forms/careers-form";
 import { PageHero } from "@/components/sections/page-hero";
-import { Placeholder } from "@/components/ui/placeholder";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
 
 // Copy from the client's "FBA Our Story" document (Nov 2026).
@@ -40,7 +39,7 @@ export default function CareersPage() {
         lead="Real mandates. Senior mentors. Room to grow."
         crumbs={[{ href: "/careers", label: "Join Us" }]}
       >
-        <p className="max-w-[68ch] text-muted">{brief}</p>
+        <p className="text-muted">{brief}</p>
       </PageHero>
 
       <section aria-labelledby="why-h" className="container-grid gap-y-10 pb-20 md:pb-28">
@@ -71,9 +70,7 @@ export default function CareersPage() {
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
             <h2 className="text-h2">Current openings</h2>
-            <p className="mt-4 text-muted">
-              <Placeholder>current openings, or confirm &ldquo;none listed&rdquo;</Placeholder>
-            </p>
+            <p className="mt-4 text-muted">There are no open positions right now.</p>
             <p className="mt-4 text-muted">
               You can send us your CV at any time and we will consider it for suitable roles.
             </p>

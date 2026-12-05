@@ -29,7 +29,7 @@ export default async function InsightsPage() {
         lead={insightsCopy.tagline}
         crumbs={[{ href: "/insights", label: "Insights" }]}
       >
-        <p className="max-w-[68ch] text-muted">{insightsCopy.brief}</p>
+        <p className="text-muted">{insightsCopy.brief}</p>
       </PageHero>
 
       <nav aria-label="Insight categories" className="container-grid pb-6">

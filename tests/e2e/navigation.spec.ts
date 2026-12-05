@@ -6,7 +6,7 @@ test.beforeEach(async ({ context, baseURL }) => dismissConsent(context, baseURL!
 test("home renders with a single h1 and skip link", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("Prepared for the rating");
+  await expect(page.locator("h1")).toContainText("Built to bridge the gap");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
@@ -16,7 +16,7 @@ test("expertise mega menu is keyboard operable", async ({ page, isMobile }) => {
   await page.goto("/");
   const trigger = page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("button", { name: "Our Expertise", exact: true });
+    .getByRole("button", { name: "Services", exact: true });
   await trigger.focus();
   await page.keyboard.press("Enter");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -55,7 +55,7 @@ test("mobile menu opens, expands and navigates", async ({ page, isMobile }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open menu" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Our Expertise" }).click();
+  await dialog.getByRole("button", { name: "Services" }).click();
   await dialog.getByRole("link", { name: "SME IPO Advisory" }).click();
   await expect(page).toHaveURL(/\/services\/sme-ipo-advisory$/);
   await expect(page.getByRole("dialog")).toHaveCount(0);

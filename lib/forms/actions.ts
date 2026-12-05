@@ -1,19 +1,16 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { legalVersions, retentionDays, site } from "@/config/site";
 import { encrypt, hmac, referenceId, signPath } from "@/lib/crypto";
 import { audit, daysFromNow, getDb } from "@/lib/db";
 import { env } from "@/lib/env";
 import { log } from "@/lib/log";
 import { sendMail } from "@/lib/mail";
-import { rateLimit } from "@/lib/rate-limit";
-import { clean, clientIp, genericError, guard } from "@/lib/security";
+import { clean, genericError, guard } from "@/lib/security";
 import { MAX_UPLOAD_BYTES, scan, sniffDocument, storeEncrypted } from "@/lib/upload";
 import {
   type ActionResult,
   applicationSchema,
-  consentRecordSchema,
   dataRightsSchema,
   enquirySchema,
   newsletterSchema,
@@ -257,28 +254,4 @@ export async function submitDataRights(form: FormData): Promise<ActionResult> {
     log("error", "data_rights.failed", { message: e instanceof Error ? e.message : "unknown" });
     return { ok: false, error: genericError };
   }
-}
-
-/** Consent log: hashed subject id, policy version, categories, timestamp. No IP, no user agent. */
-export async function recordConsent(input: unknown): Promise<void> {
-  const parsed = consentRecordSchema.safeParse(input);
-  if (!parsed.success) return;
-  if (!rateLimit(`consent:${await clientIp()}`, 30, 10 * 60_000)) return;
-  const c = parsed.data;
-  // Bind the record to the subject in the cookie, so a script can't log consent for someone else.
-  const cookie = (await cookies()).get("fb_consent")?.value;
-  if (!cookie?.includes(c.subjectId)) return;
-  getDb()
-    .prepare(
-      "INSERT INTO consent_log (subject_hash, policy_version, analytics, marketing, action, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    )
-    .run(
-      hmac(c.subjectId),
-      legalVersions.cookies.version,
-      c.analytics ? 1 : 0,
-      c.marketing ? 1 : 0,
-      c.action,
-      new Date().toISOString(),
-      daysFromNow(retentionDays.consentLog),
-    );
 }

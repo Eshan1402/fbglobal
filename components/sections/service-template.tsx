@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
-import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { StepRail } from "@/components/motion/work-steps";
 import { Aurora } from "@/components/motion/aurora";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
@@ -127,9 +127,7 @@ export function ServiceTemplate(p: Props) {
 
           <section id="process" className="py-16 md:py-24">
             <h2 className="text-h2">How we work</h2>
-            <div className="mt-12 grid">
-              <ProcessTimeline steps={p.process} />
-            </div>
+            <StepRail steps={p.process} className="mt-12" />
           </section>
 
           <section id="related" className="border-t border-line py-16 md:py-20" data-no-print>
@@ -157,7 +155,7 @@ export function ServiceTemplate(p: Props) {
         <div className="container-grid gap-y-10 py-20 md:py-28">
           <div className="col-span-full lg:col-span-4">
             <h2 className="text-h2">Discuss this service with us</h2>
-            <p className="mt-4 max-w-[40ch] text-muted">
+            <p className="mt-4 text-muted">
               Tell us where you are and what you need. A senior professional replies within one
               working day.
             </p>

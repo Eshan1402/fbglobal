@@ -7,8 +7,8 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 for (const width of [1440, 375]) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 400 ? 900 : 812 }, reducedMotion: "reduce", colorScheme: process.env.SCHEME === "dark" ? "dark" : "light" });
-  const consent = { id: "00000000-0000-4000-8000-000000000000", v: "1.0", analytics: false, marketing: false, t: "" };
-  await ctx.addCookies([{ name: "fb_consent", value: encodeURIComponent(JSON.stringify(consent)), url: base }]);
+  const consent = { status: "rejected", categories: ["necessary"], timestamp: Date.now() };
+  await ctx.addCookies([{ name: "consently_consent", value: encodeURIComponent(JSON.stringify(consent)), url: base }]);
   const page = await ctx.newPage();
   for (const path of paths) {
     await page.goto(base + path, { waitUntil: "load" });

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ManageCookiesButton } from "@/components/consent/consent-panel";
+import { ManageCookiesButton } from "@/components/consent/consently";
 import { footerColumns } from "@/config/nav";
 import { site } from "@/config/site";
 import { ExternalMark, externalProps } from "./external";
@@ -10,8 +10,25 @@ export function Footer() {
   return (
     <footer data-site-footer className="bg-surface text-[0.875rem] text-muted">
       <div className="mx-auto max-w-[calc(var(--max)+2*var(--margin))] px-[var(--margin)] pt-14 pb-8">
-        <div className="mb-10">
-          <Logo variant="full" height={48} />
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
+          <Logo height={48} />
+          <ul aria-label="Follow FinBridge" className="flex gap-2">
+            {site.social
+              .filter((s) => s.href)
+              .map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center rounded-full px-4 font-medium text-ink ring-1 ring-line transition-colors hover:bg-brand-blue hover:text-white"
+                  >
+                    {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line pb-10 md:grid-cols-4 lg:grid-cols-5">
           {footerColumns.map((col) => (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LegalSection } from "@/components/sections/legal-layout";
-import { ManageCookiesButton } from "@/components/consent/consent-panel";
+import { ManageCookiesButton } from "@/components/consent/consently";
 
 // [REVIEW: legal]
 export const cookieSections: LegalSection[] = [
@@ -30,12 +30,12 @@ export const cookieSections: LegalSection[] = [
         </thead>
         <tbody>
           <tr>
-            <td className="font-mono text-sm">fb_consent</td>
+            <td className="font-mono text-sm">consently_consent</td>
             <td>
-              Remembers your cookie choice and the policy version you saw. Contains a random
-              identifier, never your name or email.
+              Set by our consent provider, Consently. Remembers your cookie choice. Contains a
+              random identifier, never your name or email.
             </td>
-            <td>6 months</td>
+            <td>12 months</td>
           </tr>
         </tbody>
       </table>

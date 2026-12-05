@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ExternalMark } from "@/components/layout/external";
-import { ProcessTimeline } from "@/components/motifs/process-timeline";
+import { StepRail } from "@/components/motion/work-steps";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { ButtonLink } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export default function ServicesPage() {
         lead={expertise.tagline}
         crumbs={[{ href: "/services", label: "Our Expertise" }]}
       >
-        <p className="max-w-[68ch] text-muted">{expertise.intro}</p>
+        <p className="text-muted">{expertise.intro}</p>
       </PageHero>
 
       <div className="container-grid">
@@ -41,7 +41,7 @@ export default function ServicesPage() {
               <h2 id={`pillar-${p.id}`} className="mt-2 text-h2">
                 {p.title}
               </h2>
-              <p className="mt-4 max-w-[38ch] text-muted">{p.summary}</p>
+              <p className="mt-4 text-muted">{p.summary}</p>
               <ButtonLink
                 href={`/contact?service=${p.id}`}
                 variant="secondary"
@@ -98,11 +98,11 @@ export default function ServicesPage() {
       </div>
 
       <section className="container-grid gap-y-14 py-24 md:py-32">
-        <h2 className="col-span-full text-h2">How we work</h2>
-        <ProcessTimeline steps={process} />
+        <h2 className="col-span-full text-h2">The Bridge Framework</h2>
+        <StepRail steps={process} className="col-span-full" />
       </section>
 
-      <CtaBand />
+      <CtaBand title="Your next breakthrough is one conversation away." />
     </>
   );
 }

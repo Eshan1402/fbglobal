@@ -1,5 +1,5 @@
 /* FinBridge design tokens, Revision 3 "Aurora" (see docs/design-direction.md).
-   The palette is taken from the logo: FinBridge blue (#24528d) for every action, FinBridge orange (#e74725)
+   The palette is taken from the logo: FinBridge blue (#31518b) for every action, FinBridge orange (#d55432)
    for highlights. The site is light-only so the logo always appears in its original colours.
    One colour, one meaning: --accent = interactive, --highlight = brand emphasis (large text and graphics only),
    --signal = status/rating, --band = FinBridge navy block. The aurora hues are decoration only, never text.
@@ -15,11 +15,11 @@
   --muted: #566176;
   --line: #dde3ed;
   --field-border: #8792a6;
-  --accent: #24528d;
-  --accent-fill: #24528d;
+  --accent: #31518b;
+  --accent-fill: #31518b;
   --accent-hover: #1b3f6e;
   --accent-wash: #e9eff8;
-  --highlight: #e74725;
+  --highlight: #d55432;
   --highlight-ink: #c43a1b;
   --signal: #a8761c;
   --danger: #c4161c;
@@ -32,13 +32,13 @@
   --glass: rgb(255 255 255 / 0.68);
   --glass-line: rgb(11 19 36 / 0.08);
   /* Logo colours (from the supplied artwork). Graphics and large text only: orange is 3.8:1. */
-  --brand-blue: #24528d;
-  --brand-orange: #e74725;
+  --brand-blue: #31518b;
+  --brand-orange: #d55432;
 
   /* Background aurora (decoration only) */
   --aurora-1: #2d63b5;
   --aurora-2: #5aa7e6;
-  --aurora-3: #e74725;
+  --aurora-3: #d55432;
   --aurora-4: #ffb547;
   /* Phones: text overlaps blob centres, so 0.2 keeps muted text >= 4.5:1. Desktop text sits clear of them. */
   --aurora-alpha: 0.2;

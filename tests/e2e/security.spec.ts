@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { dismissConsent } from "./helpers";
 
 test("security headers and strict CSP are set", async ({ request }) => {
   const res = await request.get("/");
@@ -6,7 +7,9 @@ test("security headers and strict CSP are set", async ({ request }) => {
   const csp = h["content-security-policy"]!;
   expect(csp).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
   expect(csp).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
-  expect(csp).toMatch(/style-src 'self' 'nonce-/);
+  // No nonce in style-src: it would make browsers ignore 'unsafe-inline', which Consently needs.
+  expect(csp).toMatch(/style-src 'self' 'unsafe-inline'/);
+  expect(csp).toContain("https://www.consently.in");
   expect(csp).toContain("frame-ancestors 'none'");
   expect(h["strict-transport-security"]).toBe("max-age=63072000; includeSubDomains; preload");
   expect(h["x-content-type-options"]).toBe("nosniff");
@@ -34,16 +37,7 @@ test("security.txt is published", async ({ request }) => {
 });
 
 test("no console CSP violations on key pages", async ({ page, context, baseURL }) => {
-  const value = {
-    id: "11111111-1111-4111-8111-111111111111",
-    v: "1.0",
-    analytics: false,
-    marketing: false,
-    t: "",
-  };
-  await context.addCookies([
-    { name: "fb_consent", value: encodeURIComponent(JSON.stringify(value)), url: baseURL! },
-  ]);
+  await dismissConsent(context, baseURL!);
   const errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   for (const path of [
