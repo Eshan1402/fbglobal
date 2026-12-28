@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { dismissConsent, waitForTurnstile } from "./helpers";
 
-test.beforeEach(async ({ context, baseURL }) => dismissConsent(context, baseURL!));
+test.beforeEach(async ({ context, baseURL }) => {
+  await dismissConsent(context, baseURL!);
+  // Consently's DPDPA notice opens over a form on submit; these tests cover the form itself.
+  await context.route("https://www.consently.in/dpdpa-widget.js*", (route) => route.abort());
+});
 
 test("contact form shows linked validation errors", async ({ page }) => {
   await page.goto("/contact");

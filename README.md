@@ -28,17 +28,18 @@ You need Node 22.13 or later, because the site uses the built-in `node:sqlite`.
 
 `lib/env.ts` validates these the first time they are used. A missing or invalid value fails loudly, and the variable names are never logged.
 
-| Variable                                                    | Required    | Notes                                                                                                 |
-| ----------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                      | yes         | Canonical origin. Also used for the CSRF origin check.                                                |
-| `DATA_ENCRYPTION_KEY`                                       | yes         | 32 bytes, base64. AES-256-GCM key for submissions and uploads.                                        |
-| `HASH_KEY`                                                  | yes         | 32 bytes, base64. HMAC key for hashed identifiers and signed admin links.                             |
-| `DATA_DIR`                                                  | yes         | SQLite and encrypted uploads. Must be outside `public/`, on a persistent, encrypted volume.           |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`   | yes         | Cloudflare Turnstile. `.env.example` ships Cloudflare's test keys.                                    |
-| `CRON_SECRET`                                               | yes         | At least 24 characters. Bearer token for the retention job.                                           |
-| `RESEND_API_KEY`, `MAIL_FROM`, `ADMIN_EMAIL`                | prod        | Transactional email. In dev, mail is skipped and a masked line is logged.                             |
-| `CLAMAV_ADDRESS`                                            | recommended | `host:port` of a `clamd` daemon for CV scanning. If unset, scans are skipped and recorded as skipped. |
-| `NEXT_PUBLIC_ANALYTICS_SRC`, `NEXT_PUBLIC_ANALYTICS_DOMAIN` | optional    | Plausible or Umami script. Loaded only after analytics consent.                                       |
+| Variable                                                    | Required    | Notes                                                                                                                 |
+| ----------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                      | yes         | Canonical origin. Also used for the CSRF origin check.                                                                |
+| `DATA_ENCRYPTION_KEY`                                       | yes         | 32 bytes, base64. AES-256-GCM key for submissions and uploads.                                                        |
+| `HASH_KEY`                                                  | yes         | 32 bytes, base64. HMAC key for hashed identifiers and signed admin links.                                             |
+| `DATA_DIR`                                                  | yes         | SQLite and encrypted uploads. Must be outside `public/`, on a persistent, encrypted volume.                           |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`   | yes         | Cloudflare Turnstile. `.env.example` ships Cloudflare's test keys.                                                    |
+| `CRON_SECRET`                                               | yes         | At least 24 characters. Bearer token for the retention job.                                                           |
+| `RESEND_API_KEY`, `MAIL_FROM`, `ADMIN_EMAIL`                | prod        | Transactional email. In dev, mail is skipped and a masked line is logged.                                             |
+| `ADMIN_PASSWORD`                                            | prod        | At least 12 characters. Opens `/admin`, where form submissions are read and deleted. If unset, `/admin` stays locked. |
+| `CLAMAV_ADDRESS`                                            | recommended | `host:port` of a `clamd` daemon for CV scanning. If unset, scans are skipped and recorded as skipped.                 |
+| `NEXT_PUBLIC_ANALYTICS_SRC`, `NEXT_PUBLIC_ANALYTICS_DOMAIN` | optional    | Plausible or Umami script. Loaded only after analytics consent.                                                       |
 
 To generate a key:
 
