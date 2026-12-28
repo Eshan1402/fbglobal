@@ -30,6 +30,7 @@ export default defineConfig({
       HASH_KEY: key(),
       DATA_DIR: "./.data/test",
       CRON_SECRET: key(),
+      ADMIN_PASSWORD: "e2e-admin-password",
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",
       NEXT_PUBLIC_ANALYTICS_SRC: "https://analytics.example.test/script.js",

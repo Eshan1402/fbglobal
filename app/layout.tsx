@@ -51,8 +51,19 @@ const headerNav: HeaderNav = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Reading headers makes every page dynamic, which per-request CSP nonces require.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const h = await headers();
+  const nonce = h.get("x-nonce") ?? undefined;
   const a = site.contact.address;
+
+  // /admin shows visitors' personal data, so no third-party script (Consently, analytics) may load there.
+  if (h.get("x-admin"))
+    return (
+      <html lang="en-IN" className={`${geist.variable} ${geistMono.variable}`}>
+        <body className="min-h-dvh">
+          <main id="main">{children}</main>
+        </body>
+      </html>
+    );
 
   return (
     <html lang="en-IN" className={`${geist.variable} ${geistMono.variable}`}>

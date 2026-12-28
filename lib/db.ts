@@ -45,6 +45,10 @@ export function getDb(): DatabaseSync {
       event TEXT NOT NULL,
       ref TEXT
     );
+    CREATE TABLE IF NOT EXISTS admin_sessions (
+      token_hash TEXT PRIMARY KEY,
+      expires_at INTEGER NOT NULL      -- epoch ms
+    );
   `);
   return db;
 }

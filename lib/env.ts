@@ -16,6 +16,7 @@ const schema = z.object({
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().optional(),
   ADMIN_EMAIL: z.string().optional(),
+  ADMIN_PASSWORD: z.string().min(12, "ADMIN_PASSWORD must be at least 12 chars").optional(),
   CRON_SECRET: z.string().min(24, "CRON_SECRET must be at least 24 chars"),
   CLAMAV_ADDRESS: z.string().optional(),
 });
